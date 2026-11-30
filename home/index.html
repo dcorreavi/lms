@@ -104,6 +104,7 @@ a.les:hover{border-color:#B9C4EE}
 .loading{min-height:100dvh;display:grid;place-items:center}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
 .err{color:#B42318;font-size:14px;margin-top:10px}
+.ask{width:min(420px,92vw);padding:22px;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}.ask::backdrop{background:#17181c66}.ask p{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line}.ask .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}
   aside{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px 10px;gap:10px}
   .brand{flex:1;padding:0}.me{display:none}.out{width:auto;margin:0}
@@ -274,8 +275,14 @@ async function startTrial(code,track){
   if(error){const e=$('#err');if(e)e.textContent=error.message;return false}
   enrolls=enrolls.filter(x=>x.status!=='trial').concat(data);return true;
 }
+/* Confirmations are drawn in the page: in-app browsers (Instagram, Telegram, this preview) block the browser's own pop-ups. */
+function ask(msg,yes,no){return new Promise(res=>{const d=document.createElement('dialog');d.className='ask';
+  d.innerHTML=`<p></p><div class="row"><button type="button" class="btn line" data-no></button><button type="button" class="btn primary" data-yes></button></div>`;
+  d.querySelector('p').textContent=msg;d.querySelector('[data-yes]').textContent=yes;d.querySelector('[data-no]').textContent=no;
+  const done=v=>{d.close();d.remove();res(v)};d.querySelector('[data-yes]').onclick=()=>done(true);d.querySelector('[data-no]').onclick=()=>done(false);
+  d.addEventListener('cancel',e=>{e.preventDefault();done(false)});document.body.appendChild(d);d.showModal();d.querySelector('[data-yes]').focus()})}
 async function restart(){
-  if(!confirm(T('Start again and pick your level and way of learning?','Начать заново и выбрать уровень и способ обучения?')))return;
+  if(!await ask(T('Start again and pick your level and way of learning?','Начать заново и выбрать уровень и способ обучения?'),T('Yes, start again','Да, начать заново'),T('Cancel','Отмена')))return;
   await sb.from('enrollments').delete().eq('user_id',user.id).eq('status','trial');
   await sb.from('profiles').update({self_level:null,chosen_track:null}).eq('id',user.id);
   enrolls=enrolls.filter(x=>x.status!=='trial');profile.self_level=null;profile.chosen_track=null;chooseLevel();

@@ -88,6 +88,7 @@ th{font-size:12px;color:var(--soft);background:var(--bg)}
 .enr button{width:22px;height:22px;border:0;border-radius:50%;background:#fff;color:var(--soft);line-height:1}
 .addenr{display:flex;gap:6px;flex-wrap:wrap}.addenr select{width:auto;padding:6px 8px;font-size:13px}.addenr .btn{min-height:32px;font-size:13px}
 .spin{width:28px;height:28px;margin:80px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+.ask{width:min(420px,92vw);padding:22px;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}.ask::backdrop{background:#17181c66}.ask p{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line}.ask .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 @media(max-width:820px){.layout{grid-template-columns:1fr}.tree{border-right:0;border-bottom:1px solid var(--line);max-height:40vh}.grid2,.summary,.tracks{grid-template-columns:1fr}.top{flex-wrap:wrap}}
 </style>
 </head><body>
@@ -133,6 +134,12 @@ const TYPES={
 const LV=l=>l?(l.code||('Level '+l.id)):'';
 let me=null,levels=[],units=[],lessons=[],acts=[],cur=null,view='course';
 
+/* Confirmations are drawn in the page: in-app browsers (Instagram, Telegram, this preview) block the browser's own pop-ups. */
+function ask(msg,yes,no){return new Promise(res=>{const d=document.createElement('dialog');d.className='ask';
+  d.innerHTML=`<p></p><div class="row"><button type="button" class="btn line" data-no></button><button type="button" class="btn primary" data-yes></button></div>`;
+  d.querySelector('p').textContent=msg;d.querySelector('[data-yes]').textContent=yes;d.querySelector('[data-no]').textContent=no;
+  const done=v=>{d.close();d.remove();res(v)};d.querySelector('[data-yes]').onclick=()=>done(true);d.querySelector('[data-no]').onclick=()=>done(false);
+  d.addEventListener('cancel',e=>{e.preventDefault();done(false)});document.body.appendChild(d);d.showModal();d.querySelector('[data-yes]').focus()})}
 /* ---------- start ---------- */
 (async()=>{
   const {data}=await sb.auth.getSession();
@@ -223,7 +230,7 @@ function openUnit(id){
     msg('u_msg',error);if(!error){Object.assign(u,v);units.sort((a,b)=>a.position-b.position);renderTree()}};
   document.getElementById('u_del').onclick=async()=>{
     const n=lessons.filter(s=>s.unit_id===id).length;
-    if(!confirm(n?`Delete this unit and its ${n} lesson(s), with all their activities? This can’t be undone.`:'Delete this unit?'))return;
+    if(!await ask(n?`Delete this unit and its ${n} lesson(s), with all their activities? This can’t be undone.`:'Delete this unit?','Delete','Cancel'))return;
     const {error}=await sb.from('units').delete().eq('id',id);if(error)return alert(error.message);
     units=units.filter(x=>x.id!==id);lessons=lessons.filter(s=>s.unit_id!==id);location.hash='';};
 }
@@ -278,7 +285,7 @@ function renderLesson(){
     if(!error){Object.assign(L,v);const t=lessons.find(s=>s.id===L.id);Object.assign(t,v);lessons.sort((a,b)=>a.position-b.position);renderLesson();renderTree()}
     msg('l_msg',error)};
   document.getElementById('l_del').onclick=async()=>{
-    if(!confirm(`Delete “${L.title_en}” and its ${acts.length} activities? This can’t be undone.`))return;
+    if(!await ask(`Delete “${L.title_en}” and its ${acts.length} activities? This can’t be undone.`,'Delete','Cancel'))return;
     const {error}=await sb.from('lessons').delete().eq('id',L.id);if(error)return alert(error.message);
     lessons=lessons.filter(s=>s.id!==L.id);cur=null;location.hash='unit='+L.unit_id};
   main.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>editActivity(null,b.dataset.add));
@@ -362,12 +369,12 @@ function editActivity(a,stage){
       f.querySelector(`[data-rows="${fd.k}"]`).insertAdjacentHTML('beforeend',rowHTML(fd,{}));bindRows()});
     const bindRows=()=>f.querySelectorAll('[data-delrow]').forEach(b=>b.onclick=()=>b.closest('.rowi').remove());bindRows();
     document.getElementById('a_x').onclick=document.getElementById('a_cancel').onclick=()=>dlg.close();
-    if(!isNew)document.getElementById('a_del').onclick=async()=>{if(!confirm('Delete this activity? This can’t be undone.'))return;
+    if(!isNew)document.getElementById('a_del').onclick=async()=>{if(!await ask('Delete this activity? This can’t be undone.','Delete','Cancel'))return;
       const {error}=await sb.from('activities').delete().eq('id',a.id);if(error)return document.getElementById('a_err').textContent=error.message;
       acts=acts.filter(x=>x.id!==a.id);dlg.close();renderLesson()};
     f.onsubmit=async e=>{e.preventDefault();
       const content=collect(type,f),p=problems(type,content);
-      if(p.length&&!confirm('Before you save:\n\n• '+p.join('\n• ')+'\n\nSave anyway?'))return;
+      if(p.length&&!await ask('Before you save:\n\n• '+p.join('\n• ')+'\n\nSave anyway?','Save anyway','Go back'))return;
       const row={lesson_id:cur.id,stage:document.getElementById('a_stage').value,type,title:val('a_title'),minutes:+val('a_min')||null,content,updated_at:new Date().toISOString()};
       const btn=document.getElementById('a_save');btn.disabled=true;
       const q=isNew?sb.from('activities').insert({...row,position:nextPos(acts)}).select().single():sb.from('activities').update(row).eq('id',a.id).select().single();
@@ -407,11 +414,11 @@ async function students(){
     const {error}=await sb.from('enrollments').upsert({user_id:id,level_id:+main.querySelector(`[data-lvl="${id}"]`).value,track:main.querySelector(`[data-trk="${id}"]`).value,status:'active'});
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
   main.querySelectorAll('[data-activate]').forEach(b=>b.onclick=async()=>{const [id,l,t]=b.dataset.activate.split('|');
-    if(!confirm('Mark this access as paid (active)? The student will see every published lesson of the level.'))return;
+    if(!await ask('Mark this access as paid (active)? The student will see every published lesson of the level.','Activate','Cancel'))return;
     const {error}=await sb.from('enrollments').update({status:'active'}).eq('user_id',id).eq('level_id',+l);
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
   main.querySelectorAll('[data-unenrol]').forEach(b=>b.onclick=async()=>{const [id,l]=b.dataset.unenrol.split('|');
-    if(!confirm(`Remove this access for the student? Their progress is kept.`))return;
+    if(!await ask(`Remove this access for the student? Their progress is kept.`,'Remove','Cancel'))return;
     const {error}=await sb.from('enrollments').delete().eq('user_id',id).eq('level_id',+l);
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
 }
