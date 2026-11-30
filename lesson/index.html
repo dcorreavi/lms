@@ -75,6 +75,13 @@ main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
 .speak-cta{margin-top:16px;padding:22px;border-radius:16px;background:#1B1C20;color:#fff}
 .speak-cta h3{font-size:20px}.speak-cta p{margin-top:6px;color:#C9CAD1}
 .speak-cta .row{margin-top:14px}.speak-cta .btn.line{background:transparent;color:#fff;border-color:#4A4B52}
+.speak-cta .left{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:14px;font-weight:600}
+.speak-cta .packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.speak-cta .pk{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid #34353C;border-radius:12px}
+.speak-cta .pk b{font-size:15px}.speak-cta .pk span{font-size:13px;color:#C9CAD1}.speak-cta .pk .btn{min-height:40px}
+.speak-cta .alt{margin-top:12px;font-size:13px;color:#C9CAD1}.speak-cta .alt a{color:#fff;font-weight:600}
+.speak-cta .err{margin-top:10px;color:#FCA5A5;font-size:14px}
+.btn .spin{margin:0;width:16px;height:16px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
 .finished{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ok-bg);color:#14532D;font-weight:600}
 .locked{margin-top:30px;padding:30px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center}
 .locked p{margin:8px auto 18px;color:var(--soft);max-width:440px}
@@ -127,7 +134,7 @@ const Q=new URLSearchParams(location.search);
 /* embed=1: the preview inside Daniel's editor. Everything is shown at once, nothing is saved,
    and unsaved edits arrive from the editor as messages so the preview updates while he types. */
 const EMBED=Q.get('embed')==='1';
-let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0;
+let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0,spLeft=0;
 if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add('embed')}
 
 (async()=>{
@@ -142,8 +149,9 @@ if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add
   const {data:enr}=await sb.from('enrollments').select('*').eq('user_id',me.id).eq('level_id',lesson.units.level_id).maybeSingle();
   if(enr){track=enr.track;trial=enr.status==='trial'}
   if(isAdmin){const as=Q.get('as');track=as==='teacher_led'?'teacher_led':(as==='self_study'?'self_study':(enr?enr.track:'self_study'))}
-  const [a,pr]=await Promise.all([sb.from('activities').select('*').eq('lesson_id',id).order('position'),sb.from('progress').select('activity_id,score').eq('user_id',me.id)]);
-  acts=a.data||[];if(!EMBED)(pr.data||[]).forEach(x=>done.set(x.activity_id,x.score));
+  const [a,pr,bu]=await Promise.all([sb.from('activities').select('*').eq('lesson_id',id).order('position'),sb.from('progress').select('activity_id,score').eq('user_id',me.id),
+    sb.from('purchases').select('quantity,sessions_used').eq('user_id',me.id).eq('kind','speaking')]);
+  acts=a.data||[];spLeft=(bu.data||[]).reduce((n,x)=>n+x.quantity-x.sessions_used,0);if(!EMBED)(pr.data||[]).forEach(x=>done.set(x.activity_id,x.score));
   if(!acts.length&&!isAdmin)return lockedView(T('This lesson opens with the full course','Этот урок откроется с полным курсом'),T('Your free lesson is open now. The rest of the course unlocks once you buy it.','Бесплатный урок уже открыт. Остальные уроки откроются после покупки курса.'),true);
   if(trial&&lesson.is_free&&!EMBED){try{const k='lms-started-'+id;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');goal('lms_free_lesson_start',{lesson:id})}}catch(_){}}
   start();
@@ -294,12 +302,40 @@ function produceSection(list){
     <p class="d" style="margin-top:12px">${T('This part happens live: a 25-minute speaking session where you use what you practised. Read the tasks and get ready.','Эта часть проходит вживую: 25-минутная разговорная сессия, где ты используешь то, что отработал(а). Прочитай задания и подготовься.')}</p>
     ${list.map(a=>`<article class="act produce" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3></div>${produceBody(a)}</article>`).join('')}
     <div class="speak-cta"><h3>${T('Ready to speak?','Готов(а) говорить?')}</h3>
-      <p>${T('Book a 25-minute session with Daniel. Book as many as you like.','Запишись на 25-минутную сессию с Даниэлем — сколько захочешь.')}</p>
-      <div class="row"><a class="btn coral" href="${esc(book)}" target="_blank" rel="noopener" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a>
-      <a class="btn line" href="../home/">${T('Session prices','Цены на сессии')}</a></div></div>
+      ${spLeft||isAdmin?`<p>${T('Book a 25-minute session with Daniel. Book as many as you like.','Запишись на 25-минутную сессию с Даниэлем — сколько захочешь.')}</p>
+      ${spLeft?`<span class="left">${T(`You have ${spLeft} speaking session${spLeft>1?'s':''} left`,`У тебя осталось разговорных сессий: ${spLeft}`)}</span>`:''}
+      <div class="row"><a class="btn coral" href="${esc(book)}" target="_blank" rel="noopener" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a></div>`
+      :`<p>${T('Get a pack of 25-minute sessions with Daniel, then book whenever you’re ready.','Купи пакет 25-минутных сессий с Даниэлем и записывайся, когда будешь готов(а).')}</p>
+      <div class="packs">${((C.prices||{}).speaking||[]).map(p=>`<div class="pk"><b>${T(`${p.n} sessions`,`${p.n} сессий`)}</b><span>$${p.each} ${T('each','за сессию')} · $${p.n*p.each} ${T('total','всего')}</span>
+        <button type="button" class="btn coral" data-buy="speaking_${p.n}">${T('Buy','Купить')}</button></div>`).join('')}</div>
+      <p class="alt">${T('Card issued in Russia?','Карта российского банка?')} <a target="_blank" rel="noopener" id="waalt" href="${esc(wa(T(`Hi Daniel! I’d like to buy speaking sessions. My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить разговорные сессии. У меня карта российского банка.`)))}">${T('Pay via WhatsApp','Оплати через WhatsApp')}</a>
+        · <a target="_blank" rel="noopener" href="${esc(book)}" id="bookbtn">${T('Already paid? Book a session','Уже оплатил(а)? Записаться')}</a></p>`}
+    </div>
   </section>`;
 }
-function bindBook(){const b=document.getElementById('bookbtn');if(b)b.addEventListener('click',()=>goal('lms_speaking_book_click',{lesson:lesson.id}))}
+function bindBook(){const b=document.getElementById('bookbtn');if(b)b.addEventListener('click',()=>goal('lms_speaking_book_click',{lesson:lesson.id}));
+  const w=document.getElementById('waalt');if(w)w.addEventListener('click',()=>goal('lms_whatsapp_click',{item:'russian-card'}));
+  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b))}
+/* Buy a speaking pack: our create-checkout function returns a Stripe payment page; the student comes back to home/. */
+async function buy(btn){
+  const item=btn.dataset.buy,old=btn.innerHTML,box=btn.closest('.speak-cta');
+  box.querySelectorAll('.err').forEach(x=>x.remove());
+  if(EMBED||isAdmin)return box.insertAdjacentHTML('beforeend',`<p class="err">${T('Preview: buying is switched off for the teacher.','Предпросмотр: покупка отключена для учителя.')}</p>`);
+  btn.disabled=true;btn.innerHTML='<span class="spin" aria-label="…"></span>';
+  goal('lms_checkout_start',{item,lesson:lesson.id});
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch(C.supabaseUrl+'/functions/v1/create-checkout',{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({item,lang:EN?'en':'ru',back:location.pathname+location.search})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.url)throw new Error(j.error||r.status);
+    location.href=j.url;
+  }catch(err){
+    btn.disabled=false;btn.innerHTML=old;
+    box.insertAdjacentHTML('beforeend',`<p class="err">${T('The payment page didn’t open. Please try again, or pay via WhatsApp.','Страница оплаты не открылась. Попробуй ещё раз или оплати через WhatsApp.')}</p>`);
+  }
+}
 
 /* ---------- editor preview: unsaved edits arrive from the editor ---------- */
 function listenForDrafts(){

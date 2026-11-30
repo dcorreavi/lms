@@ -1,0 +1,10 @@
+project_id = "nsmbeynoqtmtbfwowzyp"
+
+# Settings for the two Supabase functions (used by `supabase functions deploy`).
+# Both check who's calling themselves: create-checkout checks the student's sign-in,
+# stripe-webhook checks Stripe's signature. So Supabase's own token check is switched off.
+[functions.create-checkout]
+verify_jwt = false
+
+[functions.stripe-webhook]
+verify_jwt = false

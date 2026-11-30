@@ -80,6 +80,10 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .pack:first-of-type{border-top:0}
 .pack b{display:block}.pack span{font-size:13px;color:var(--soft)}
 .pack .btn{min-height:38px;padding:0 12px;font-size:13.5px;flex:none}
+.alt{margin-top:12px;font-size:13px;color:var(--soft)}.alt a{font-weight:600}
+.left{margin:10px 0 4px;padding:10px 12px;border-radius:10px;background:#E1F4EF;color:#0F766E;font-size:14px;font-weight:600}
+.flash{margin-bottom:18px;padding:14px 16px;border-radius:12px;background:#DCFCE7;color:#14532D;font-size:15px}.flash.wait{background:var(--tint);color:#23356F}
+.btn .spin{width:16px;height:16px;border-width:2px}
 .best{margin-left:6px;padding:2px 7px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:11px;font-weight:700}
 .h3{font-size:16px;margin-bottom:4px}
 .muted{color:var(--soft);font-size:13.5px}
@@ -123,8 +127,10 @@ a.les:hover{border-color:#B9C4EE}
    1. New student → "Where are you with Spanish?" (A1–B2, written as "I can…" sentences).
    2. A1 → teacher-led screen (consultation + prices). A2+ → choose: teacher-led or self-study.
    3. Self-study trial → the course map with the first lesson free; the rest unlocks after paying.
-   4. Paid (Daniel pressed Activate) → the full course map of their level.
-   Buying goes through Daniel's WhatsApp for now. */
+   4. Paid → the full course map of their level.
+   Buying: Stripe's payment page (via the create-checkout Supabase function). Self-study unlocks by itself once
+   Stripe confirms the payment to the stripe-webhook function; packs show up as sessions/lessons left.
+   Students whose card was issued in Russia can't pay on Stripe, so each price list keeps a WhatsApp link. */
 const C=window.LMS_CONFIG||{},P=C.prices||{};
 const T=(en,ru)=>EN?en:ru;
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
@@ -140,7 +146,32 @@ const CODES=['A1','A2','B1','B2'];
 const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
 const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 const usd=n=>'$'+n;
-let user=null,profile={},enrolls=[],levels=[],nameFirst='';
+let user=null,profile={},enrolls=[],levels=[],purchases=[],nameFirst='',flash='';
+/* Sessions or lessons left in the student's packs ('speaking' or 'one_to_one'). Daniel counts them down in the editor. */
+const packLeft=kind=>purchases.filter(p=>p.kind===kind).reduce((n,p)=>n+p.quantity-p.sessions_used,0);
+/* The fallback for cards Stripe can't take (e.g. issued in Russia). */
+const waAlt=text=>`<p class="alt">${T('Card issued in Russia?','Карта российского банка?')} <a target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="russian-card" href="${esc(wa(text))}">${T('Pay via WhatsApp','Оплати через WhatsApp')}</a></p>`;
+const buyBtn=(item,label,from)=>`<button type="button" class="btn primary" data-buy="${item}"${from?` data-from="${from}"`:''}>${label}</button>`;
+/* Buy: ask our create-checkout function for a Stripe payment page, then go there. */
+async function buy(btn){
+  const item=btn.dataset.buy,old=btn.innerHTML,card=btn.closest('section')||btn.parentNode;
+  const e=card.querySelector('.err');if(e)e.remove();
+  btn.disabled=true;btn.innerHTML='<span class="spin" aria-label="…"></span>';
+  goal('lms_checkout_start',{item,level:profile.self_level||''});
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    const r=await fetch(C.supabaseUrl+'/functions/v1/create-checkout',{method:'POST',
+      headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+session.access_token},
+      body:JSON.stringify({item,start_level:btn.dataset.from||'',lang:EN?'en':'ru',back:location.pathname+location.search})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.url)throw new Error(j.error||r.status);
+    location.href=j.url;
+  }catch(err){
+    btn.disabled=false;btn.innerHTML=old;
+    card.insertAdjacentHTML('beforeend',`<p class="err">${T('The payment page didn’t open. Please try again, or pay via WhatsApp.','Страница оплаты не открылась. Попробуй ещё раз или оплати через WhatsApp.')}</p>`);
+  }
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* First name from Google (or the profile); students who signed up by email have none, so greetings skip it. */
 const firstName=()=>{const m=user.user_metadata||{};return ((m.full_name||m.name||profile.full_name||'').trim().split(/\s+/)[0]||'').replace(/^(\p{L})/u,c=>c.toUpperCase())};
 const withName=(sep)=>{const n=firstName();return n?sep+esc(n):''};
@@ -154,22 +185,43 @@ document.title=T('Español con Daniel · Student area','Español con Daniel · �
   if(location.href.includes('#'))history.replaceState(null,'',location.pathname+location.search);
   user=data.session.user;
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.replace(LOGIN)});
-  const [p,e,l]=await Promise.all([
+  const [p,e,l,b]=await Promise.all([
     sb.from('profiles').select('*').eq('id',user.id).single(),
     sb.from('enrollments').select('*').eq('user_id',user.id),
-    sb.from('levels').select('*').order('id')]);
-  profile=p.data||{};enrolls=e.data||[];levels=l.data||[];
+    sb.from('levels').select('*').order('id'),
+    sb.from('purchases').select('*').eq('user_id',user.id)]);
+  profile=p.data||{};enrolls=e.data||[];levels=l.data||[];purchases=b.data||[];
   sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',user.id).then(()=>{});
   /* A track picked on the landing page ("Two ways to learn") is remembered by the sign-up page. */
   try{const t=localStorage.getItem('lms-track');if(t&&!profile.chosen_track)profile.intent=t}catch(_){}
+  const paid=new URLSearchParams(location.search).get('paid');
+  if(paid)await afterPayment(paid);
   route();
 })();
+
+/* Back from Stripe's payment page (?paid=cs_…). Stripe confirms the payment to our webhook within seconds;
+   wait for it to show up, then show what was added. */
+async function afterPayment(id){
+  history.replaceState(null,'',location.pathname);
+  frame(`<section class="card" style="text-align:center;max-width:520px"><div class="spin" style="margin:6px auto 14px"></div><p>${T('Confirming your payment…','Подтверждаем оплату…')}</p></section>`,{nav:false});
+  let got=null;
+  for(let i=0;i<15&&!got;i++){if(i)await sleep(1500);const {data}=await sb.from('purchases').select('*').eq('stripe_session_id',id).maybeSingle();got=data}
+  if(!got){flash=`<p class="flash wait">${T('Thanks! Your payment is still being confirmed. This can take a minute: refresh the page shortly. If nothing changes, write to Daniel on WhatsApp.','Спасибо! Оплата ещё подтверждается — это может занять минуту. Обнови страницу чуть позже. Если ничего не изменится, напиши Даниэлю в WhatsApp.')}</p>`;return}
+  goal('lms_purchase',{item:got.item,value:(got.amount_cents||0)/100,currency:'USD'});
+  const [e,b]=await Promise.all([sb.from('enrollments').select('*').eq('user_id',user.id),sb.from('purchases').select('*').eq('user_id',user.id)]);
+  enrolls=e.data||enrolls;purchases=b.data||purchases;
+  const n=got.quantity;
+  flash=`<p class="flash">✓ ${got.kind==='self_study'?T(`Payment received. ${(got.levels||[]).join(' + ')} ${n>1?'are':'is'} unlocked: every lesson is open. ¡A estudiar!`,`Оплата прошла. ${(got.levels||[]).join(' + ')} — открыто: все уроки доступны. ¡A estudiar!`)
+    :got.kind==='speaking'?T(`Payment received. ${n} speaking sessions added. Book your first one whenever you’re ready.`,`Оплата прошла. Добавлено ${n} разговорных сессий. Записывайся, когда будешь готов(а).`)
+    :T(`Payment received. ${n} one-to-one lessons added. Write to Daniel on WhatsApp to set your schedule.`,`Оплата прошла. Добавлено ${n} индивидуальных уроков. Напиши Даниэлю в WhatsApp, чтобы договориться о расписании.`)}</p>`;
+}
 
 const lvlByCode=c=>levels.find(l=>(l.code||'')===c)||levels[CODES.indexOf(c)]||{id:CODES.indexOf(c)+1,code:c,self_study:c!=='A1'};
 const codeOf=id=>{const l=levels.find(x=>x.id===id);return l&&l.code||CODES[id-1]};
 
 function route(){
-  const active=enrolls.find(x=>x.status==='active');
+  const actives=enrolls.filter(x=>x.status==='active').sort((a,b)=>a.level_id-b.level_id);
+  const active=actives.find(x=>codeOf(x.level_id)===profile.self_level)||actives[0];
   const trial=enrolls.find(x=>x.status==='trial');
   if(active)return courseMap(active);
   if(trial&&trial.track==='self_study')return courseMap(trial);
@@ -197,9 +249,10 @@ function frame(inner,{nav=true}={}){
       <div class="me"><span class="av">${pic?`<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">`:esc(initials)}</span>
         <div><b>${esc(full||nameFirst)}</b><span>${esc(mail)}</span></div></div>
       <button class="out" id="out" type="button">${T('Log out','Выйти')}</button>
-    </aside><main>${inner}</main>`;
+    </aside><main>${flash}${inner}</main>`;
   $('#out').onclick=async()=>{await sb.auth.signOut();location.replace(LOGIN)};
   document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(_){}location.reload()});
+  document.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buy(b));
   document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',()=>goal(a.dataset.goal,{item:a.dataset.item||'',level:profile.self_level||''})));
   window.scrollTo(0,0);
 }
@@ -291,11 +344,16 @@ async function restart(){
   enrolls=enrolls.filter(x=>x.status!=='trial');profile.self_level=null;profile.chosen_track=null;chooseLevel();
 }
 
-/* ---------- 3a. Teacher-led: consultation + prices (buy via WhatsApp for now) ---------- */
+/* ---------- 3a. Teacher-led: consultation + prices ---------- */
+/* One-to-one packs are paid on Stripe; the mini-group (hidden for now) still goes through WhatsApp. */
 function packs(list,kind,label){
+  const lv=profile.self_level||'';
   return list.map((p,i)=>`<div class="pack"><div><b>${T(`${p.n} lessons`,`${p.n} уроков`)}${i===list.length-1?`<span class="best">${T('best value','выгоднее всего')}</span>`:''}</b><span>${usd(p.each)} ${T('per lesson','за урок')} · ${usd(p.n*p.each)} ${T('total','всего')}</span></div>
-    <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="${kind}-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} ${label} lessons (level ${profile.self_level}).`,`Привет, Даниэль! Хочу купить ${p.n} ${label} уроков (уровень ${profile.self_level}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a></div>`).join('');
+    ${kind==='one-to-one'?buyBtn(`one_to_one_${p.n}`,T('Buy','Купить'))
+      :`<a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="${kind}-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} ${label} lessons (level ${lv}).`,`Привет, Даниэль! Хочу купить ${p.n} ${label} уроков (уровень ${lv}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a>`}</div>`).join('')
+    +(kind==='one-to-one'?waAlt(T(`Hi Daniel! I’d like to buy a pack of one-to-one lessons (level ${lv}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить пакет индивидуальных уроков (уровень ${lv}). У меня карта российского банка.`)):'');
 }
+const lessonsLeft=()=>{const n=packLeft('one_to_one');return n?`<p class="left">${T(`You have ${n} one-to-one lesson${n>1?'s':''} left`,`У тебя осталось индивидуальных уроков: ${n}`)}</p>`:''};
 function teacherLed(trial){
   const code=codeOf(trial.level_id),isA1=code==='A1';
   frame(`<div class="head"><div><h1>${T(`Let’s plan your lessons${withName(', ')}`,`Спланируем твои уроки${withName(', ')}`)}</h1>
@@ -305,7 +363,8 @@ function teacherLed(trial){
       <a class="btn" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="teacher-led">${T('Book a free consultation','Записаться на консультацию')}</a></section>
     ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why A1 is always taught live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому уровень A1 всегда проходит вживую.')}</p>`:''}
     <h2 style="margin:30px 0 4px;font-size:20px">${T('Already sure? Choose a pack','Уже решил(а)? Выбери пакет')}</h2>
-    <p class="muted">${T('50-minute lessons. The bigger the pack, the cheaper each lesson. Payment and schedule are arranged with Daniel on WhatsApp.','Уроки по 50 минут. Чем больше пакет, тем дешевле урок. Оплату и расписание обсудим с Даниэлем в WhatsApp.')}</p>
+    <p class="muted">${T('50-minute lessons. The bigger the pack, the cheaper each lesson. Pay by card here; we’ll set the schedule together on WhatsApp.','Уроки по 50 минут. Чем больше пакет, тем дешевле урок. Оплати картой здесь, а расписание обсудим в WhatsApp.')}</p>
+    ${lessonsLeft()}
     <div class="prices" style="${(P.group||[]).length?'':'grid-template-columns:minmax(0,560px)'}">
       <section class="card"><h3 class="h3">${T('One-to-one','Индивидуально')}</h3><p class="muted">${T('All the attention on you','Всё внимание — тебе')}</p>${packs(P.oneToOne||[],'one-to-one',T('one-to-one','индивидуальных'))}</section>
 ${(P.group||[]).length?`      <section class="card"><h3 class="h3">${T('Mini-group','Мини-группа')}</h3><p class="muted">${T('Real dialogues with other learners','Живые диалоги с другими учениками')}</p>${packs(P.group||[],'group',T('mini-group','групповых'))}</section>`:''}
@@ -344,12 +403,17 @@ async function courseMap(enr){
       <p class="muted">${T('60 lessons per level: explanations, videos and exercises. Speaking sessions are booked separately.','60 уроков на уровень: объяснения, видео и упражнения. Разговорные сессии — отдельно.')}</p>
       ${[1,2,3].filter(n=>n<=left).map(n=>{const lv=CODES.slice(CODES.indexOf(code),CODES.indexOf(code)+n).join(' + ');
         return `<div class="pack"><div><b>${lv}</b><span>${n===1?T('1 level','1 уровень'):T(`${n} levels`,`${n} уровня`)}</span></div>
-        <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="selfstudy-${n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy the self-study course: ${lv}.`,`Привет, Даниэль! Хочу купить самостоятельный курс: ${lv}.`)))}">${icon(I.wa)}${usd(ss[n])}</a></div>`}).join('')}
+        ${buyBtn(`self_study_${n}`,usd(ss[n]),code)}</div>`}).join('')}
+      ${waAlt(T(`Hi Daniel! I’d like to buy the self-study course (from level ${code}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить самостоятельный курс (с уровня ${code}). У меня карта российского банка.`))}
     </section>`;
+  const spLeft=packLeft('speaking'),book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session (level ${code}).`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию (уровень ${code}).`));
   const speaking=`<section class="card"><h3 class="h3">${T('Speaking sessions with Daniel','Разговорные сессии с Даниэлем')}</h3>
       <p class="muted">${T('25 minutes of speaking only, using what you practised in your lessons. Book as many as you like.','25 минут только разговора — на материале твоих уроков. Сколько захочешь.')}</p>
+      ${spLeft?`<p class="left">${T(`You have ${spLeft} speaking session${spLeft>1?'s':''} left`,`У тебя осталось разговорных сессий: ${spLeft}`)}</p>
+        <a class="btn wa" style="margin:6px 0 10px" target="_blank" rel="noopener" data-goal="lms_speaking_book_click" href="${esc(book)}">${icon(I.wa)}${T('Book a session','Записаться')}</a>`:''}
       ${sp.map((p,i)=>`<div class="pack"><div><b>${T(`${p.n} sessions`,`${p.n} сессий`)}${i===sp.length-1?`<span class="best">${T('best value','выгоднее всего')}</span>`:''}</b><span>${usd(p.each)} ${T('each','за сессию')} · ${usd(p.n*p.each)} ${T('total','всего')}</span></div>
-        <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="speaking-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} speaking sessions (level ${code}).`,`Привет, Даниэль! Хочу купить ${p.n} разговорных сессий (уровень ${code}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a></div>`).join('')}
+        ${buyBtn(`speaking_${p.n}`,T('Buy','Купить'))}</div>`).join('')}
+      ${waAlt(T(`Hi Daniel! I’d like to buy speaking sessions (level ${code}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить разговорные сессии (уровень ${code}). У меня карта российского банка.`))}
     </section>`;
   frame(`<div class="head"><div><h1>¡Hola${withName(', ')}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p></div>${langSwitch}</div>
     ${next?`<section class="card free"><div><div class="k">${trial?T('Your free lesson','Твой бесплатный урок'):T('Continue','Продолжить')}</div><h2>${esc(L(next,'title'))}</h2><p>${esc(L(next,'goal'))}</p>
@@ -358,7 +422,8 @@ async function courseMap(enr){
       :`<div class="empty">${T('Lessons for your level are on their way. Daniel is preparing them.','Уроки для твоего уровня скоро появятся — Даниэль их готовит.')}</div>`}
     <div class="cols">
       <section>${units.filter(u=>lessons.some(l=>l.unit_id===u.id)).map(u=>`<div class="unit"><h3>${T('Unit','Раздел')} ${u.position} · ${esc(L(u,'title'))}</h3>${lessons.filter(l=>l.unit_id===u.id).map(lessonRow).join('')}</div>`).join('')}</section>
-      <div style="display:grid;gap:18px">${selfStudy?(trial?unlock:'')+speaking:`<section class="card"><h3 class="h3">${T('Your next live lesson','Твой следующий урок')}</h3><p class="muted">${T('Book or move lessons with Daniel on WhatsApp.','Записывайся и переноси уроки с Даниэлем в WhatsApp.')}</p><a class="btn wa" style="margin-top:12px" target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I’d like to book my next lesson.','Привет, Даниэль! Хочу записаться на следующий урок.')))}">${icon(I.wa)}WhatsApp</a></section>`}</div>
+      <div style="display:grid;gap:18px">${selfStudy?(trial?unlock:'')+speaking:`<section class="card"><h3 class="h3">${T('Your next live lesson','Твой следующий урок')}</h3><p class="muted">${T('Book or move lessons with Daniel on WhatsApp.','Записывайся и переноси уроки с Даниэлем в WhatsApp.')}</p>${lessonsLeft()}<a class="btn wa" style="margin-top:12px" target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I’d like to book my next lesson.','Привет, Даниэль! Хочу записаться на следующий урок.')))}">${icon(I.wa)}WhatsApp</a></section>
+        <section class="card"><h3 class="h3">${T('More lessons','Ещё уроки')}</h3><p class="muted">${T('50-minute one-to-one lessons','Индивидуальные уроки по 50 минут')}</p>${packs(P.oneToOne||[],'one-to-one',T('one-to-one','индивидуальных'))}</section>`}</div>
     </div>
     ${trial?`<p style="margin-top:22px"><button class="link" id="restart">${T('Change my level or way of learning','Изменить уровень или способ обучения')}</button></p>`:''}`);
   const r=$('#restart');if(r)r.onclick=restart;

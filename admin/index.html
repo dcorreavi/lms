@@ -86,6 +86,10 @@ th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vert
 th{font-size:12px;color:var(--soft);background:var(--bg)}
 .enr{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:3px 4px 3px 10px;border-radius:20px;background:var(--tint);color:var(--accent);font-size:12.5px;font-weight:600}
 .enr button{width:22px;height:22px;border:0;border-radius:50%;background:#fff;color:var(--soft);line-height:1}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px;font-size:12.5px}
+.buy b{font-weight:600}.buy .src{color:var(--soft)}
+.buy .n{padding:2px 8px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-weight:700}.buy .n.zero{background:var(--bg);color:var(--soft)}
+.buy button{min-height:24px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:11.5px;font-weight:700}
 .addenr{display:flex;gap:6px;flex-wrap:wrap}.addenr select{width:auto;padding:6px 8px;font-size:13px}.addenr .btn{min-height:32px;font-size:13px}
 .spin{width:28px;height:28px;margin:80px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
 .ask{width:min(420px,92vw);padding:22px;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}.ask::backdrop{background:#17181c66}.ask p{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line}.ask .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
@@ -443,21 +447,32 @@ function closeEdit(){renderLesson();pvSync()}
 /* ---------- students: who studies which level, and how ---------- */
 async function students(){
   const main=document.getElementById('main');main.innerHTML='<div class="spin"></div>';
-  const [p,e]=await Promise.all([sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('enrollments').select('*')]);
+  const [p,e,b]=await Promise.all([sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('enrollments').select('*'),
+    sb.from('purchases').select('*').order('created_at',{ascending:false})]);
   if(p.error)return main.innerHTML=`<div class="empty err">${esc(p.error.message)}</div>`;
-  const enr=e.data||[];
+  const enr=e.data||[],buys=b.data||[];
+  /* Purchases: Stripe payments arrive by themselves; packs paid on WhatsApp can be added by hand.
+     After each session or lesson, press −1 (↶ undoes it). */
+  const KIND={self_study:'Self-study',speaking:'Speaking (25 min)',one_to_one:'One-to-one (50 min)'};
+  const buyRow=x=>{const rest=x.quantity-x.sessions_used,pack=x.kind!=='self_study';
+    return `<div class="buy"><b>${KIND[x.kind]}${pack?' × '+x.quantity:' · '+esc((x.levels||[]).join(' + '))}</b>
+      <span class="src">${day(x.created_at)} · ${x.source==='stripe'?(x.amount_cents!=null?'$'+(x.amount_cents/100):'')+' card':'WhatsApp'}</span>
+      ${pack?`<span class="n${rest?'':' zero'}">${rest} left</span>${rest?`<button data-use="${x.id}|${x.sessions_used+1}" title="One session/lesson done">−1</button>`:''}${x.sessions_used?`<button data-use="${x.id}|${x.sessions_used-1}" title="Undo the last −1">↶</button>`:''}`:''}</div>`};
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
   const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
   const cap=s=>String(s).replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
-  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Once they’ve paid, press <b>Activate</b>, or give access yourself below. They only see lessons from their level.</p></div></div>
-    <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th></tr></thead><tbody>
+  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Card payments on Stripe unlock self-study and add packs by themselves. If someone paid on WhatsApp, press <b>Activate</b> or add their pack below. Press <b>−1</b> after each session or lesson.</p></div></div>
+    <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th><th>Purchases</th></tr></thead><tbody>
     ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
       <td>${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}</div>`:''}
         ${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr" style="${x.status==='trial'?'background:#FDEBDD;color:#C2410C':''}">${esc(LV(levels.find(l=>l.id===x.level_id)))} · ${trackName(x.track)} · ${x.status==='trial'?'Trial':'Active'}${x.status==='trial'?`<button data-activate="${s.id}|${x.level_id}|${x.track}" aria-label="Activate" title="Activate (paid)" style="width:auto;padding:0 8px;border-radius:12px;font-size:11.5px;font-weight:700;color:#16A34A">Activate</button>`:''}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
         <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">${esc(LV(l))}</option>`).join('')}</select>
           <select data-trk="${s.id}" aria-label="Track"><option value="teacher_led">Teacher-led</option><option value="self_study">Self-study</option></select>
-          <button class="btn line" data-enrol="${s.id}">Give access</button></div></td></tr>`).join('')}
+          <button class="btn line" data-enrol="${s.id}">Give access</button></div></td>
+      <td>${buys.filter(x=>x.user_id===s.id).map(buyRow).join('')}
+        <div class="addenr"><select data-pack="${s.id}" aria-label="Pack">${[4,8,16].map(n=>`<option value="speaking|${n}">Speaking × ${n}</option>`).join('')}${[4,8,16].map(n=>`<option value="one_to_one|${n}">One-to-one × ${n}</option>`).join('')}</select>
+          <button class="btn line" data-addpack="${s.id}">Add (paid on WhatsApp)</button></div></td></tr>`).join('')}
     </tbody></table><p class="err" id="s_err" style="margin-top:10px"></p>`;
   /* Level 1 is teacher-led only: the track menu follows the level. */
   const sync=id=>{const l=levels.find(x=>x.id===+main.querySelector(`[data-lvl="${id}"]`).value),t=main.querySelector(`[data-trk="${id}"]`);
@@ -470,6 +485,13 @@ async function students(){
   main.querySelectorAll('[data-activate]').forEach(b=>b.onclick=async()=>{const [id,l,t]=b.dataset.activate.split('|');
     if(!await ask('Mark this access as paid (active)? The student will see every published lesson of the level.','Activate','Cancel'))return;
     const {error}=await sb.from('enrollments').update({status:'active'}).eq('user_id',id).eq('level_id',+l);
+    if(error)return document.getElementById('s_err').textContent=error.message;students()});
+  main.querySelectorAll('[data-use]').forEach(b=>b.onclick=async()=>{const [id,n]=b.dataset.use.split('|');
+    const {error}=await sb.from('purchases').update({sessions_used:+n}).eq('id',id);
+    if(error)return document.getElementById('s_err').textContent=error.message;students()});
+  main.querySelectorAll('[data-addpack]').forEach(b=>b.onclick=async()=>{const id=b.dataset.addpack,[kind,n]=main.querySelector(`[data-pack="${id}"]`).value.split('|');
+    if(!await ask(`Add a pack of ${n} ${kind==='speaking'?'speaking sessions':'one-to-one lessons'} paid on WhatsApp?`,'Add','Cancel'))return;
+    const {error}=await sb.from('purchases').insert({user_id:id,kind,item:`${kind}_${n}`,quantity:+n,source:'manual'});
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
   main.querySelectorAll('[data-unenrol]').forEach(b=>b.onclick=async()=>{const [id,l]=b.dataset.unenrol.split('|');
     if(!await ask(`Remove this access for the student? Their progress is kept.`,'Remove','Cancel'))return;

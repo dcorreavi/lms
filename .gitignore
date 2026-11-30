@@ -4,3 +4,4 @@
 # Secrets — never publish
 .env
 .env.*
+supabase/.temp/

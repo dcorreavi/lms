@@ -106,3 +106,47 @@ Your sign-in to Español con Daniel · Вход в Español con Daniel
 ## 8. Tell Claude you're done
 
 Claude will then test both ways of signing in with you and put the student area online.
+
+---
+
+# Payments with Stripe
+
+Students pay on Stripe's own page. Stripe then tells a small Supabase program (`stripe-webhook`), which unlocks self-study levels and records packs. Both programs live in `supabase/functions/`.
+
+**Keep secret:** the Stripe secret key (`sk_…`) and the webhook signing secret (`whsec_…`). Paste them only into Supabase's Secrets page, never into the chat or a file here.
+
+## 1. Add the purchases table
+
+Supabase → **SQL Editor** → **New query** → paste all of `supabase/006_payments.sql` → **Run**.
+
+## 2. Let Claude install the two programs
+
+Claude starts `supabase login` in a terminal tab. Press Enter, sign in to Supabase in the browser and allow access. Claude then deploys `create-checkout` and `stripe-webhook`.
+
+## 3. Give Supabase your Stripe secret key
+
+1. In Stripe, pick the right account at the top left (the **sandbox** while testing, your real account once live).
+2. **Developers → API keys** → **Secret key** → **Reveal** → copy it (`sk_test_…` while testing, `sk_live_…` when live).
+3. In Supabase: **Edge Functions → Secrets** → add a secret named `STRIPE_SECRET_KEY` with that value → **Save**.
+
+## 4. Tell Stripe where to send payment confirmations (the webhook)
+
+1. In Stripe: **Developers → Webhooks** → **Add destination**.
+2. Events: tick `checkout.session.completed` and `checkout.session.async_payment_succeeded` → **Continue** → **Webhook endpoint** → **Continue**.
+3. Endpoint URL: `https://nsmbeynoqtmtbfwowzyp.supabase.co/functions/v1/stripe-webhook` → **Create destination**.
+4. On the new destination's page, **Signing secret** → **Reveal** → copy it (`whsec_…`).
+5. In Supabase: **Edge Functions → Secrets** → add `STRIPE_WEBHOOK_SECRET` with that value → **Save**.
+
+## Going live (real money)
+
+Only once test payments work:
+1. In Stripe, finish **Activate payments** for your real account (business details, bank account for payouts) and choose the payout schedule under **Settings → Payouts**.
+2. Claude creates the same 9 products in the live account (same lookup keys: `self_study_1/2/3`, `speaking_4/8/16`, `one_to_one_4/8/16`).
+3. Repeat steps 3 and 4 in the live account: replace `STRIPE_SECRET_KEY` with `sk_live_…` and `STRIPE_WEBHOOK_SECRET` with the live webhook's `whsec_…`.
+4. Recommended Stripe settings: **Settings → Payment methods** (keep Link, Apple Pay and Google Pay on), **Settings → Adaptive Pricing** (shows prices in the student's currency), **Settings → Branding** (logo and colour, used on the payment page and invoices).
+
+If prices change in `config.js`, the Stripe prices must change too: tell Claude.
+
+## Invoices (companies, custom packs)
+
+No code needed. In Stripe: **Invoices → Create invoice**, add the customer and the lines, send. The client pays on Stripe's invoice page. Packs bought this way don't appear in the editor by themselves: add them there with **Add (paid on WhatsApp)**.
