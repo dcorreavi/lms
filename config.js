@@ -1,10 +1,21 @@
 /* Settings shared by every page of the student area.
    The Supabase URL and publishable key are meant to be public: they only let a visitor ask Supabase
-   to sign them in. What each student can see is controlled by the database rules in supabase/setup.sql.
+   to sign them in. What each student can see is controlled by the database rules in supabase/*.sql.
    Never put a "secret" or "service_role" key here. */
 window.LMS_CONFIG = {
   supabaseUrl: 'https://nsmbeynoqtmtbfwowzyp.supabase.co',
   supabaseKey: 'sb_publishable_-mhA6q_UKcN6reJ6gzNVZg_BcTGU1j8',
   siteUrl: 'https://learnspanishwithdaniel.xyz',
-  bookingUrl: 'https://calendly.com/dcorreavi/free-consultation'
+  bookingUrl: 'https://calendly.com/dcorreavi/free-consultation',   // free 20-min consultation
+  speakingBookingUrl: '',      // Calendly link for the 25-min speaking session; until it exists, booking goes through WhatsApp
+  whatsapp: '57632274353',     // international format, digits only (no +)
+  vkPixel: '3812030',          // same VK Ads pixel as the main site
+
+  /* Prices in US dollars. Change them here and every page follows. */
+  prices: {
+    selfStudy: { 1: 150, 2: 280, 3: 360 },                       // 1 level, 2 levels, all 3 self-study levels (A2–B2)
+    speaking:  [ { n: 4, each: 12 }, { n: 8, each: 10 }, { n: 16, each: 9 } ],   // 25-min speaking sessions
+    oneToOne:  [ { n: 4, each: 25 }, { n: 8, each: 22 }, { n: 16, each: 20 } ],  // teacher-led, 50 min
+    group:     [ { n: 4, each: 15 }, { n: 8, each: 13 }, { n: 16, each: 12 } ]   // teacher-led mini-group
+  }
 };

@@ -6,20 +6,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB}
+:root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB;--ok:#16A34A;--coral:#C2410C;--coral-bg:#FDEBDD}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
-h1,h2{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}p{margin:0}
+h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}p{margin:0}
 button{font:inherit;color:inherit;cursor:pointer}a{color:var(--accent)}a:hover{color:var(--accent-d)}
-button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .shell{min-height:100dvh;display:grid;grid-template-columns:248px 1fr}
 aside{background:var(--card);border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:28px}
 .brand{display:flex;align-items:center;gap:10px;padding:0 8px;text-decoration:none;color:var(--ink)}
 .mark{flex:none;width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 19px/1 'Space Grotesk',sans-serif}
 .brand b{font:700 17px/1.15 'Space Grotesk',sans-serif}
 nav{display:flex;flex-direction:column;gap:4px}
-.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--soft);font-weight:500;text-align:left;text-decoration:none}
-.nav svg{flex:none}.nav{line-height:1.2}
+.nav{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--soft);font-weight:500;text-align:left;text-decoration:none;line-height:1.2}
+.nav svg{flex:none}
 .nav.on{background:var(--tint);color:var(--accent);font-weight:600}
 .nav small{margin-left:auto;padding:2px 7px;border-radius:20px;background:var(--bg);font-size:11.5px;font-weight:600;color:var(--soft)}
 .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 0;border-top:1px solid var(--line)}
@@ -29,107 +29,329 @@ nav{display:flex;flex-direction:column;gap:4px}
 .me span{display:block;font-size:12.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .out{min-height:40px;margin-top:6px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;font-weight:600;color:var(--soft);width:100%}
 .out:hover{color:var(--ink)}
-main{padding:36px clamp(20px,4vw,48px) 48px;max-width:1040px;width:100%}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+main{padding:36px clamp(20px,4vw,48px) 56px;max-width:1040px;width:100%}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:24px}
 .head h1{font-size:clamp(26px,4vw,32px);line-height:1.15}.head p{margin-top:6px;color:var(--soft)}
 .lang-switch{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .lang-switch button{min-width:34px;min-height:30px;padding:0 6px;border:0;border-radius:7px;background:none;font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--soft)}
 html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-setlang=ru]{background:var(--accent);color:#fff}
-.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:28px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h2{font-size:20px;line-height:1.2}.card p{margin-top:8px;color:var(--soft)}
-.welcome{background:var(--accent);border-color:var(--accent);color:#fff}.welcome p{color:#DCE4FB}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:18px;padding:0 18px;border-radius:10px;font-weight:600;text-decoration:none}
-.btn.white{background:#fff;color:var(--accent)}.btn.white:hover{color:var(--accent-d)}
-.btn.line{border:1px solid #D5D5CF;color:var(--ink);background:#fff}.btn.line:hover{color:var(--ink);background:var(--bg)}
-.soon{margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.soon .card{padding:20px}.soon h2{font-size:17px}.soon p{font-size:14px}
-.ic{width:40px;height:40px;margin-bottom:14px;border-radius:11px;background:var(--tint);color:var(--accent);display:grid;place-items:center}
-.notice{margin-top:20px;padding:12px 14px;border-radius:10px;background:#FEF3C7;color:#78350F;font-size:13.5px}
+.card h2{font-size:20px;line-height:1.2}.card>p{margin-top:8px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;text-decoration:none;text-align:center}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-d);color:#fff}
+.btn.line{border-color:#D5D5CF;color:var(--ink);background:#fff}.btn.line:hover{color:var(--ink);background:var(--bg)}
+.btn.wa{background:#fff;border-color:#C9E7D4;color:#0B6B37}.btn.wa:hover{background:#EFFAF3;color:#0B6B37}
+.btn:disabled{opacity:.5;cursor:default}
+.link{border:0;background:none;padding:0;color:var(--accent);font-weight:600;font-size:14px}
+/* onboarding */
+.step{max-width:720px}
+.step-n{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step h1{margin-top:6px;font-size:clamp(26px,4vw,32px);line-height:1.15}
+.step>p{margin-top:8px;color:var(--soft)}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;border:1.5px solid var(--line);border-radius:14px;background:#fff;text-align:left}
+.opt:hover:not(:disabled){border-color:#B9C4EE}
+.opt[aria-checked=true]{border-color:var(--accent);background:var(--tint)}
+.opt:disabled{cursor:default;opacity:.65}
+.opt .code{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--bg);font:700 16px/1 'Space Grotesk',sans-serif;color:var(--accent)}
+.opt[aria-checked=true] .code{background:var(--accent);color:#fff}
+.opt b{display:block;font-weight:600}.opt span.s{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.opt .soon{margin-left:auto;padding:3px 9px;border-radius:20px;background:var(--bg);font-size:12px;font-weight:600;color:var(--soft)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.track{display:flex;flex-direction:column;gap:12px;padding:22px;border:1.5px solid var(--line);border-radius:16px;background:#fff;text-align:left}
+.track:hover{border-color:#B9C4EE}
+.track[aria-checked=true]{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.track h2{font-size:19px}.track p{color:var(--soft);font-size:14.5px}
+.track ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+.track li{display:grid;grid-template-columns:20px 1fr;gap:8px}
+.track li::before{content:"✓";color:var(--ok);font-weight:700}
+.tag{align-self:flex-start;padding:3px 10px;border-radius:20px;background:var(--coral-bg);color:var(--coral);font-size:12px;font-weight:700}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.st{padding:3px 9px;border-radius:20px;font-size:12px;font-weight:600;border:1.5px solid var(--accent);color:var(--accent);background:var(--tint)}
+.st.alone{border-style:dashed;background:#fff;color:var(--soft);border-color:#C9CBC4}
+/* teacher-led + pricing */
+.cta{background:var(--accent);border-color:var(--accent);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.cta h2{color:#fff}.cta p{color:#DCE4FB;margin-top:6px;max-width:520px}
+.cta .btn{background:#fff;color:var(--accent)}.cta .btn:hover{color:var(--accent-d)}
+.note{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--tint);color:#23356F;font-size:14px}
+.prices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.pack{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.pack:first-of-type{border-top:0}
+.pack b{display:block}.pack span{font-size:13px;color:var(--soft)}
+.pack .btn{min-height:38px;padding:0 12px;font-size:13.5px;flex:none}
+.best{margin-left:6px;padding:2px 7px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:11px;font-weight:700}
+.h3{font-size:16px;margin-bottom:4px}
+.muted{color:var(--soft);font-size:13.5px}
+/* course map */
+.free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--accent);border-color:var(--accent);color:#fff}
+.free .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9D5FA}
+.free h2{color:#fff;margin-top:4px}.free p{color:#DCE4FB;margin-top:6px}
+.free .btn{background:#fff;color:var(--accent)}
+.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.25);margin-top:12px;overflow:hidden;max-width:320px}.bar i{display:block;height:100%;background:#fff;border-radius:8px}
+.cols{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;margin-top:18px;align-items:start}
+.unit+.unit{margin-top:16px}
+.unit h3{font-size:15px;margin-bottom:8px}
+.les{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-decoration:none}
+.les+.les{margin-top:8px}
+a.les:hover{border-color:#B9C4EE}
+.les .n{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--bg);font-weight:700;font-size:13px}
+.les.done .n{background:#DCFCE7;color:var(--ok)}
+.les.locked{color:var(--soft);background:var(--bg)}
+.les .t{flex:1;min-width:0}.les .t b{display:block;font-weight:600}.les .t span{font-size:12.5px;color:var(--soft)}
+.les .r{flex:none;font-size:12.5px;font-weight:600;color:var(--soft)}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:14px}
 .loading{min-height:100dvh;display:grid;place-items:center}
 .spin{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+.err{color:#B42318;font-size:14px;margin-top:10px}
 @media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);align-content:start}
   aside{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px 10px;gap:10px}
   .brand{flex:1;padding:0}.me{display:none}.out{width:auto;margin:0}
   nav{order:3;width:100%;flex-direction:row;overflow-x:auto;margin:0 -4px}.nav{flex:none}
-  .grid,.soon{grid-template-columns:1fr}main{padding-top:24px}}
+  .tracks,.prices,.cols{grid-template-columns:1fr}main{padding-top:24px}}
 </style>
+<!-- VK Ads pixel (same as the main site) -->
+<script>var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3812030",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s)};f()})(document,window,"tmr-code");</script>
 </head><body>
 <div id="app" class="loading"><div class="spin" aria-label="Loading"></div></div>
 <script src="../config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 'use strict';
-/* The student's home after signing in. For now it greets them and shows what's coming;
-   the self-study path, live classes and feedback from the design come next. */
-const C=window.LMS_CONFIG||{};
+/* The student's home. What it shows depends on where the student is:
+   1. New student → "Where are you with Spanish?" (A1–B2, written as "I can…" sentences).
+   2. A1 → teacher-led screen (consultation + prices). A2+ → choose: teacher-led or self-study.
+   3. Self-study trial → the course map with the first lesson free; the rest unlocks after paying.
+   4. Paid (Daniel pressed Activate) → the full course map of their level.
+   Buying goes through Daniel's WhatsApp for now. */
+const C=window.LMS_CONFIG||{},P=C.prices||{};
 const T=(en,ru)=>EN?en:ru;
-const READY=!!(C.supabaseUrl&&C.supabaseKey&&!/PASTE/.test(C.supabaseUrl+C.supabaseKey)&&window.supabase);
-const sb=READY?window.supabase.createClient(C.supabaseUrl,C.supabaseKey):null;
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const LOGIN=new URL('../',location.origin+location.pathname).href;
 const app=document.getElementById('app');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(o,k)=>o[k+(EN?'_en':'_ru')]||o[k+'_en']||'';
 const icon=d=>`<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
-const I={home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',play:'M4 5h16v14H4zM10 9l5 3-5 3z',cam:'M3 7h12v10H3zM15 10l6-3v10l-6-3',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4'};
+const I={home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',play:'M4 5h16v14H4zM10 9l5 3-5 3z',cam:'M3 7h12v10H3zM15 10l6-3v10l-6-3',pen:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',wa:'M4 20l1.4-4A8 8 0 1 1 8 18.6zM9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z'};
+const CODES=['A1','A2','B1','B2'];
+/* Funnel steps for ads: Google Analytics (if present) + VK Ads goals. Goals must be created in VK Ads to count. */
+const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
+const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+const usd=n=>'$'+n;
+let user=null,profile={},enrolls=[],levels=[],nameFirst='';
+
 document.title=T('Español con Daniel · Student area','Español con Daniel · Кабинет ученика');
 
-function render(user,demo){
+(async()=>{
+  const linkError=/error=/.test(location.hash);
+  const {data}=await sb.auth.getSession();
+  if(!data.session)return location.replace(LOGIN+(linkError?'?error=link':''));
+  if(location.href.includes('#'))history.replaceState(null,'',location.pathname+location.search);
+  user=data.session.user;
+  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.replace(LOGIN)});
+  const [p,e,l]=await Promise.all([
+    sb.from('profiles').select('*').eq('id',user.id).single(),
+    sb.from('enrollments').select('*').eq('user_id',user.id),
+    sb.from('levels').select('*').order('id')]);
+  profile=p.data||{};enrolls=e.data||[];levels=l.data||[];
+  sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',user.id).then(()=>{});
+  /* A track picked on the landing page ("Two ways to learn") is remembered by the sign-up page. */
+  try{const t=localStorage.getItem('lms-track');if(t&&!profile.chosen_track)profile.intent=t}catch(_){}
+  route();
+})();
+
+const lvlByCode=c=>levels.find(l=>(l.code||'')===c)||levels[CODES.indexOf(c)]||{id:CODES.indexOf(c)+1,code:c,self_study:c!=='A1'};
+const codeOf=id=>{const l=levels.find(x=>x.id===id);return l&&l.code||CODES[id-1]};
+
+function route(){
+  const active=enrolls.find(x=>x.status==='active');
+  const trial=enrolls.find(x=>x.status==='trial');
+  if(active)return courseMap(active);
+  if(trial&&trial.track==='self_study')return courseMap(trial);
+  if(trial&&trial.track==='teacher_led')return teacherLed(trial);
+  if(profile.self_level&&profile.self_level!=='A1'&&!profile.chosen_track)return chooseTrack();
+  return chooseLevel();
+}
+
+/* ---------- page frame (sidebar from the Aula design) ---------- */
+function frame(inner,{nav=true}={}){
   const m=user.user_metadata||{},mail=user.email||'';
-  /* Google sometimes sends names in lowercase ("daniel correa"); show them capitalised. */
-  const full=(m.full_name||m.name||'').trim().replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase()),first=full.split(/\s+/)[0]||mail.split('@')[0];
+  const full=(m.full_name||m.name||'').trim().replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
+  nameFirst=full.split(/\s+/)[0]||mail.split('@')[0];
   const initials=(full?full.split(/\s+/).slice(0,2).map(w=>w[0]).join(''):mail[0]||'?').toUpperCase();
-  const pic=m.avatar_url||m.picture;
-  const soon=T('Soon','Скоро');
+  const pic=m.avatar_url||m.picture,soon=T('Soon','Скоро');
   app.className='shell';
   app.innerHTML=`<aside>
       <a class="brand" href="${esc(C.siteUrl||'/')}"><span class="mark" aria-hidden="true">ñ</span><b>Español con Daniel</b></a>
-      <nav aria-label="${T('Main','Главное')}">
+      ${nav?`<nav aria-label="${T('Main','Главное')}">
         <a class="nav on" href="./" aria-current="page">${icon(I.home)}${T('Home','Главная')}</a>
-        <span class="nav">${icon(I.play)}${T('Self-study','Самостоятельно')}<small>${soon}</small></span>
         <span class="nav">${icon(I.cam)}${T('Live classes','Живые уроки')}<small>${soon}</small></span>
         <span class="nav">${icon(I.pen)}${T('Feedback','Отзывы учителя')}<small>${soon}</small></span>
-      </nav>
+        ${profile.is_admin?`<a class="nav" href="../admin/">${icon(I.pen)}${T('Course editor','Редактор курса')}</a>`:''}
+      </nav>`:''}
       <div class="me"><span class="av">${pic?`<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">`:esc(initials)}</span>
-        <div><b>${esc(full||first)}</b><span>${esc(mail)}</span></div></div>
+        <div><b>${esc(full||nameFirst)}</b><span>${esc(mail)}</span></div></div>
       <button class="out" id="out" type="button">${T('Log out','Выйти')}</button>
-    </aside>
-    <main>
-      <div class="head"><div><h1>¡Hola, ${esc(first)}!</h1><p>${T('Welcome to your student area.','Добро пожаловать в кабинет ученика.')}</p></div>
-        <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div></div>
-      ${demo?`<p class="notice">${T('Preview only: Supabase isn’t connected yet, so this is a sample student.','Только просмотр: Supabase ещё не подключён, поэтому здесь пример ученика.')}</p>`:''}
-      <div class="grid">
-        <section class="card welcome"><h2>${T('You’re in. Your lessons will live here.','Ты в кабинете. Здесь будут твои уроки.')}</h2>
-          <p>${T('Soon you’ll find your self-study path, your live classes with Daniel and his feedback after each one. For now, book a free first call to find your level and plan.','Скоро здесь появятся задания для самостоятельной работы, живые уроки с Даниэлем и его отзывы после каждого урока. А пока запишись на бесплатный первый созвон: определим уровень и составим план.')}</p>
-          <a class="btn white" href="${esc(C.bookingUrl||'#')}" target="_blank" rel="noopener">${T('Book a free call','Записаться на бесплатный созвон')}</a></section>
-        <section class="card"><h2>${T('Not sure of your level?','Не знаешь свой уровень?')}</h2>
-          <p>${T('Play Palabra, the 5-minute placement game, or try the 1-minute speaking check.','Сыграй в Palabra — игру на 5 минут для определения уровня — или пройди минутную проверку разговорной речи.')}</p>
-          <a class="btn line" href="${esc((C.siteUrl||'')+'/placement-game/')}">${T('Play Palabra','Играть в Palabra')}</a></section>
-      </div>
-      <div class="soon">
-        <section class="card"><span class="ic">${icon(I.play)}</span><h2>${T('Self-study','Самостоятельно')}</h2><p>${T('Short videos, exercises and quizzes at your own pace.','Короткие видео, упражнения и тесты в своём темпе.')}</p></section>
-        <section class="card"><span class="ic">${icon(I.cam)}</span><h2>${T('Live classes','Живые уроки')}</h2><p>${T('Book, move or cancel your lessons with Daniel.','Записывайся, переноси и отменяй уроки с Даниэлем.')}</p></section>
-        <section class="card"><span class="ic">${icon(I.pen)}</span><h2>${T('Feedback','Отзывы учителя')}</h2><p>${T('Corrections and notes after every class.','Исправления и заметки после каждого урока.')}</p></section>
-      </div>
-    </main>`;
-  document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(e){}
-    if(sb)sb.from('profiles').update({lang:b.dataset.setlang}).eq('id',user.id).then(()=>location.reload());else location.reload()});
-  document.getElementById('out').onclick=async()=>{if(sb)await sb.auth.signOut();location.replace(LOGIN)};
+    </aside><main>${inner}</main>`;
+  $('#out').onclick=async()=>{await sb.auth.signOut();location.replace(LOGIN)};
+  document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(_){}location.reload()});
+  document.querySelectorAll('[data-goal]').forEach(a=>a.addEventListener('click',()=>goal(a.dataset.goal,{item:a.dataset.item||'',level:profile.self_level||''})));
+  window.scrollTo(0,0);
+}
+const langSwitch=`<div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>`;
+
+/* ---------- 1. Where are you with Spanish? ---------- */
+const LEVEL_TEXT={
+  A1:[T('I’m starting from zero, or I know a few words','Начинаю с нуля или знаю пару слов'),T('Complete beginner','Полный новичок')],
+  A2:[T('I can introduce myself, order in a café and talk about my day','Могу представиться, заказать в кафе и рассказать о своём дне'),T('Basic level','Базовый уровень')],
+  B1:[T('I can talk about the past and my plans, with some pauses','Могу рассказать о прошлом и планах, но с паузами'),T('Intermediate','Средний уровень')],
+  B2:[T('I can discuss work, the news and my opinions','Могу обсуждать работу, новости и своё мнение'),T('Upper intermediate','Выше среднего')]};
+function chooseLevel(){
+  let pick=profile.self_level||null;
+  frame(`<div class="head"><div></div>${langSwitch}</div><section class="step">
+    <div class="step-n">${T('Step 1 of 2','Шаг 1 из 2')}</div>
+    <h1>${T(`Hi ${esc(nameFirst)}! Where are you with Spanish?`,`Привет, ${esc(nameFirst)}! Как у тебя с испанским?`)}</h1>
+    <p>${T('Pick what sounds most like you. You can change it later.','Выбери, что больше всего похоже на тебя. Потом можно поменять.')}</p>
+    <div class="opts" role="radiogroup" aria-label="${T('Your level','Твой уровень')}">
+      ${CODES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c}" data-level="${c}"><span class="code">${c}</span><span><b>${LEVEL_TEXT[c][0]}</b><span class="s">${LEVEL_TEXT[c][1]}</span></span></button>`).join('')}
+      <button type="button" class="opt" disabled><span class="code">?</span><span><b>${T('Not sure? Take the level test','Не уверен(а)? Пройди тест уровня')}</b><span class="s">${T('Speaking, listening, reading and writing — 10 minutes','Говорение, аудирование, чтение и письмо — 10 минут')}</span></span><span class="soon">${T('Soon','Скоро')}</span></button>
+    </div>
+    <div class="actions"><button class="btn primary" id="next" ${pick?'':'disabled'}>${T('Continue','Дальше')}</button></div>
+    <p class="err" id="err"></p></section>`,{nav:false});
+  document.querySelectorAll('[data-level]').forEach(b=>b.onclick=()=>{pick=b.dataset.level;
+    document.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
+  $('#next').onclick=async()=>{
+    $('#next').disabled=true;
+    const v={self_level:pick,onboarded_at:new Date().toISOString(),chosen_track:pick==='A1'?'teacher_led':null};
+    const {error}=await sb.from('profiles').update(v).eq('id',user.id);
+    if(error){$('#err').textContent=error.message;$('#next').disabled=false;return}
+    Object.assign(profile,v);goal('lms_level_selected',{level:pick});
+    if(pick==='A1'){const ok=await startTrial('A1','teacher_led');if(ok)route()}else chooseTrack();
+  };
 }
 
-(async()=>{
-  if(!sb)return render({email:'maria@example.com',user_metadata:{full_name:'María García'}},true);
-  const linkError=/error=/.test(location.hash);
-  const {data}=await sb.auth.getSession();
-  const session=data&&data.session;
-  if(!session)return location.replace(LOGIN+(linkError?'?error=link':''));
-  if(location.href.includes('#'))history.replaceState(null,'',location.pathname);
-  render(session.user,false);
-  /* Note when the student was last here, so Daniel can see who is active. */
-  sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',session.user.id).then(()=>{});
-  /* Daniel (the admin) gets a link to the course editor. */
-  sb.from('profiles').select('is_admin').eq('id',session.user.id).single().then(({data})=>{
-    if(data&&data.is_admin)document.querySelector('nav').insertAdjacentHTML('beforeend',`<a class="nav" href="../admin/">${icon(I.pen)}${T('Course editor','Редактор курса')}</a>`)});
-  sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.replace(LOGIN)});
-})();
+/* ---------- 2. How do you want to learn? (A2+, no prices here on purpose) ---------- */
+function chooseTrack(){
+  let pick=profile.chosen_track||profile.intent||null;
+  const stage=(live)=>`<div class="stages"><span class="st">${T('Explain','Объяснение')}</span><span class="st ${live?'':'alone'}">${T('Practise','Практика')}</span><span class="st">${T('Speak','Разговор')}</span></div>`;
+  frame(`<div class="head"><div></div>${langSwitch}</div><section class="step" style="max-width:860px">
+    <div class="step-n">${T('Step 2 of 2','Шаг 2 из 2')}</div>
+    <h1>${T('How would you like to learn?','Как тебе удобнее учиться?')}</h1>
+    <p>${T(`Level ${esc(profile.self_level)}. Both ways follow the same lessons; the difference is what you do with Daniel.`,`Уровень ${esc(profile.self_level)}. Уроки одни и те же — разница в том, что ты делаешь вместе с Даниэлем.`)}</p>
+    <div class="tracks" role="radiogroup">
+      <button type="button" class="track" role="radio" aria-checked="${pick==='teacher_led'}" data-track="teacher_led">
+        <h2>${T('Live lessons with Daniel','Живые уроки с Даниэлем')}</h2>
+        <p>${T('Every lesson happens on a 50-minute video call: Daniel explains, you practise together, then you speak.','Каждый урок — 50 минут по видеосвязи: Даниэль объясняет, вы вместе практикуетесь, потом ты говоришь.')}</p>
+        ${stage(true)}
+        <ul><li>${T('2–3 lessons a week at fixed times','2–3 урока в неделю в удобное время')}</li><li>${T('Best if you want structure and someone to keep you on track','Если нужна структура и поддержка преподавателя')}</li><li>${T('One-to-one or in a mini-group','Индивидуально или в мини-группе')}</li></ul>
+      </button>
+      <button type="button" class="track" role="radio" aria-checked="${pick==='self_study'}" data-track="self_study">
+        <span class="tag">${T('First lesson free','Первый урок бесплатно')}</span>
+        <h2>${T('On your own + speaking with Daniel','Сам(а) + разговор с Даниэлем')}</h2>
+        <p>${T('Do the explanations and exercises at your own pace, then book short 25-minute speaking sessions with Daniel whenever you’re ready.','Изучай объяснения и делай упражнения в своём темпе, а потом записывайся на короткие 25-минутные разговорные сессии с Даниэлем, когда будешь готов(а).')}</p>
+        ${stage(false)}
+        <ul><li>${T('Study whenever it suits you','Занимайся, когда удобно')}</li><li>${T('Speaking sessions as often as you like','Разговорные сессии — сколько захочешь')}</li><li>${T('Best for busy or changing schedules','Если график плотный или меняется')}</li></ul>
+      </button>
+    </div>
+    <div class="actions"><button class="btn primary" id="next" ${pick?'':'disabled'}>${T('Continue','Дальше')}</button><button class="link" id="back">${T('← Change my level','← Изменить уровень')}</button></div>
+    <p class="err" id="err"></p></section>`,{nav:false});
+  document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{pick=b.dataset.track;
+    document.querySelectorAll('[data-track]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
+  $('#back').onclick=()=>chooseLevel();
+  $('#next').onclick=async()=>{$('#next').disabled=true;
+    const {error}=await sb.from('profiles').update({chosen_track:pick}).eq('id',user.id);
+    if(error){$('#err').textContent=error.message;$('#next').disabled=false;return}
+    profile.chosen_track=pick;try{localStorage.removeItem('lms-track')}catch(_){}
+    goal('lms_track_selected',{track:pick,level:profile.self_level});
+    if(await startTrial(profile.self_level,pick))route();else $('#next').disabled=false};
+}
+/* A trial is the student's own choice of level + track. Only one at a time; Daniel turns it "active" after payment. */
+async function startTrial(code,track){
+  const lvl=lvlByCode(code);
+  await sb.from('enrollments').delete().eq('user_id',user.id).eq('status','trial');
+  const {data,error}=await sb.from('enrollments').insert({user_id:user.id,level_id:lvl.id,track,status:'trial'}).select().single();
+  if(error){const e=$('#err');if(e)e.textContent=error.message;return false}
+  enrolls=enrolls.filter(x=>x.status!=='trial').concat(data);return true;
+}
+async function restart(){
+  if(!confirm(T('Start again and pick your level and way of learning?','Начать заново и выбрать уровень и способ обучения?')))return;
+  await sb.from('enrollments').delete().eq('user_id',user.id).eq('status','trial');
+  await sb.from('profiles').update({self_level:null,chosen_track:null}).eq('id',user.id);
+  enrolls=enrolls.filter(x=>x.status!=='trial');profile.self_level=null;profile.chosen_track=null;chooseLevel();
+}
+
+/* ---------- 3a. Teacher-led: consultation + prices (buy via WhatsApp for now) ---------- */
+function packs(list,kind,label){
+  return list.map((p,i)=>`<div class="pack"><div><b>${T(`${p.n} lessons`,`${p.n} уроков`)}${i===list.length-1?`<span class="best">${T('best value','выгоднее всего')}</span>`:''}</b><span>${usd(p.each)} ${T('per lesson','за урок')} · ${usd(p.n*p.each)} ${T('total','всего')}</span></div>
+    <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="${kind}-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} ${label} lessons (level ${profile.self_level}).`,`Привет, Даниэль! Хочу купить ${p.n} ${label} уроков (уровень ${profile.self_level}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a></div>`).join('');
+}
+function teacherLed(trial){
+  const code=codeOf(trial.level_id),isA1=code==='A1';
+  frame(`<div class="head"><div><h1>${T(`Let’s plan your lessons, ${esc(nameFirst)}`,`Спланируем твои уроки, ${esc(nameFirst)}`)}</h1>
+      <p>${T(`Level ${code} · Live lessons with Daniel`,`Уровень ${code} · Живые уроки с Даниэлем`)}</p></div>${langSwitch}</div>
+    <section class="card cta"><div><h2>${T('Start with a free 20-minute consultation','Начни с бесплатной 20-минутной консультации')}</h2>
+      <p>${T('We’ll check your level, set a goal and find times that suit you. Online, and in Russian if you like.','Проверим уровень, поставим цель и подберём удобное время. Онлайн, можно по-русски.')}</p></div>
+      <a class="btn" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="teacher-led">${T('Book a free consultation','Записаться на консультацию')}</a></section>
+    ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why A1 is always taught live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому уровень A1 всегда проходит вживую.')}</p>`:''}
+    <h2 style="margin:30px 0 4px;font-size:20px">${T('Already sure? Choose a pack','Уже решил(а)? Выбери пакет')}</h2>
+    <p class="muted">${T('50-minute lessons. The bigger the pack, the cheaper each lesson. Payment and schedule are arranged with Daniel on WhatsApp.','Уроки по 50 минут. Чем больше пакет, тем дешевле урок. Оплату и расписание обсудим с Даниэлем в WhatsApp.')}</p>
+    <div class="prices">
+      <section class="card"><h3 class="h3">${T('One-to-one','Индивидуально')}</h3><p class="muted">${T('All the attention on you','Всё внимание — тебе')}</p>${packs(P.oneToOne||[],'one-to-one',T('one-to-one','индивидуальных'))}</section>
+      <section class="card"><h3 class="h3">${T('Mini-group','Мини-группа')}</h3><p class="muted">${T('Real dialogues with other learners','Живые диалоги с другими учениками')}</p>${packs(P.group||[],'group',T('mini-group','групповых'))}</section>
+    </div>
+    <p style="margin-top:22px"><button class="link" id="restart">${T('Change my level or way of learning','Изменить уровень или способ обучения')}</button></p>`);
+  $('#restart').onclick=restart;
+}
+
+/* ---------- 3b / 4. Course map: self-study trial or paid access ---------- */
+async function courseMap(enr){
+  const code=codeOf(enr.level_id),trial=enr.status==='trial',selfStudy=enr.track==='self_study';
+  frame(`<div class="spin" style="margin:80px auto"></div>`);
+  const [u,s]=await Promise.all([
+    sb.from('units').select('*').eq('level_id',enr.level_id).order('position'),
+    sb.from('lessons').select('id,unit_id,position,title_en,title_ru,goal_en,goal_ru,is_free,published').eq('published',true).order('position')]);
+  const units=u.data||[],unitIds=new Set(units.map(x=>x.id));
+  const lessons=(s.data||[]).filter(x=>unitIds.has(x.unit_id));
+  const open=l=>!trial||(selfStudy&&l.is_free);
+  /* Progress: how many activities of each lesson the student has finished. */
+  const openIds=lessons.filter(open).map(l=>l.id);
+  let counts={},doneBy={};
+  if(openIds.length){
+    const {data:acts}=await sb.from('activities').select('id,lesson_id,stage').in('lesson_id',openIds);
+    const {data:prog}=await sb.from('progress').select('activity_id').eq('user_id',user.id);
+    const done=new Set((prog||[]).map(p=>p.activity_id));
+    (acts||[]).filter(a=>!selfStudy||a.stage!=='produce').forEach(a=>{counts[a.lesson_id]=(counts[a.lesson_id]||0)+1;if(done.has(a.id))doneBy[a.lesson_id]=(doneBy[a.lesson_id]||0)+1});
+  }
+  const pct=id=>counts[id]?Math.round(100*(doneBy[id]||0)/counts[id]):0;
+  const next=lessons.find(l=>open(l)&&pct(l.id)<100)||lessons.find(open);
+  const trackLabel=selfStudy?T('Self-study + speaking','Самостоятельно + разговор'):T('Live lessons','Живые уроки');
+  const lessonRow=l=>{const ok=open(l),p=pct(l.id);
+    return ok?`<a class="les${p===100?' done':''}" href="../lesson/?id=${l.id}"><span class="n">${p===100?'✓':l.position}</span><span class="t"><b>${esc(L(l,'title'))}</b><span>${esc(L(l,'goal'))}</span></span><span class="r">${l.is_free&&trial?T('Free','Бесплатно'):p?p+'%':''}</span></a>`
+      :`<div class="les locked"><span class="n">${icon(I.lock)}</span><span class="t"><b>${esc(L(l,'title'))}</b></span></div>`};
+  const sp=P.speaking||[],ss=P.selfStudy||{},left=4-CODES.indexOf(code); // self-study levels from this one up to B2
+  const unlock=`<section class="card"><h3 class="h3">${T('Unlock the whole course','Открой весь курс')}</h3>
+      <p class="muted">${T('60 lessons per level: explanations, videos and exercises. Speaking sessions are booked separately.','60 уроков на уровень: объяснения, видео и упражнения. Разговорные сессии — отдельно.')}</p>
+      ${[1,2,3].filter(n=>n<=left).map(n=>{const lv=CODES.slice(CODES.indexOf(code),CODES.indexOf(code)+n).join(' + ');
+        return `<div class="pack"><div><b>${lv}</b><span>${n===1?T('1 level','1 уровень'):T(`${n} levels`,`${n} уровня`)}</span></div>
+        <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="selfstudy-${n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy the self-study course: ${lv}.`,`Привет, Даниэль! Хочу купить самостоятельный курс: ${lv}.`)))}">${icon(I.wa)}${usd(ss[n])}</a></div>`}).join('')}
+    </section>`;
+  const speaking=`<section class="card"><h3 class="h3">${T('Speaking sessions with Daniel','Разговорные сессии с Даниэлем')}</h3>
+      <p class="muted">${T('25 minutes of speaking only, using what you practised in your lessons. Book as many as you like.','25 минут только разговора — на материале твоих уроков. Сколько захочешь.')}</p>
+      ${sp.map((p,i)=>`<div class="pack"><div><b>${T(`${p.n} sessions`,`${p.n} сессий`)}${i===sp.length-1?`<span class="best">${T('best value','выгоднее всего')}</span>`:''}</b><span>${usd(p.each)} ${T('each','за сессию')} · ${usd(p.n*p.each)} ${T('total','всего')}</span></div>
+        <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="speaking-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} speaking sessions (level ${code}).`,`Привет, Даниэль! Хочу купить ${p.n} разговорных сессий (уровень ${code}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a></div>`).join('')}
+    </section>`;
+  frame(`<div class="head"><div><h1>¡Hola, ${esc(nameFirst)}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p></div>${langSwitch}</div>
+    ${next?`<section class="card free"><div><div class="k">${trial?T('Your free lesson','Твой бесплатный урок'):T('Continue','Продолжить')}</div><h2>${esc(L(next,'title'))}</h2><p>${esc(L(next,'goal'))}</p>
+      <div class="bar" aria-hidden="true"><i style="width:${pct(next.id)}%"></i></div></div>
+      <a class="btn" href="../lesson/?id=${next.id}" data-goal="${trial?'lms_free_lesson_open':'lms_lesson_open'}">${pct(next.id)?T('Continue','Продолжить'):T('Start the lesson','Начать урок')}</a></section>`
+      :`<div class="empty">${T('Lessons for your level are on their way. Daniel is preparing them.','Уроки для твоего уровня скоро появятся — Даниэль их готовит.')}</div>`}
+    <div class="cols">
+      <section>${units.filter(u=>lessons.some(l=>l.unit_id===u.id)).map(u=>`<div class="unit"><h3>${T('Unit','Раздел')} ${u.position} · ${esc(L(u,'title'))}</h3>${lessons.filter(l=>l.unit_id===u.id).map(lessonRow).join('')}</div>`).join('')}</section>
+      <div style="display:grid;gap:18px">${selfStudy?(trial?unlock:'')+speaking:`<section class="card"><h3 class="h3">${T('Your next live lesson','Твой следующий урок')}</h3><p class="muted">${T('Book or move lessons with Daniel on WhatsApp.','Записывайся и переноси уроки с Даниэлем в WhatsApp.')}</p><a class="btn wa" style="margin-top:12px" target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I’d like to book my next lesson.','Привет, Даниэль! Хочу записаться на следующий урок.')))}">${icon(I.wa)}WhatsApp</a></section>`}</div>
+    </div>
+    ${trial?`<p style="margin-top:22px"><button class="link" id="restart">${T('Change my level or way of learning','Изменить уровень или способ обучения')}</button></p>`:''}`);
+  const r=$('#restart');if(r)r.onclick=restart;
+}
 </script>
 </body></html>

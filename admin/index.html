@@ -129,6 +129,8 @@ const TYPES={
   roleplay:{label:'Role-play',stages:['produce'],fields:[BI('situation','Situation',true),BI('student_role','Student’s role',true),BI('teacher_role','Daniel’s role',true),
     {k:'useful',t:'lines',label:'Useful phrases (one per line)'}]}
 };
+/* Levels show their CEFR code (A1…B2) once 005_levels_onboarding.sql has run. */
+const LV=l=>l?(l.code||('Level '+l.id)):'';
 let me=null,levels=[],units=[],lessons=[],acts=[],cur=null,view='course';
 
 /* ---------- start ---------- */
@@ -147,7 +149,7 @@ async function loadTree(){
   const [l,u,s]=await Promise.all([
     sb.from('levels').select('*').order('id'),
     sb.from('units').select('*').order('position'),
-    sb.from('lessons').select('id,unit_id,position,title_en,title_ru,published').order('position')]);
+    sb.from('lessons').select('id,unit_id,position,title_en,title_ru,published,is_free').order('position')]);
   levels=l.data||[];units=u.data||[];lessons=s.data||[];
 }
 function shell(){
@@ -180,11 +182,11 @@ function route(){
 function renderTree(){
   const t=document.getElementById('tree');
   t.innerHTML=levels.map(l=>`<section class="lvl">
-      <div class="lvl-h"><h3>Level ${l.id}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
+      <div class="lvl-h"><h3>${esc(LV(l))}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
       <div style="padding:0 8px 4px;font-size:12.5px;color:var(--soft)">${esc(l.title_en)}</div>
       ${units.filter(u=>u.level_id===l.id).map(u=>`<div class="unit">
         <button class="unit-h" data-unit="${u.id}">Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
-        ${lessons.filter(s=>s.unit_id===u.id).map(s=>`<button class="lesson-l${cur&&cur.id===s.id?' on':''}" data-lesson="${s.id}"><span class="dot${s.published?' pub':''}" title="${s.published?'Published':'Draft'}"></span>${s.position}. ${esc(s.title_en||'Untitled lesson')}</button>`).join('')}
+        ${lessons.filter(s=>s.unit_id===u.id).map(s=>`<button class="lesson-l${cur&&cur.id===s.id?' on':''}" data-lesson="${s.id}"><span class="dot${s.published?' pub':''}" title="${s.published?'Published':'Draft'}"></span>${s.position}. ${esc(s.title_en||'Untitled lesson')}${s.is_free?' <span class="badge">free</span>':''}</button>`).join('')}
         <button class="add" data-addlesson="${u.id}">+ Lesson</button></div>`).join('')}
       <button class="add lvl-add" data-addunit="${l.id}">+ Unit</button>
     </section>`).join('')+`<p class="help" style="padding:0 8px">Green dot = published (students can see it). Grey = draft.</p>`;
@@ -209,7 +211,7 @@ async function addLesson(unitId){
 function openUnit(id){
   cur=null;const u=units.find(x=>x.id===id);if(!u)return route();
   const main=document.getElementById('main');
-  main.innerHTML=`<div class="head"><div><h1>Unit ${u.position}</h1><p>Level ${u.level_id}</p></div></div>
+  main.innerHTML=`<div class="head"><div><h1>Unit ${u.position}</h1><p>${esc(LV(levels.find(x=>x.id===u.level_id)))}</p></div></div>
     <div class="card"><div class="grid2">
       <div class="field"><label for="u_en">Title (English)</label><input type="text" id="u_en" value="${esc(u.title_en)}"></div>
       <div class="field"><label for="u_ru">Title (Russian)</label><input type="text" id="u_ru" value="${esc(u.title_ru)}"></div>
@@ -240,7 +242,7 @@ function renderLesson(){
   const mins=s=>acts.filter(a=>a.stage===s).reduce((n,a)=>n+(a.minutes||0),0);
   const pm=mins('present'),qm=mins('practice'),rm=mins('produce');
   const main=document.getElementById('main');
-  main.innerHTML=`<div class="head"><div><h1>${esc(L.title_en||'Untitled lesson')}</h1><p>Level ${u.level_id} · Unit ${u.position} · Lesson ${L.position} · ${L.published?'<b style="color:#16A34A">Published</b>':'Draft'}</p></div></div>
+  main.innerHTML=`<div class="head"><div><h1>${esc(L.title_en||'Untitled lesson')}</h1><p>${esc(LV(lvl))} · Unit ${u.position} · Lesson ${L.position} · ${L.published?'<b style="color:#16A34A">Published</b>':'Draft'}${L.is_free?' · <b style="color:var(--produce)">Free trial lesson</b>':''}</p></div></div>
     <div class="card">
       <div class="grid2">
         <div class="field"><label for="l_en">Title (English)</label><input type="text" id="l_en" value="${esc(L.title_en)}"></div>
@@ -248,7 +250,8 @@ function renderLesson(){
         <div class="field"><label for="l_gen">Goal (English) — “By the end you can…”</label><textarea id="l_gen">${esc(L.goal_en)}</textarea></div>
         <div class="field"><label for="l_gru">Goal (Russian)</label><textarea id="l_gru">${esc(L.goal_ru)}</textarea></div>
         <div class="field"><label for="l_pos">Lesson number</label><input type="number" id="l_pos" min="1" value="${L.position}"></div>
-        <div class="field" style="align-self:end"><label class="check"><input type="checkbox" id="l_pub" ${L.published?'checked':''}> Published (students can see it)</label></div>
+        <div class="field" style="align-self:end"><label class="check"><input type="checkbox" id="l_pub" ${L.published?'checked':''}> Published (students can see it)</label>
+          <label class="check" style="margin-top:8px"><input type="checkbox" id="l_free" ${L.is_free?'checked':''}> Free trial lesson (open to self-study students before they pay)</label></div>
       </div>
       <div class="row-actions"><button class="btn primary" id="l_save">Save lesson</button><button class="btn danger" id="l_del">Delete lesson</button><span class="saved" id="l_msg"></span></div>
     </div>
@@ -270,7 +273,7 @@ function renderLesson(){
           <button class="btn line" data-edit="${a.id}">Edit</button></div>`).join(''):`<div class="none">No ${name.toLowerCase()} activities yet.</div>`}
       </section>`}).join('')}`;
   document.getElementById('l_save').onclick=async()=>{
-    const v={title_en:val('l_en'),title_ru:val('l_ru'),goal_en:val('l_gen'),goal_ru:val('l_gru'),position:+val('l_pos')||1,published:document.getElementById('l_pub').checked,updated_at:new Date().toISOString()};
+    const v={title_en:val('l_en'),title_ru:val('l_ru'),goal_en:val('l_gen'),goal_ru:val('l_gru'),position:+val('l_pos')||1,published:document.getElementById('l_pub').checked,is_free:document.getElementById('l_free').checked,updated_at:new Date().toISOString()};
     const {error}=await sb.from('lessons').update(v).eq('id',L.id);
     if(!error){Object.assign(L,v);const t=lessons.find(s=>s.id===L.id);Object.assign(t,v);lessons.sort((a,b)=>a.position-b.position);renderLesson();renderTree()}
     msg('l_msg',error)};
@@ -379,18 +382,19 @@ function editActivity(a,stage){
 /* ---------- students: who studies which level, and how ---------- */
 async function students(){
   const main=document.getElementById('main');main.innerHTML='<div class="spin"></div>';
-  const [p,e]=await Promise.all([sb.from('profiles').select('id,email,full_name,lang,created_at,last_seen_at,is_admin').order('created_at',{ascending:false}),sb.from('enrollments').select('*')]);
+  const [p,e]=await Promise.all([sb.from('profiles').select('*').order('created_at',{ascending:false}),sb.from('enrollments').select('*')]);
   if(p.error)return main.innerHTML=`<div class="empty err">${esc(p.error.message)}</div>`;
   const enr=e.data||[];
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
   const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
   const cap=s=>String(s).replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
-  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Give each student a level and a track: they’ll only see lessons from their level.</p></div></div>
+  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Once they’ve paid, press <b>Activate</b>, or give access yourself below. They only see lessons from their level.</p></div></div>
     <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th></tr></thead><tbody>
     ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
-      <td>${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr">Level ${x.level_id} · ${trackName(x.track)}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
-        <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">Level ${l.id}</option>`).join('')}</select>
+      <td>${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}</div>`:''}
+        ${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr" style="${x.status==='trial'?'background:#FDEBDD;color:#C2410C':''}">${esc(LV(levels.find(l=>l.id===x.level_id)))} · ${trackName(x.track)} · ${x.status==='trial'?'Trial':'Active'}${x.status==='trial'?`<button data-activate="${s.id}|${x.level_id}|${x.track}" aria-label="Activate" title="Activate (paid)" style="width:auto;padding:0 8px;border-radius:12px;font-size:11.5px;font-weight:700;color:#16A34A">Activate</button>`:''}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
+        <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">${esc(LV(l))}</option>`).join('')}</select>
           <select data-trk="${s.id}" aria-label="Track"><option value="teacher_led">Teacher-led</option><option value="self_study">Self-study</option></select>
           <button class="btn line" data-enrol="${s.id}">Give access</button></div></td></tr>`).join('')}
     </tbody></table><p class="err" id="s_err" style="margin-top:10px"></p>`;
@@ -400,10 +404,14 @@ async function students(){
     if(t.selectedOptions[0].disabled)t.value=l.teacher_led?'teacher_led':'self_study'};
   main.querySelectorAll('[data-lvl]').forEach(s=>{sync(s.dataset.lvl);s.onchange=()=>sync(s.dataset.lvl)});
   main.querySelectorAll('[data-enrol]').forEach(b=>b.onclick=async()=>{const id=b.dataset.enrol;
-    const {error}=await sb.from('enrollments').upsert({user_id:id,level_id:+main.querySelector(`[data-lvl="${id}"]`).value,track:main.querySelector(`[data-trk="${id}"]`).value});
+    const {error}=await sb.from('enrollments').upsert({user_id:id,level_id:+main.querySelector(`[data-lvl="${id}"]`).value,track:main.querySelector(`[data-trk="${id}"]`).value,status:'active'});
+    if(error)return document.getElementById('s_err').textContent=error.message;students()});
+  main.querySelectorAll('[data-activate]').forEach(b=>b.onclick=async()=>{const [id,l,t]=b.dataset.activate.split('|');
+    if(!confirm('Mark this access as paid (active)? The student will see every published lesson of the level.'))return;
+    const {error}=await sb.from('enrollments').update({status:'active'}).eq('user_id',id).eq('level_id',+l);
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
   main.querySelectorAll('[data-unenrol]').forEach(b=>b.onclick=async()=>{const [id,l]=b.dataset.unenrol.split('|');
-    if(!confirm(`Remove Level ${l} access for this student? Their progress is kept.`))return;
+    if(!confirm(`Remove this access for the student? Their progress is kept.`))return;
     const {error}=await sb.from('enrollments').delete().eq('user_id',id).eq('level_id',+l);
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
 }

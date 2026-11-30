@@ -66,6 +66,8 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let email='',cooldown=0,timer=0;
 /* The main site's "Sign up" button adds ?signup=1: same form, welcoming wording. */
 const SIGNUP=new URLSearchParams(location.search).has('signup');
+/* The landing page's "Two ways to learn" buttons add &track=self_study or teacher_led; the home page preselects it. */
+(()=>{const t=new URLSearchParams(location.search).get('track');if(t==='self_study'||t==='teacher_led'){try{localStorage.setItem('lms-track',t)}catch(e){}}})();
 try{email=sessionStorage.getItem('lms-email')||''}catch(e){}
 
 document.title=SIGNUP?T('Sign up · Español con Daniel','Регистрация · Español con Daniel'):T('Log in · Español con Daniel','Вход · Español con Daniel');
