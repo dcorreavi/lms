@@ -384,9 +384,10 @@ async function students(){
   const enr=e.data||[];
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
   const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
+  const cap=s=>String(s).replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
   main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Give each student a level and a track: they’ll only see lessons from their level.</p></div></div>
     <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th></tr></thead><tbody>
-    ${p.data.map(s=>`<tr><td><b>${esc(s.full_name||s.email.split('@')[0])}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
+    ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
       <td>${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr">Level ${x.level_id} · ${trackName(x.track)}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
         <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">Level ${l.id}</option>`).join('')}</select>
