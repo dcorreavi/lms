@@ -248,7 +248,7 @@ function chooseTrack(){
         <h2>${T('Live lessons with Daniel','Живые уроки с Даниэлем')}</h2>
         <p>${T('Every lesson happens on a 50-minute video call: Daniel explains, you practise together, then you speak.','Каждый урок — 50 минут по видеосвязи: Даниэль объясняет, вы вместе практикуетесь, потом ты говоришь.')}</p>
         ${stage(true)}
-        <ul><li>${T('2–3 lessons a week at fixed times','2–3 урока в неделю в удобное время')}</li><li>${T('Best if you want structure and someone to keep you on track','Если нужна структура и поддержка преподавателя')}</li><li>${T('One-to-one or in a mini-group','Индивидуально или в мини-группе')}</li></ul>
+        <ul><li>${T('2–3 lessons a week at fixed times','2–3 урока в неделю в удобное время')}</li><li>${T('Best if you want structure and someone to keep you on track','Если нужна структура и поддержка преподавателя')}</li><li>${((P.group||[]).length?T('One-to-one or in a mini-group','Индивидуально или в мини-группе'):T('One-to-one with Daniel','Индивидуально с Даниэлем'))}</li></ul>
       </button>
       <button type="button" class="track" role="radio" aria-checked="${pick==='self_study'}" data-track="self_study">
         <span class="tag">${T('First lesson free','Первый урок бесплатно')}</span>
@@ -306,9 +306,9 @@ function teacherLed(trial){
     ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why A1 is always taught live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому уровень A1 всегда проходит вживую.')}</p>`:''}
     <h2 style="margin:30px 0 4px;font-size:20px">${T('Already sure? Choose a pack','Уже решил(а)? Выбери пакет')}</h2>
     <p class="muted">${T('50-minute lessons. The bigger the pack, the cheaper each lesson. Payment and schedule are arranged with Daniel on WhatsApp.','Уроки по 50 минут. Чем больше пакет, тем дешевле урок. Оплату и расписание обсудим с Даниэлем в WhatsApp.')}</p>
-    <div class="prices">
+    <div class="prices" style="${(P.group||[]).length?'':'grid-template-columns:minmax(0,560px)'}">
       <section class="card"><h3 class="h3">${T('One-to-one','Индивидуально')}</h3><p class="muted">${T('All the attention on you','Всё внимание — тебе')}</p>${packs(P.oneToOne||[],'one-to-one',T('one-to-one','индивидуальных'))}</section>
-      <section class="card"><h3 class="h3">${T('Mini-group','Мини-группа')}</h3><p class="muted">${T('Real dialogues with other learners','Живые диалоги с другими учениками')}</p>${packs(P.group||[],'group',T('mini-group','групповых'))}</section>
+${(P.group||[]).length?`      <section class="card"><h3 class="h3">${T('Mini-group','Мини-группа')}</h3><p class="muted">${T('Real dialogues with other learners','Живые диалоги с другими учениками')}</p>${packs(P.group||[],'group',T('mini-group','групповых'))}</section>`:''}
     </div>
     <p style="margin-top:22px"><button class="link" id="restart">${T('Change my level or way of learning','Изменить уровень или способ обучения')}</button></p>`);
   $('#restart').onclick=restart;

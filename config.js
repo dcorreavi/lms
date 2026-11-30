@@ -15,7 +15,7 @@ window.LMS_CONFIG = {
   prices: {
     selfStudy: { 1: 150, 2: 280, 3: 360 },                       // 1 level, 2 levels, all 3 self-study levels (A2–B2)
     speaking:  [ { n: 4, each: 12 }, { n: 8, each: 10 }, { n: 16, each: 9 } ],   // 25-min speaking sessions
-    oneToOne:  [ { n: 4, each: 25 }, { n: 8, each: 22 }, { n: 16, each: 20 } ],  // teacher-led, 50 min
-    group:     [ { n: 4, each: 15 }, { n: 8, each: 13 }, { n: 16, each: 12 } ]   // teacher-led mini-group
+    oneToOne:  [ { n: 4, each: 25 }, { n: 8, each: 20 }, { n: 16, each: 18 } ],  // teacher-led one-to-one, 50 min
+    group:     []                                                                // mini-group: not offered for now (add packs here to bring it back)
   }
 };
