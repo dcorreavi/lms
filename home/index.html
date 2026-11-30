@@ -86,6 +86,11 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .btn .spin{width:16px;height:16px;border-width:2px}
 .best{margin-left:6px;padding:2px 7px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:11px;font-weight:700}
 .h3{font-size:16px;margin-bottom:4px}
+.lvls{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.lvls span{font-size:13px;color:var(--soft);margin-right:2px}
+.lvls button{min-width:48px;min-height:34px;padding:0 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font:700 14px/1 'Space Grotesk',sans-serif;color:var(--soft)}
+.lvls button:hover{border-color:#B9C4EE}
+.lvls button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
 .muted{color:var(--soft);font-size:13.5px}
 /* course map */
 .free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--accent);border-color:var(--accent);color:#fff}
@@ -221,7 +226,8 @@ const codeOf=id=>{const l=levels.find(x=>x.id===id);return l&&l.code||CODES[id-1
 
 function route(){
   const actives=enrolls.filter(x=>x.status==='active').sort((a,b)=>a.level_id-b.level_id);
-  const active=actives.find(x=>codeOf(x.level_id)===profile.self_level)||actives[0];
+  let last=0;try{last=+localStorage.getItem('lms-level')||0}catch(_){}
+  const active=actives.find(x=>x.level_id===last)||actives.find(x=>codeOf(x.level_id)===profile.self_level)||actives[0];
   const trial=enrolls.find(x=>x.status==='trial');
   if(active)return courseMap(active);
   if(trial&&trial.track==='self_study')return courseMap(trial);
@@ -415,7 +421,10 @@ async function courseMap(enr){
         ${buyBtn(`speaking_${p.n}`,T('Buy','Купить'))}</div>`).join('')}
       ${waAlt(T(`Hi Daniel! I’d like to buy speaking sessions (level ${code}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить разговорные сессии (уровень ${code}). У меня карта российского банка.`))}
     </section>`;
-  frame(`<div class="head"><div><h1>¡Hola${withName(', ')}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p></div>${langSwitch}</div>
+  /* Students who bought 2 or 3 levels switch between them here; the choice is remembered on this device. */
+  const mine=trial?[]:enrolls.filter(x=>x.status==='active').sort((a,b)=>a.level_id-b.level_id);
+  const lvlTabs=mine.length>1?`<div class="lvls" role="group" aria-label="${T('Your levels','Твои уровни')}"><span>${T('Your levels:','Твои уровни:')}</span>${mine.map(x=>`<button type="button" data-lvl-id="${x.level_id}" aria-pressed="${x.level_id===enr.level_id}">${esc(codeOf(x.level_id))}</button>`).join('')}</div>`:'';
+  frame(`<div class="head"><div><h1>¡Hola${withName(', ')}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p>${lvlTabs}</div>${langSwitch}</div>
     ${next?`<section class="card free"><div><div class="k">${trial?T('Your free lesson','Твой бесплатный урок'):T('Continue','Продолжить')}</div><h2>${esc(L(next,'title'))}</h2><p>${esc(L(next,'goal'))}</p>
       <div class="bar" aria-hidden="true"><i style="width:${pct(next.id)}%"></i></div></div>
       <a class="btn" href="../lesson/?id=${next.id}" data-goal="${trial?'lms_free_lesson_open':'lms_lesson_open'}">${pct(next.id)?T('Continue','Продолжить'):T('Start the lesson','Начать урок')}</a></section>`
@@ -427,6 +436,8 @@ async function courseMap(enr){
     </div>
     ${trial?`<p style="margin-top:22px"><button class="link" id="restart">${T('Change my level or way of learning','Изменить уровень или способ обучения')}</button></p>`:''}`);
   const r=$('#restart');if(r)r.onclick=restart;
+  document.querySelectorAll('[data-lvl-id]').forEach(b=>b.onclick=()=>{const id=+b.dataset.lvlId;if(id===enr.level_id)return;
+    try{localStorage.setItem('lms-level',id)}catch(_){}courseMap(mine.find(x=>x.level_id===id))});
 }
 </script>
 </body></html>
