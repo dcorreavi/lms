@@ -8,7 +8,7 @@ window.LMS_CONFIG = {
   siteUrl: 'https://learnspanishwithdaniel.xyz',
   bookingUrl: 'https://calendly.com/dcorreavi/free-consultation',   // free 20-min consultation
   speakingBookingUrl: '',      // Calendly link for the 25-min speaking session; until it exists, booking goes through WhatsApp
-  whatsapp: '57632274353',     // international format, digits only (no +)
+  whatsapp: '34632274353',     // +34 632 274 353 — international format, digits only (no +)
   vkPixel: '3812030',          // same VK Ads pixel as the main site
 
   /* Prices in US dollars. Change them here and every page follows. */
