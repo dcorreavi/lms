@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Editor · Español con Daniel</title>
+<link rel="icon" type="image/png" sizes="512x512" href="https://learnspanishwithdaniel.xyz/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB;--err:#B42318;
+  --present:#2F55D4;--present-bg:#EAEEFB;--practice:#0F766E;--practice-bg:#E1F4EF;--produce:#C2410C;--produce-bg:#FDEBDD}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:14.5px/1.45 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font:700 18px/1 'Space Grotesk',sans-serif}
+.brand b{font:700 16px/1.1 'Space Grotesk',sans-serif}.brand small{display:block;font-size:12px;color:var(--soft)}
+.tabs{display:flex;gap:4px;margin-left:12px}
+.tab{min-height:38px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--soft);font-weight:600}
+.tab.on{background:var(--tint);color:var(--accent)}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--soft)}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100dvh - 57px)}
+.tree{background:var(--card);border-right:1px solid var(--line);padding:16px 12px;overflow:auto}
+.lvl{margin-bottom:18px}
+.lvl-h{display:flex;align-items:center;gap:8px;padding:4px 8px}
+.lvl-h h3{font-size:15px}
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;background:var(--bg);font-size:11.5px;font-weight:600;color:var(--soft);white-space:nowrap}
+.unit{margin:6px 0 0}
+.unit-h{display:flex;align-items:center;gap:6px;width:100%;padding:6px 8px;border:0;border-radius:8px;background:none;text-align:left;font-weight:600;font-size:13.5px}
+.unit-h:hover{background:var(--bg)}
+.lesson-l{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px 6px 22px;border:0;border-radius:8px;background:none;text-align:left;color:var(--soft)}
+.lesson-l:hover{background:var(--bg);color:var(--ink)}.lesson-l.on{background:var(--tint);color:var(--accent);font-weight:600}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:#C9CBC4}.dot.pub{background:#16A34A}
+.add{display:block;width:100%;padding:5px 8px 5px 22px;border:0;background:none;text-align:left;color:var(--accent);font-size:13px;font-weight:600}
+.add.lvl-add{padding-left:8px}
+main{padding:28px clamp(16px,3vw,40px) 60px;max-width:1000px;width:100%}
+.empty{padding:60px 20px;text-align:center;color:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--soft);margin-bottom:4px}
+input[type=text],input[type=number],input[type=url],select,textarea{width:100%;padding:9px 11px;border:1px solid #D5D5CF;border-radius:9px;background:#fff;font-size:14px}
+textarea{min-height:84px;resize:vertical}
+.field{margin-bottom:12px}
+.row-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 14px;border-radius:9px;border:1px solid transparent;font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-d)}
+.btn.line{background:#fff;border-color:#D5D5CF}.btn.line:hover{background:var(--bg)}
+.btn.danger{background:#fff;border-color:#F1C4BE;color:var(--err)}
+.btn:disabled{opacity:.5;cursor:default}
+.check{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ink);margin:0}
+.check input{width:18px;height:18px}
+.saved{font-size:13px;color:#16A34A}.saved.err{color:var(--err)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
+.head h1{font-size:26px}.head p{color:var(--soft);margin-top:4px}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.sum{border-radius:12px;padding:12px 14px}.sum b{display:block;font-size:13px}.sum span{font-size:12.5px}
+.sum.present{background:var(--present-bg);color:var(--present)}.sum.practice{background:var(--practice-bg);color:var(--practice)}.sum.produce{background:var(--produce-bg);color:var(--produce)}
+.tracks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;font-size:13px;color:var(--soft)}
+.tracks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.tracks b{color:var(--ink)}
+.warn{color:var(--produce);font-weight:600}
+.stage{margin-bottom:22px}
+.stage-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.02em}
+.chip.present{background:var(--present-bg);color:var(--present)}.chip.practice{background:var(--practice-bg);color:var(--practice)}.chip.produce{background:var(--produce-bg);color:var(--produce)}
+.act{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.act.present{border-left-color:var(--present)}.act.practice{border-left-color:var(--practice)}.act.produce{border-left-color:var(--produce)}
+.act .t{flex:1;min-width:0}.act .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.act .t span{font-size:12.5px;color:var(--soft)}
+.icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--soft)}
+.icon-btn:hover{color:var(--ink)}.icon-btn:disabled{opacity:.35}
+.none{padding:12px;border:1px dashed var(--line);border-radius:12px;color:var(--soft);font-size:13px;text-align:center}
+dialog{width:min(760px,94vw);max-height:90dvh;padding:0;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}
+dialog::backdrop{background:#17181c66}
+.dlg-h{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+.dlg-b{padding:18px 20px}
+.dlg-f{display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:#fff}
+.rows{display:grid;gap:8px}
+.rowi{display:grid;gap:8px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.rowi .x{justify-self:end}
+.help{font-size:12.5px;color:var(--soft);margin-top:4px}
+.err{color:var(--err)}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:13.5px}
+th{font-size:12px;color:var(--soft);background:var(--bg)}
+.enr{display:inline-flex;align-items:center;gap:6px;margin:0 6px 6px 0;padding:3px 4px 3px 10px;border-radius:20px;background:var(--tint);color:var(--accent);font-size:12.5px;font-weight:600}
+.enr button{width:22px;height:22px;border:0;border-radius:50%;background:#fff;color:var(--soft);line-height:1}
+.addenr{display:flex;gap:6px;flex-wrap:wrap}.addenr select{width:auto;padding:6px 8px;font-size:13px}.addenr .btn{min-height:32px;font-size:13px}
+.spin{width:28px;height:28px;margin:80px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+@media(max-width:820px){.layout{grid-template-columns:1fr}.tree{border-right:0;border-bottom:1px solid var(--line);max-height:40vh}.grid2,.summary,.tracks{grid-template-columns:1fr}.top{flex-wrap:wrap}}
+</style>
+</head><body>
+<div id="app"><div class="spin" aria-label="Loading"></div></div>
+<dialog id="dlg"></dialog>
+<script src="../config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+'use strict';
+/* Daniel's editor for the course: levels → units → lessons → activities.
+   Every activity is tagged Present, Practice or Produce:
+   teacher-led students do all of it live (50 min); self-study students do Present + Practice alone
+   and book a 25-minute speaking session for the Produce activities.
+   Only an account with profiles.is_admin = true can open this page (the database enforces it too).
+   This page is for Daniel only, so it is in English. */
+const C=window.LMS_CONFIG||{};
+const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
+const app=document.getElementById('app'),dlg=document.getElementById('dlg');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STAGES=[['present','Present','Explain the new language: explanations, examples, videos.'],
+              ['practice','Practice','Controlled exercises with right/wrong answers.'],
+              ['produce','Produce','Free speaking: what you do live together, or in the 25-min session.']];
+const SESSION_MIN=25;
+const BI=(k,label,area)=>({k,t:'bi',label,area});
+const INSTR=BI('instructions','Instructions for the student');
+/* What each activity type asks for. The content is saved as JSON in activities.content. */
+const TYPES={
+  explain:{label:'Explanation',stages:['present'],fields:[BI('body','Explanation',true),
+    {k:'examples',t:'rows',label:'Examples',cols:[{k:'es',label:'Spanish'},{k:'en',label:'English'},{k:'ru',label:'Russian'}]}]},
+  video:{label:'Video',stages:['present'],fields:[{k:'url',t:'text',label:'Video link (YouTube, Vimeo or Loom)'},INSTR]},
+  choice:{label:'Multiple choice',stages:['practice'],fields:[INSTR,
+    {k:'questions',t:'rows',label:'Questions',cols:[{k:'q',label:'Question (use ___ for the gap)'},{k:'options',label:'Options, separated by |',kind:'pipe'},{k:'answer',label:'Number of the correct option (1, 2, 3…)',kind:'num1'}]}]},
+  gap:{label:'Fill the gap',stages:['practice'],fields:[INSTR,
+    {k:'items',t:'rows',label:'Sentences',help:'Put the answer in [square brackets], e.g. "Ayer [fui] al cine". Several gaps per sentence are fine.',cols:[{k:'text',label:'Sentence'},{k:'hint',label:'Hint (optional)'}]}]},
+  match:{label:'Matching pairs',stages:['practice'],fields:[INSTR,
+    {k:'pairs',t:'rows',label:'Pairs',cols:[{k:'left',label:'Left'},{k:'right',label:'Right'}]}]},
+  speak:{label:'Speaking prompt',stages:['produce'],fields:[{k:'prompt',t:'area',label:'Prompt (in Spanish)'},BI('tips','Tips for the student',true),
+    {k:'useful',t:'lines',label:'Useful phrases (one per line)'}]},
+  roleplay:{label:'Role-play',stages:['produce'],fields:[BI('situation','Situation',true),BI('student_role','Student’s role',true),BI('teacher_role','Daniel’s role',true),
+    {k:'useful',t:'lines',label:'Useful phrases (one per line)'}]}
+};
+let me=null,levels=[],units=[],lessons=[],acts=[],cur=null,view='course';
+
+/* ---------- start ---------- */
+(async()=>{
+  const {data}=await sb.auth.getSession();
+  if(!data.session)return location.replace('../?lang=en');
+  me=data.session.user;
+  const {data:p,error}=await sb.from('profiles').select('is_admin').eq('id',me.id).single();
+  if(error)return stop(`The course tables aren’t set up yet. Run <b>supabase/002_courses.sql</b> in Supabase’s SQL Editor.<br><small>${esc(error.message)}</small>`);
+  if(!p.is_admin)return stop('This page is only for Daniel. If that’s you, run <b>supabase/004_make_me_admin.sql</b> with your email in Supabase’s SQL Editor.');
+  await loadTree();shell();route();
+})();
+function stop(msg){app.innerHTML=`<div class="empty"><h2>Editor</h2><p style="margin-top:10px">${msg}</p><p style="margin-top:16px"><a href="../home/">← Back to the student area</a></p></div>`}
+
+async function loadTree(){
+  const [l,u,s]=await Promise.all([
+    sb.from('levels').select('*').order('id'),
+    sb.from('units').select('*').order('position'),
+    sb.from('lessons').select('id,unit_id,position,title_en,title_ru,published').order('position')]);
+  levels=l.data||[];units=u.data||[];lessons=s.data||[];
+}
+function shell(){
+  app.innerHTML=`<header class="top">
+      <a class="brand" href="../home/"><span class="mark" aria-hidden="true">ñ</span><span><b>Editor</b><small>Español con Daniel</small></span></a>
+      <nav class="tabs"><button class="tab" data-view="course">Course</button><button class="tab" data-view="students">Students</button></nav>
+      <div class="right"><span>${esc(me.email)}</span><a href="../home/">Student view</a></div>
+    </header>
+    <div class="layout"><aside class="tree" id="tree"></aside><main id="main"></main></div>`;
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const h=b.dataset.view==='students'?'students':(cur?'lesson='+cur.id:'');
+    if(location.hash.slice(1)===h)route();else location.hash=h});
+  window.onhashchange=route;
+}
+function route(){
+  const h=location.hash.slice(1);
+  view=h==='students'?'students':'course';
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  const tree=document.getElementById('tree');
+  if(view==='students'){tree.style.display='none';document.querySelector('.layout').style.gridTemplateColumns='1fr';return students()}
+  tree.style.display='';document.querySelector('.layout').style.gridTemplateColumns='';
+  const m=h.match(/^lesson=(.+)$/),u=h.match(/^unit=(.+)$/);
+  if(!m)cur=null;
+  renderTree();
+  if(m)return openLesson(m[1]);
+  if(u)return openUnit(u[1]);
+  document.getElementById('main').innerHTML=`<div class="empty"><h2>Pick a lesson</h2><p style="margin-top:8px">Choose a lesson on the left, or add a unit to a level.</p></div>`;
+}
+
+/* ---------- left column: the course map ---------- */
+function renderTree(){
+  const t=document.getElementById('tree');
+  t.innerHTML=levels.map(l=>`<section class="lvl">
+      <div class="lvl-h"><h3>Level ${l.id}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
+      <div style="padding:0 8px 4px;font-size:12.5px;color:var(--soft)">${esc(l.title_en)}</div>
+      ${units.filter(u=>u.level_id===l.id).map(u=>`<div class="unit">
+        <button class="unit-h" data-unit="${u.id}">Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
+        ${lessons.filter(s=>s.unit_id===u.id).map(s=>`<button class="lesson-l${cur&&cur.id===s.id?' on':''}" data-lesson="${s.id}"><span class="dot${s.published?' pub':''}" title="${s.published?'Published':'Draft'}"></span>${s.position}. ${esc(s.title_en||'Untitled lesson')}</button>`).join('')}
+        <button class="add" data-addlesson="${u.id}">+ Lesson</button></div>`).join('')}
+      <button class="add lvl-add" data-addunit="${l.id}">+ Unit</button>
+    </section>`).join('')+`<p class="help" style="padding:0 8px">Green dot = published (students can see it). Grey = draft.</p>`;
+  t.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>location.hash='lesson='+b.dataset.lesson);
+  t.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>location.hash='unit='+b.dataset.unit);
+  t.querySelectorAll('[data-addunit]').forEach(b=>b.onclick=()=>addUnit(+b.dataset.addunit));
+  t.querySelectorAll('[data-addlesson]').forEach(b=>b.onclick=()=>addLesson(b.dataset.addlesson));
+}
+const nextPos=list=>list.reduce((m,x)=>Math.max(m,x.position||0),0)+1;
+async function addUnit(levelId){
+  const {data,error}=await sb.from('units').insert({level_id:levelId,position:nextPos(units.filter(u=>u.level_id===levelId)),title_en:'New unit',title_ru:'Новый раздел'}).select().single();
+  if(error)return alert(error.message);
+  units.push(data);location.hash='unit='+data.id;
+}
+async function addLesson(unitId){
+  const {data,error}=await sb.from('lessons').insert({unit_id:unitId,position:nextPos(lessons.filter(s=>s.unit_id===unitId)),title_en:'New lesson',title_ru:'Новый урок'}).select().single();
+  if(error)return alert(error.message);
+  lessons.push(data);location.hash='lesson='+data.id;
+}
+
+/* ---------- unit ---------- */
+function openUnit(id){
+  cur=null;const u=units.find(x=>x.id===id);if(!u)return route();
+  const main=document.getElementById('main');
+  main.innerHTML=`<div class="head"><div><h1>Unit ${u.position}</h1><p>Level ${u.level_id}</p></div></div>
+    <div class="card"><div class="grid2">
+      <div class="field"><label for="u_en">Title (English)</label><input type="text" id="u_en" value="${esc(u.title_en)}"></div>
+      <div class="field"><label for="u_ru">Title (Russian)</label><input type="text" id="u_ru" value="${esc(u.title_ru)}"></div>
+      <div class="field"><label for="u_pos">Unit number</label><input type="number" id="u_pos" min="1" value="${u.position}"></div></div>
+      <div class="row-actions"><button class="btn primary" id="u_save">Save</button><button class="btn danger" id="u_del">Delete unit</button><span class="saved" id="u_msg"></span></div></div>`;
+  document.getElementById('u_save').onclick=async()=>{
+    const v={title_en:val('u_en'),title_ru:val('u_ru'),position:+val('u_pos')||1};
+    const {error}=await sb.from('units').update(v).eq('id',id);
+    msg('u_msg',error);if(!error){Object.assign(u,v);units.sort((a,b)=>a.position-b.position);renderTree()}};
+  document.getElementById('u_del').onclick=async()=>{
+    const n=lessons.filter(s=>s.unit_id===id).length;
+    if(!confirm(n?`Delete this unit and its ${n} lesson(s), with all their activities? This can’t be undone.`:'Delete this unit?'))return;
+    const {error}=await sb.from('units').delete().eq('id',id);if(error)return alert(error.message);
+    units=units.filter(x=>x.id!==id);lessons=lessons.filter(s=>s.unit_id!==id);location.hash='';};
+}
+const val=id=>document.getElementById(id).value.trim();
+function msg(id,error){const m=document.getElementById(id);m.className='saved'+(error?' err':'');m.textContent=error?error.message:'Saved ✓';if(!error)setTimeout(()=>{if(m.textContent==='Saved ✓')m.textContent=''},2500)}
+
+/* ---------- lesson ---------- */
+async function openLesson(id){
+  const main=document.getElementById('main');main.innerHTML='<div class="spin"></div>';
+  const [l,a]=await Promise.all([sb.from('lessons').select('*').eq('id',id).single(),sb.from('activities').select('*').eq('lesson_id',id).order('position')]);
+  if(l.error){main.innerHTML=`<div class="empty">Lesson not found.</div>`;return}
+  cur=l.data;acts=a.data||[];renderTree();renderLesson();
+}
+function renderLesson(){
+  const L=cur,u=units.find(x=>x.id===L.unit_id)||{},lvl=levels.find(x=>x.id===u.level_id)||{};
+  const mins=s=>acts.filter(a=>a.stage===s).reduce((n,a)=>n+(a.minutes||0),0);
+  const pm=mins('present'),qm=mins('practice'),rm=mins('produce');
+  const main=document.getElementById('main');
+  main.innerHTML=`<div class="head"><div><h1>${esc(L.title_en||'Untitled lesson')}</h1><p>Level ${u.level_id} · Unit ${u.position} · Lesson ${L.position} · ${L.published?'<b style="color:#16A34A">Published</b>':'Draft'}</p></div></div>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><label for="l_en">Title (English)</label><input type="text" id="l_en" value="${esc(L.title_en)}"></div>
+        <div class="field"><label for="l_ru">Title (Russian)</label><input type="text" id="l_ru" value="${esc(L.title_ru)}"></div>
+        <div class="field"><label for="l_gen">Goal (English) — “By the end you can…”</label><textarea id="l_gen">${esc(L.goal_en)}</textarea></div>
+        <div class="field"><label for="l_gru">Goal (Russian)</label><textarea id="l_gru">${esc(L.goal_ru)}</textarea></div>
+        <div class="field"><label for="l_pos">Lesson number</label><input type="number" id="l_pos" min="1" value="${L.position}"></div>
+        <div class="field" style="align-self:end"><label class="check"><input type="checkbox" id="l_pub" ${L.published?'checked':''}> Published (students can see it)</label></div>
+      </div>
+      <div class="row-actions"><button class="btn primary" id="l_save">Save lesson</button><button class="btn danger" id="l_del">Delete lesson</button><span class="saved" id="l_msg"></span></div>
+    </div>
+    <div class="summary">
+      <div class="sum present"><b>Present · ${pm} min</b><span>${acts.filter(a=>a.stage==='present').length} activities</span></div>
+      <div class="sum practice"><b>Practice · ${qm} min</b><span>${acts.filter(a=>a.stage==='practice').length} activities</span></div>
+      <div class="sum produce"><b>Produce · ${rm} min</b><span>${acts.filter(a=>a.stage==='produce').length} activities</span></div>
+    </div>
+    <div class="tracks">
+      <div><b>Teacher-led</b> (live, 50 min): all three stages together · ${pm+qm+rm} min planned${pm+qm+rm>50?' <span class="warn">— more than 50 min</span>':''}</div>
+      <div><b>Self-study</b>${lvl.self_study?`: Present + Practice alone (${pm+qm} min), then a ${SESSION_MIN}-min speaking session for Produce (${rm} min)${rm>SESSION_MIN?` <span class="warn">— Produce is longer than ${SESSION_MIN} min</span>`:''}${rm===0?' <span class="warn">— no Produce activities yet</span>':''}`:': not offered at this level (teacher-led only)'}</div>
+    </div>
+    ${STAGES.map(([s,name,help])=>{const list=acts.filter(a=>a.stage===s);
+      return `<section class="stage"><div class="stage-h"><div><span class="chip ${s}">${name.toUpperCase()}</span> <span class="help" style="display:inline">${help}</span></div>
+        <button class="btn line" data-add="${s}">+ Add ${name.toLowerCase()} activity</button></div>
+        ${list.length?list.map((a,i)=>`<div class="act ${s}"><div class="t"><b>${esc(a.title||TYPES[a.type].label)}</b><span>${TYPES[a.type].label}${a.minutes?' · '+a.minutes+' min':''}</span></div>
+          <button class="icon-btn" data-up="${a.id}" ${i===0?'disabled':''} aria-label="Move up">↑</button>
+          <button class="icon-btn" data-down="${a.id}" ${i===list.length-1?'disabled':''} aria-label="Move down">↓</button>
+          <button class="btn line" data-edit="${a.id}">Edit</button></div>`).join(''):`<div class="none">No ${name.toLowerCase()} activities yet.</div>`}
+      </section>`}).join('')}`;
+  document.getElementById('l_save').onclick=async()=>{
+    const v={title_en:val('l_en'),title_ru:val('l_ru'),goal_en:val('l_gen'),goal_ru:val('l_gru'),position:+val('l_pos')||1,published:document.getElementById('l_pub').checked,updated_at:new Date().toISOString()};
+    const {error}=await sb.from('lessons').update(v).eq('id',L.id);
+    if(!error){Object.assign(L,v);const t=lessons.find(s=>s.id===L.id);Object.assign(t,v);lessons.sort((a,b)=>a.position-b.position);renderLesson();renderTree()}
+    msg('l_msg',error)};
+  document.getElementById('l_del').onclick=async()=>{
+    if(!confirm(`Delete “${L.title_en}” and its ${acts.length} activities? This can’t be undone.`))return;
+    const {error}=await sb.from('lessons').delete().eq('id',L.id);if(error)return alert(error.message);
+    lessons=lessons.filter(s=>s.id!==L.id);cur=null;location.hash='unit='+L.unit_id};
+  main.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>editActivity(null,b.dataset.add));
+  main.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editActivity(acts.find(a=>a.id===b.dataset.edit)));
+  main.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>move(b.dataset.up,-1));
+  main.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>move(b.dataset.down,1));
+}
+async function move(id,dir){
+  const a=acts.find(x=>x.id===id),list=acts.filter(x=>x.stage===a.stage),i=list.indexOf(a),b=list[i+dir];if(!b)return;
+  const pa=a.position,pb=b.position===pa?pa+dir:b.position;
+  await Promise.all([sb.from('activities').update({position:pb}).eq('id',a.id),sb.from('activities').update({position:pa}).eq('id',b.id)]);
+  a.position=pb;b.position=pa;acts.sort((x,y)=>x.position-y.position);renderLesson();
+}
+
+/* ---------- activity editor (pop-up) ---------- */
+function fieldHTML(f,c){
+  const v=c[f.k];
+  if(f.t==='bi'){const o=v||{};const tag=(lang)=>f.area?`<textarea data-bi="${f.k}" data-lang="${lang}">${esc(o[lang])}</textarea>`:`<input type="text" data-bi="${f.k}" data-lang="${lang}" value="${esc(o[lang])}">`;
+    return `<div class="field"><div class="grid2"><div><label>${esc(f.label)} — English</label>${tag('en')}</div><div><label>${esc(f.label)} — Russian</label>${tag('ru')}</div></div></div>`}
+  if(f.t==='text')return `<div class="field"><label>${esc(f.label)}</label><input type="text" data-k="${f.k}" value="${esc(v)}"></div>`;
+  if(f.t==='area')return `<div class="field"><label>${esc(f.label)}</label><textarea data-k="${f.k}">${esc(v)}</textarea></div>`;
+  if(f.t==='lines')return `<div class="field"><label>${esc(f.label)}</label><textarea data-lines="${f.k}">${esc((v||[]).join('\n'))}</textarea></div>`;
+  if(f.t==='rows'){const rows=(v&&v.length?v:[{}]);
+    return `<div class="field"><label>${esc(f.label)}</label>${f.help?`<p class="help" style="margin:-2px 0 6px">${esc(f.help)}</p>`:''}<div class="rows" data-rows="${f.k}">${rows.map(r=>rowHTML(f,r)).join('')}</div>
+      <button type="button" class="btn line" data-addrow="${f.k}" style="margin-top:8px">+ Add</button></div>`}
+  return '';
+}
+function rowHTML(f,r){
+  const cell=col=>{let x=r[col.k];if(col.kind==='pipe')x=(x||[]).join(' | ');if(col.kind==='num1')x=x==null?'':x+1;
+    return `<div><label>${esc(col.label)}</label><input type="text" data-c="${col.k}" value="${esc(x)}"></div>`};
+  return `<div class="rowi" style="grid-template-columns:repeat(${Math.min(f.cols.length,3)},1fr)">${f.cols.map(cell).join('')}<button type="button" class="icon-btn x" data-delrow aria-label="Remove" style="grid-column:-2/-1">×</button></div>`;
+}
+function collect(type,root){
+  const out={};
+  TYPES[type].fields.forEach(f=>{
+    if(f.t==='bi'){const o={};root.querySelectorAll(`[data-bi="${f.k}"]`).forEach(e=>{if(e.value.trim())o[e.dataset.lang]=e.value.trim()});if(Object.keys(o).length)out[f.k]=o}
+    else if(f.t==='text'||f.t==='area'){const e=root.querySelector(`[data-k="${f.k}"]`);if(e.value.trim())out[f.k]=e.value.trim()}
+    else if(f.t==='lines'){const a=root.querySelector(`[data-lines="${f.k}"]`).value.split('\n').map(s=>s.trim()).filter(Boolean);if(a.length)out[f.k]=a}
+    else if(f.t==='rows'){const rows=[];root.querySelectorAll(`[data-rows="${f.k}"] .rowi`).forEach(r=>{const o={};let any=false;
+        f.cols.forEach(col=>{let x=r.querySelector(`[data-c="${col.k}"]`).value.trim();if(!x)return;any=true;
+          if(col.kind==='pipe')x=x.split('|').map(s=>s.trim()).filter(Boolean);
+          if(col.kind==='num1')x=Math.max(0,(parseInt(x,10)||1)-1);o[col.k]=x});
+        if(any)rows.push(o)});if(rows.length)out[f.k]=rows}
+  });
+  return out;
+}
+/* Gentle checks: the editor saves anyway, but tells you what a student would trip over. */
+function problems(type,c){
+  const p=[];
+  if(type==='choice')(c.questions||[]).forEach((q,i)=>{if(!q.options||q.options.length<2)p.push(`Question ${i+1} needs at least two options.`);else if(q.answer>=q.options.length)p.push(`Question ${i+1}: the correct option number is higher than the number of options.`)});
+  if(type==='gap')(c.items||[]).forEach((it,i)=>{if(!/\[[^\]]+\]/.test(it.text||''))p.push(`Sentence ${i+1} has no [answer] in brackets.`)});
+  if(type==='match'&&(c.pairs||[]).some(x=>!x.left||!x.right))p.push('Every pair needs both a left and a right side.');
+  if(type==='video'&&c.url&&!/^https?:\/\//.test(c.url))p.push('The video link should start with https://');
+  return p;
+}
+function editActivity(a,stage){
+  const isNew=!a;a=a||{stage,type:Object.keys(TYPES).find(t=>TYPES[t].stages.includes(stage)),title:'',minutes:null,content:{}};
+  let type=a.type;
+  const draw=(content)=>{
+    dlg.innerHTML=`<form method="dialog" id="af">
+      <div class="dlg-h"><h2 style="font-size:18px">${isNew?'New activity':'Edit activity'}</h2><button type="button" class="icon-btn" id="a_x" aria-label="Close">×</button></div>
+      <div class="dlg-b">
+        <div class="grid2">
+          <div class="field"><label for="a_stage">Stage</label><select id="a_stage">${STAGES.map(([s,n])=>`<option value="${s}" ${a.stage===s?'selected':''}>${n}</option>`).join('')}</select></div>
+          <div class="field"><label for="a_type">Type</label><select id="a_type">${Object.entries(TYPES).map(([k,t])=>`<option value="${k}" ${type===k?'selected':''}>${t.label}</option>`).join('')}</select></div>
+          <div class="field"><label for="a_title">Title (shown to students)</label><input type="text" id="a_title" value="${esc(a.title)}"></div>
+          <div class="field"><label for="a_min">Minutes</label><input type="number" id="a_min" min="0" max="120" value="${a.minutes??''}"></div>
+        </div>
+        <p class="help" id="a_hint" style="margin:-4px 0 14px"></p>
+        ${TYPES[type].fields.map(f=>fieldHTML(f,content)).join('')}
+        <p class="err" id="a_err"></p>
+      </div>
+      <div class="dlg-f">${isNew?'':'<button type="button" class="btn danger" id="a_del" style="margin-right:auto">Delete</button>'}<button type="button" class="btn line" id="a_cancel">Cancel</button><button type="submit" class="btn primary" id="a_save">Save</button></div>
+    </form>`;
+    const f=document.getElementById('af');
+    const hint=()=>{const s=document.getElementById('a_stage').value,t=document.getElementById('a_type').value;
+      document.getElementById('a_hint').innerHTML=TYPES[t].stages.includes(s)?'':`<span class="warn">${TYPES[t].label} activities usually belong in ${TYPES[t].stages.map(x=>x[0].toUpperCase()+x.slice(1)).join('/')}. That’s fine if you mean it.</span>`};
+    hint();document.getElementById('a_stage').onchange=hint;
+    document.getElementById('a_type').onchange=e=>{a.stage=document.getElementById('a_stage').value;a.title=val('a_title');a.minutes=+val('a_min')||null;type=e.target.value;draw({})};
+    f.querySelectorAll('[data-addrow]').forEach(b=>b.onclick=()=>{const fd=TYPES[type].fields.find(x=>x.k===b.dataset.addrow);
+      f.querySelector(`[data-rows="${fd.k}"]`).insertAdjacentHTML('beforeend',rowHTML(fd,{}));bindRows()});
+    const bindRows=()=>f.querySelectorAll('[data-delrow]').forEach(b=>b.onclick=()=>b.closest('.rowi').remove());bindRows();
+    document.getElementById('a_x').onclick=document.getElementById('a_cancel').onclick=()=>dlg.close();
+    if(!isNew)document.getElementById('a_del').onclick=async()=>{if(!confirm('Delete this activity? This can’t be undone.'))return;
+      const {error}=await sb.from('activities').delete().eq('id',a.id);if(error)return document.getElementById('a_err').textContent=error.message;
+      acts=acts.filter(x=>x.id!==a.id);dlg.close();renderLesson()};
+    f.onsubmit=async e=>{e.preventDefault();
+      const content=collect(type,f),p=problems(type,content);
+      if(p.length&&!confirm('Before you save:\n\n• '+p.join('\n• ')+'\n\nSave anyway?'))return;
+      const row={lesson_id:cur.id,stage:document.getElementById('a_stage').value,type,title:val('a_title'),minutes:+val('a_min')||null,content,updated_at:new Date().toISOString()};
+      const btn=document.getElementById('a_save');btn.disabled=true;
+      const q=isNew?sb.from('activities').insert({...row,position:nextPos(acts)}).select().single():sb.from('activities').update(row).eq('id',a.id).select().single();
+      const {data,error}=await q;btn.disabled=false;
+      if(error)return document.getElementById('a_err').textContent=error.message;
+      if(isNew)acts.push(data);else Object.assign(acts.find(x=>x.id===a.id),data);
+      acts.sort((x,y)=>x.position-y.position);dlg.close();renderLesson()};
+  };
+  draw(a.content||{});dlg.showModal();
+}
+
+/* ---------- students: who studies which level, and how ---------- */
+async function students(){
+  const main=document.getElementById('main');main.innerHTML='<div class="spin"></div>';
+  const [p,e]=await Promise.all([sb.from('profiles').select('id,email,full_name,lang,created_at,last_seen_at,is_admin').order('created_at',{ascending:false}),sb.from('enrollments').select('*')]);
+  if(p.error)return main.innerHTML=`<div class="empty err">${esc(p.error.message)}</div>`;
+  const enr=e.data||[];
+  const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
+  const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
+  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Give each student a level and a track: they’ll only see lessons from their level.</p></div></div>
+    <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th></tr></thead><tbody>
+    ${p.data.map(s=>`<tr><td><b>${esc(s.full_name||s.email.split('@')[0])}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
+      <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
+      <td>${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr">Level ${x.level_id} · ${trackName(x.track)}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
+        <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">Level ${l.id}</option>`).join('')}</select>
+          <select data-trk="${s.id}" aria-label="Track"><option value="teacher_led">Teacher-led</option><option value="self_study">Self-study</option></select>
+          <button class="btn line" data-enrol="${s.id}">Give access</button></div></td></tr>`).join('')}
+    </tbody></table><p class="err" id="s_err" style="margin-top:10px"></p>`;
+  /* Level 1 is teacher-led only: the track menu follows the level. */
+  const sync=id=>{const l=levels.find(x=>x.id===+main.querySelector(`[data-lvl="${id}"]`).value),t=main.querySelector(`[data-trk="${id}"]`);
+    t.querySelector('[value=self_study]').disabled=!l.self_study;t.querySelector('[value=teacher_led]').disabled=!l.teacher_led;
+    if(t.selectedOptions[0].disabled)t.value=l.teacher_led?'teacher_led':'self_study'};
+  main.querySelectorAll('[data-lvl]').forEach(s=>{sync(s.dataset.lvl);s.onchange=()=>sync(s.dataset.lvl)});
+  main.querySelectorAll('[data-enrol]').forEach(b=>b.onclick=async()=>{const id=b.dataset.enrol;
+    const {error}=await sb.from('enrollments').upsert({user_id:id,level_id:+main.querySelector(`[data-lvl="${id}"]`).value,track:main.querySelector(`[data-trk="${id}"]`).value});
+    if(error)return document.getElementById('s_err').textContent=error.message;students()});
+  main.querySelectorAll('[data-unenrol]').forEach(b=>b.onclick=async()=>{const [id,l]=b.dataset.unenrol.split('|');
+    if(!confirm(`Remove Level ${l} access for this student? Their progress is kept.`))return;
+    const {error}=await sb.from('enrollments').delete().eq('user_id',id).eq('level_id',+l);
+    if(error)return document.getElementById('s_err').textContent=error.message;students()});
+}
+</script>
+</body></html>

@@ -126,6 +126,9 @@ function render(user,demo){
   render(session.user,false);
   /* Note when the student was last here, so Daniel can see who is active. */
   sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',session.user.id).then(()=>{});
+  /* Daniel (the admin) gets a link to the course editor. */
+  sb.from('profiles').select('is_admin').eq('id',session.user.id).single().then(({data})=>{
+    if(data&&data.is_admin)document.querySelector('nav').insertAdjacentHTML('beforeend',`<a class="nav" href="../admin/">${icon(I.pen)}${T('Course editor','Редактор курса')}</a>`)});
   sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')location.replace(LOGIN)});
 })();
 </script>
