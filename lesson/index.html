@@ -79,8 +79,18 @@ main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
 .locked{margin-top:30px;padding:30px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center}
 .locked p{margin:8px auto 18px;color:var(--soft);max-width:440px}
 .spin{width:28px;height:28px;margin:100px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
-@media(max-width:600px){.steps{display:none}.m{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:14px;padding:8px 10px}.act{padding:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mi.no{animation:none}}
+.prog{flex:1;height:8px;border-radius:8px;background:#E4E4DF;overflow:hidden;min-width:80px}.prog i{display:block;height:100%;width:0;border-radius:8px;background:var(--ok);transition:width .4s ease}
+.steps{flex:1;align-items:center;gap:10px;max-width:360px;flex-wrap:nowrap}.pnum{font-size:13px;font-weight:700;color:var(--soft);min-width:38px;text-align:right}
+.lprog{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--soft);font-weight:600}.lprog .prog{max-width:320px}
+.next:not(:empty){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.next-btn{min-width:160px}
+.speak-locked{display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px 20px;border:1.5px dashed #D9C2B4;border-radius:14px;color:#9A6A4F;background:#FFF9F5}
+.speak-locked b{display:block;color:var(--produce)}.speak-locked span{font-size:14px}
+.act.editing{box-shadow:0 0 0 3px #B9C4EE}
+.act{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.embed{background:#fff}body.embed main{padding-top:20px}body.embed .act{animation:none}
+@media(max-width:600px){.m{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:14px;padding:8px 10px}.act{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mi.no,.act{animation:none}.prog i{transition:none}}
 </style>
 <script>var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3812030",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s)};f()})(document,window,"tmr-code");</script>
 </head><body>
@@ -113,10 +123,15 @@ const STAGE={present:[T('Present','Объяснение'),T('New language, expla
              practice:[T('Practice','Практика'),T('Exercises that check themselves. Try again as often as you like.','Упражнения с проверкой. Можно повторять сколько угодно.')],
              produce:[T('Speak','Разговор'),'']};
 document.getElementById('backt').textContent=T('Course','Курс');
-let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),trial=false;
+const Q=new URLSearchParams(location.search);
+/* embed=1: the preview inside Daniel's editor. Everything is shown at once, nothing is saved,
+   and unsaved edits arrive from the editor as messages so the preview updates while he types. */
+const EMBED=Q.get('embed')==='1';
+let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0;
+if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add('embed')}
 
 (async()=>{
-  const id=new URLSearchParams(location.search).get('id');
+  const id=Q.get('id');
   const {data}=await sb.auth.getSession();
   if(!data.session)return location.replace('../');
   me=data.session.user;
@@ -126,37 +141,89 @@ let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),
   document.title=L(lesson,'title')+' · Español con Daniel';
   const {data:enr}=await sb.from('enrollments').select('*').eq('user_id',me.id).eq('level_id',lesson.units.level_id).maybeSingle();
   if(enr){track=enr.track;trial=enr.status==='trial'}
-  if(isAdmin){const as=new URLSearchParams(location.search).get('as');track=as==='teacher_led'?'teacher_led':(as==='self_study'?'self_study':(enr?enr.track:'self_study'))}
+  if(isAdmin){const as=Q.get('as');track=as==='teacher_led'?'teacher_led':(as==='self_study'?'self_study':(enr?enr.track:'self_study'))}
   const [a,pr]=await Promise.all([sb.from('activities').select('*').eq('lesson_id',id).order('position'),sb.from('progress').select('activity_id,score').eq('user_id',me.id)]);
-  acts=a.data||[];(pr.data||[]).forEach(x=>done.set(x.activity_id,x.score));
+  acts=a.data||[];if(!EMBED)(pr.data||[]).forEach(x=>done.set(x.activity_id,x.score));
   if(!acts.length&&!isAdmin)return lockedView(T('This lesson opens with the full course','Этот урок откроется с полным курсом'),T('Your free lesson is open now. The rest of the course unlocks once you buy it.','Бесплатный урок уже открыт. Остальные уроки откроются после покупки курса.'),true);
-  if(trial&&lesson.is_free){try{const k='lms-started-'+id;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');goal('lms_free_lesson_start',{lesson:id})}}catch(_){}}
-  render();
+  if(trial&&lesson.is_free&&!EMBED){try{const k='lms-started-'+id;if(!localStorage.getItem(k)){localStorage.setItem(k,'1');goal('lms_free_lesson_start',{lesson:id})}}catch(_){}}
+  start();
+  if(EMBED)listenForDrafts();
 })();
 
 function lockedView(h,p,unlock){
   main.innerHTML=`<div class="locked"><h2>${esc(h)}</h2><p>${esc(p)}</p><a class="btn primary" href="../home/">${unlock?T('See prices','Посмотреть цены'):T('Back to the course','Вернуться к курсу')}</a></div>`;
 }
 
-/* ---------- the lesson page ---------- */
+/* ---------- step by step ----------
+   The "flow" is what the student works through one activity at a time:
+   self-study → Present + Practice (Produce comes after, as "Speak with Daniel");
+   teacher-led → all three stages, Produce included (ticked off together in the live lesson).
+   The student sees every finished activity plus the next one; "Continue" reveals the one after. */
+const ORDER={present:0,practice:1,produce:2};
+function buildFlow(){
+  const list=acts.slice().sort((a,b)=>ORDER[a.stage]-ORDER[b.stage]||a.position-b.position);
+  flow=track==='self_study'?list.filter(a=>a.stage!=='produce'):list;
+}
+function start(){
+  buildFlow();
+  const firstOpen=flow.findIndex(a=>!done.has(a.id));
+  shown=EMBED||firstOpen===-1?flow.length:firstOpen+1;
+  render();
+}
 function render(){
-  const by=s=>acts.filter(a=>a.stage===s);
-  const self=track==='self_study';
-  const steps=['present','practice','produce'].filter(s=>by(s).length);
-  document.getElementById('steps').innerHTML=steps.map(s=>`<a class="chip ${s}" href="#st-${s}">${STAGE[s][0]}${s!=='produce'||!self?` <i>${by(s).filter(a=>done.has(a.id)).length}/${by(s).length}</i>`:''}</a>`).join('');
-  const u=lesson.units||{};
+  const u=lesson.units||{},self=track==='self_study';
+  document.getElementById('steps').innerHTML=`<div class="prog" aria-hidden="true"><i id="pbar"></i></div><span class="pnum" id="pnum"></span>`;
   main.innerHTML=`<section class="hero">
       <div class="meta"><span>${T('Unit','Раздел')} ${u.position} · ${esc(L(u,'title'))}</span><span>${T('Lesson','Урок')} ${lesson.position}</span>${trial&&lesson.is_free?`<span>${T('Free lesson','Бесплатный урок')}</span>`:''}</div>
       <h1>${esc(L(lesson,'title'))}</h1>${L(lesson,'goal')?`<p><b>${T('Goal:','Цель:')}</b> ${esc(L(lesson,'goal'))}</p>`:''}
-      ${isAdmin?`<div class="preview">${T('Teacher preview — answers aren’t saved.','Просмотр учителя — ответы не сохраняются.')} ${T('View as:','Как видит:')}
+      ${isAdmin&&!EMBED?`<div class="preview">${T('Teacher preview — answers aren’t saved.','Просмотр учителя — ответы не сохраняются.')} ${T('View as:','Как видит:')}
         <a href="?id=${lesson.id}&as=self_study">${T('self-study','самостоятельный')}</a> · <a href="?id=${lesson.id}&as=teacher_led">${T('teacher-led','с преподавателем')}</a> · <b>${self?T('self-study','самостоятельный'):T('teacher-led','с преподавателем')}</b></div>`:''}
+      <div class="lprog"><div class="prog"><i id="pbar2"></i></div><span id="pnum2"></span></div>
     </section>
-    ${['present','practice'].filter(s=>by(s).length).map(s=>`<section class="stage" id="st-${s}"><div class="stage-h"><span class="chip ${s}">${STAGE[s][0].toUpperCase()}</span></div><p class="d">${STAGE[s][1]}</p>${by(s).map(card).join('')}</section>`).join('')}
-    ${by('produce').length?produceSection(by('produce')):''}`;
-  by('present').concat(by('practice')).forEach(bind);
-  updateFinish();
+    <div id="flow"></div><div id="after"></div>`;
+  for(let i=0;i<shown;i++)appendCard(i,false);
+  updateProgress();updateAfter();
 }
-const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}</div></article>`;
+function appendCard(i,scroll){
+  const a=flow[i],box=document.getElementById('flow');if(!a)return;
+  if(i===0||flow[i-1].stage!==a.stage){
+    const d=a.stage==='produce'?T('You’ll do these together with Daniel in your live lesson.','Это вы сделаете вместе с Даниэлем на живом уроке.'):STAGE[a.stage][1];
+    box.insertAdjacentHTML('beforeend',`<div class="stage" id="st-${a.stage}"><div class="stage-h"><span class="chip ${a.stage}">${STAGE[a.stage][0].toUpperCase()}</span></div><p class="d">${d}</p></div>`);
+  }
+  box.insertAdjacentHTML('beforeend',card(a));
+  bind(a);
+  if(done.has(a.id))showNext(a);
+  if(scroll){const el=document.getElementById('a-'+a.id);setTimeout(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),30)}
+}
+/* After an activity is done: a Continue button under it, if it is the last one showing. */
+function showNext(a){
+  if(EMBED)return;
+  const i=flow.indexOf(a),slot=document.getElementById('n-'+a.id);if(!slot)return;
+  if(i!==shown-1||i===flow.length-1){slot.innerHTML='';return}
+  if(slot.firstChild)return;
+  slot.innerHTML=`<button class="btn primary next-btn">${T('Continue','Дальше')} →</button>`;
+  slot.firstChild.onclick=()=>{slot.innerHTML='';shown++;appendCard(shown-1,true);updateProgress();updateAfter()};
+}
+function updateProgress(){
+  const n=flow.length,d=flow.filter(a=>done.has(a.id)).length,pc=n?Math.round(100*d/n):0;
+  ['pbar','pbar2'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.width=pc+'%'});
+  const a=document.getElementById('pnum');if(a)a.textContent=pc+'%';
+  const b=document.getElementById('pnum2');if(b)b.textContent=n?T(`${d} of ${n} done · ${pc}%`,`Выполнено ${d} из ${n} · ${pc}%`):'';
+}
+/* After the flow: self-study → "Speak with Daniel" (locked until the exercises are done);
+   teacher-led → a "lesson complete" note. */
+function updateAfter(){
+  const box=document.getElementById('after');if(!box)return;
+  const all=flow.length>0&&flow.every(a=>done.has(a.id)),self=track==='self_study',prod=acts.filter(a=>a.stage==='produce').sort((a,b)=>a.position-b.position);
+  if(self&&prod.length){
+    if(all||EMBED){if(!box.dataset.open){box.dataset.open='1';box.innerHTML=produceSection(prod);bindBook();
+      if(all&&!EMBED&&shown>1)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+    else box.innerHTML=`<div class="speak-locked">${lockIcon}<div><b>${T('Speak with Daniel','Разговор с Даниэлем')}</b><span>${T('Opens when you finish the exercises above.','Откроется, когда выполнишь упражнения выше.')}</span></div></div>`;
+  }else if(!self&&all&&!EMBED)box.innerHTML=`<div class="finished">✓ ${T('Lesson complete. ¡Muy bien!','Урок пройден. ¡Muy bien!')} <a href="../home/">${T('Back to the course','Вернуться к курсу')}</a></div>`;
+  else box.innerHTML='';
+}
+const lockIcon=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}${a.stage==='produce'?`<div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>`:''}</div><div class="next" id="n-${a.id}"></div></article>`;
 const typeLabel=t=>({explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
 
 function body(a){
@@ -208,13 +275,12 @@ function bind(a){
       else{miss++;[b,sel].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no'),400)})}})}
 }
 async function complete(a,score){
-  const el=document.getElementById('a-'+a.id);el.querySelector('.done-badge').hidden=false;
+  const el=document.getElementById('a-'+a.id);if(!el)return;el.querySelector('.done-badge').hidden=false;
   const prev=done.get(a.id);done.set(a.id,score==null?(prev??null):Math.max(score,prev||0));
-  updateFinish();updateChips();
+  showNext(a);updateProgress();updateAfter();
   if(isAdmin)return;                                   // teacher preview: nothing is saved
   await sb.from('progress').upsert({user_id:me.id,activity_id:a.id,score:done.get(a.id),completed_at:new Date().toISOString()});
 }
-function updateChips(){document.querySelectorAll('.chip i').forEach(i=>{const s=i.parentElement.className.split(' ')[1],list=acts.filter(a=>a.stage===s);i.textContent=`${list.filter(a=>done.has(a.id)).length}/${list.length}`})}
 
 /* ---------- Produce: "Speak with Daniel" ---------- */
 function produceBody(a){const c=a.content||{},ph=(c.useful||[]).length?`<div class="lbl">${T('Useful phrases','Полезные фразы')}</div><div class="useful" lang="es">${c.useful.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:'';
@@ -222,24 +288,35 @@ function produceBody(a){const c=a.content||{},ph=(c.useful||[]).length?`<div cla
   if(a.type==='roleplay')return `<p>${esc(B(c.situation))}</p>${B(c.student_role)?`<div class="lbl">${T('Your role','Твоя роль')}</div><p>${esc(B(c.student_role))}</p>`:''}${B(c.teacher_role)?`<div class="lbl">${T('Daniel’s role','Роль Даниэля')}</div><p>${esc(B(c.teacher_role))}</p>`:''}${ph}`;
   return body(a)}
 function produceSection(list){
-  const self=track==='self_study';
   const book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session for the lesson “${lesson.title_en}”.`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию по уроку «${lesson.title_ru||lesson.title_en}».`));
-  return `<section class="stage" id="st-produce"><div class="stage-h"><span class="chip produce">${self?T('SPEAK WITH DANIEL','РАЗГОВОР С ДАНИЭЛЕМ'):STAGE.produce[0].toUpperCase()}</span></div>
-    <p class="d">${self?T('This part happens live: a 25-minute speaking session where you use what you practised. Read the tasks and get ready.','Эта часть проходит вживую: 25-минутная разговорная сессия, где ты используешь то, что отработал(а). Прочитай задания и подготовься.')
-                     :T('You’ll do these together with Daniel at the end of your live lesson.','Это вы сделаете вместе с Даниэлем в конце живого урока.')}</p>
-    <div id="finish"></div>
-    ${list.map(a=>`<article class="act produce"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3></div>${produceBody(a)}</article>`).join('')}
-    ${self?`<div class="speak-cta"><h3>${T('Ready to speak?','Готов(а) говорить?')}</h3>
+  return `<section class="stage" id="st-produce"><div class="stage-h"><span class="chip produce">${T('SPEAK WITH DANIEL','РАЗГОВОР С ДАНИЭЛЕМ')}</span></div>
+    ${EMBED?'':`<div class="finished">✓ ${T('You’ve finished the lesson’s exercises. Now it’s time to speak!','Упражнения урока выполнены. Теперь — время говорить!')}</div>`}
+    <p class="d" style="margin-top:12px">${T('This part happens live: a 25-minute speaking session where you use what you practised. Read the tasks and get ready.','Эта часть проходит вживую: 25-минутная разговорная сессия, где ты используешь то, что отработал(а). Прочитай задания и подготовься.')}</p>
+    ${list.map(a=>`<article class="act produce" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3></div>${produceBody(a)}</article>`).join('')}
+    <div class="speak-cta"><h3>${T('Ready to speak?','Готов(а) говорить?')}</h3>
       <p>${T('Book a 25-minute session with Daniel. Book as many as you like.','Запишись на 25-минутную сессию с Даниэлем — сколько захочешь.')}</p>
       <div class="row"><a class="btn coral" href="${esc(book)}" target="_blank" rel="noopener" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a>
-      <a class="btn line" href="../home/">${T('Session prices','Цены на сессии')}</a></div></div>`:''}
+      <a class="btn line" href="../home/">${T('Session prices','Цены на сессии')}</a></div></div>
   </section>`;
 }
-function updateFinish(){
-  const f=document.getElementById('finish');if(!f||track!=='self_study')return;
-  const need=acts.filter(a=>a.stage!=='produce'),left=need.filter(a=>!done.has(a.id)).length;
-  f.innerHTML=need.length&&!left?`<div class="finished">✓ ${T('You’ve finished the lesson’s exercises. Now it’s time to speak!','Упражнения урока выполнены. Теперь — время говорить!')}</div>`:'';
-  const b=document.getElementById('bookbtn');if(b&&!b.dataset.bound){b.dataset.bound=1;b.addEventListener('click',()=>goal('lms_speaking_book_click',{lesson:lesson.id}))}
+function bindBook(){const b=document.getElementById('bookbtn');if(b)b.addEventListener('click',()=>goal('lms_speaking_book_click',{lesson:lesson.id}))}
+
+/* ---------- editor preview: unsaved edits arrive from the editor ---------- */
+function listenForDrafts(){
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||!e.data)return;
+    const keep=()=>{const y=scrollY;start();scrollTo(0,y)};
+    if(e.data.type==='lms-draft'){
+      const d=e.data.activity,i=acts.findIndex(x=>x.id===d.id);
+      if(i>-1)acts[i]=d;else acts.push(d);
+      start();
+      const el=document.getElementById('a-'+d.id);if(el){el.classList.add('editing');el.scrollIntoView({block:'center'})}
+    }
+    if(e.data.type==='lms-lesson'){Object.assign(lesson,e.data.lesson);keep()}
+    if(e.data.type==='lms-drop'){acts=acts.filter(x=>x.id!==e.data.id);keep()}
+    if(e.data.type==='lms-acts'){acts=e.data.acts;keep()}
+  });
+  parent.postMessage({type:'lms-preview-ready'},location.origin);
 }
 </script>
 </body></html>
