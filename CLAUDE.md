@@ -1,0 +1,33 @@
+# Student area (LMS) for Español con Daniel
+
+The logged-in part of the business: leads and students sign in, then (later) do self-study lessons, book live classes and read feedback. It will be served at https://app.learnspanishwithdaniel.xyz. The public site lives in `~/dev/learnspanishwithdaniel`.
+
+## About me (the owner)
+
+I'm not a programmer. Explain changes in plain language, and tell me in a sentence or two what changed and how to see it. Before anything big or hard to undo, tell me the plan and wait for my OK.
+
+## What's here
+
+- `index.html`: sign-in. It offers Google, or an email that carries a one-time link plus a code. The first sign-in creates the account.
+- `home/index.html`: the student's home after signing in. It redirects to sign-in when nobody is logged in.
+- `config.js`: the Supabase project URL and publishable key (both public), plus shared links.
+- `supabase/setup.sql`: the database tables and rules. Students can only read and edit their own row.
+- `SETUP.md`: the steps the owner does in Supabase, Brevo and Google Cloud.
+
+The design to follow is the "Prototipo LMS – Perfil Estudiante" canvas (https://claude.ai/artifact/U98hd5fVnCjmikJSB21HY1): Inter body text, Space Grotesk headings, background #F6F6F3, white cards with #E4E4DF borders, accent #2F55D4, and a sidebar with Home / Self-study / Live classes / Feedback.
+
+Pages are self-contained HTML files with inline CSS and JS, with no build step, the same as the public site. supabase-js loads from jsDelivr.
+
+## Accounts and data
+
+- **Supabase** (free plan) handles accounts and the database. Never put a secret or `service_role` key in this repo. Anything that needs one belongs in a Supabase Edge Function or a Cloudflare Worker.
+- Sign-in emails go out through **Brevo** SMTP, set in Supabase.
+- Every new table needs row-level security turned on, with rules written in `supabase/setup.sql` (or a new numbered SQL file).
+
+## Language
+
+English and Russian, the same as the public site: each string is written as `T('English','Russian')`. The choice is saved in `localStorage` (`lang`). This domain can't read the main site's saved choice, so links from the main site add `?lang=en` or `?lang=ru`. Russian copy uses «ты», matching the site.
+
+## Preview
+
+Use the `static` launch config, which serves this folder at http://localhost:8766. Without Supabase keys, sign-in shows a "setup isn't finished" note and `home/` shows a sample student.
