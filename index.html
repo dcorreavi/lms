@@ -64,9 +64,11 @@ const HOME=new URL('home/',location.origin+location.pathname).href;
 const $=s=>document.querySelector(s),card=$('#card');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let email='',cooldown=0,timer=0;
+/* The main site's "Sign up" button adds ?signup=1: same form, welcoming wording. */
+const SIGNUP=new URLSearchParams(location.search).has('signup');
 try{email=sessionStorage.getItem('lms-email')||''}catch(e){}
 
-document.title=T('Log in · Español con Daniel','Вход · Español con Daniel');
+document.title=SIGNUP?T('Sign up · Español con Daniel','Регистрация · Español con Daniel'):T('Log in · Español con Daniel','Вход · Español con Daniel');
 $('#area').textContent=T('Student area','Кабинет ученика');
 $('#foot').innerHTML=T('Questions? Write to Daniel at <a href="https://learnspanishwithdaniel.xyz">learnspanishwithdaniel.xyz</a>','Вопросы? Напиши Даниэлю на <a href="https://learnspanishwithdaniel.xyz">learnspanishwithdaniel.xyz</a>');
 document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.href)});
@@ -85,14 +87,14 @@ function explain(err){const m=String(err&&err.message||err||'').toLowerCase(),s=
   return T('Something went wrong. Please try again.','Что-то пошло не так. Попробуй ещё раз.')}
 
 function start(msg,kind){clearInterval(timer);
-  card.innerHTML=`${notReady()}<h1>${T('Log in to your lessons','Вход в твои уроки')}</h1>
-    <p class="sub">${T('New here? Use the same buttons: your account is created the first time you sign in.','Впервые здесь? Нажми те же кнопки — аккаунт создастся при первом входе.')}</p>
+  card.innerHTML=`${notReady()}<h1>${SIGNUP?T('Create your free account','Создай бесплатный аккаунт'):T('Log in to your lessons','Вход в твои уроки')}</h1>
+    <p class="sub">${SIGNUP?T('It takes a few seconds. Already have an account? The same buttons log you in.','Это займёт пару секунд. Уже есть аккаунт? Те же кнопки просто выполнят вход.'):T('New here? Use the same buttons: your account is created the first time you sign in.','Впервые здесь? Нажми те же кнопки — аккаунт создастся при первом входе.')}</p>
     <button class="btn google" id="google" type="button">${G}${T('Continue with Google','Продолжить с Google')}</button>
     <div class="or">${T('or with your email','или по почте')}</div>
     <form id="emailForm" novalidate>
       <label for="email">${T('Email','Электронная почта')}</label>
       <input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="${T('you@example.com','ты@example.com')}" value="${esc(email)}">
-      <button class="btn primary" type="submit">${T('Email me a sign-in link','Прислать ссылку для входа')}</button>
+      <button class="btn primary" type="submit">${SIGNUP?T('Sign up with email','Зарегистрироваться по почте'):T('Email me a sign-in link','Прислать ссылку для входа')}</button>
     </form>
     <p class="msg ${kind||'err'}" role="alert">${msg||''}</p>
     <p class="fine">${T('No password to remember. We’ll email you a link and a code.','Пароль не нужен. Мы пришлём на почту ссылку и код.')}</p>`;
