@@ -141,6 +141,9 @@ const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('e
 const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 const usd=n=>'$'+n;
 let user=null,profile={},enrolls=[],levels=[],nameFirst='';
+/* First name from Google (or the profile); students who signed up by email have none, so greetings skip it. */
+const firstName=()=>{const m=user.user_metadata||{};return ((m.full_name||m.name||profile.full_name||'').trim().split(/\s+/)[0]||'').replace(/^(\p{L})/u,c=>c.toUpperCase())};
+const withName=(sep)=>{const n=firstName();return n?sep+esc(n):''};
 
 document.title=T('Español con Daniel · Student area','Español con Daniel · Кабинет ученика');
 
@@ -179,7 +182,7 @@ function route(){
 function frame(inner,{nav=true}={}){
   const m=user.user_metadata||{},mail=user.email||'';
   const full=(m.full_name||m.name||'').trim().replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
-  nameFirst=full.split(/\s+/)[0]||mail.split('@')[0];
+  nameFirst=full.split(/\s+/)[0]||'';
   const initials=(full?full.split(/\s+/).slice(0,2).map(w=>w[0]).join(''):mail[0]||'?').toUpperCase();
   const pic=m.avatar_url||m.picture,soon=T('Soon','Скоро');
   app.className='shell';
@@ -212,7 +215,7 @@ function chooseLevel(){
   let pick=profile.self_level||null;
   frame(`<div class="head"><div></div>${langSwitch}</div><section class="step">
     <div class="step-n">${T('Step 1 of 2','Шаг 1 из 2')}</div>
-    <h1>${T(`Hi ${esc(nameFirst)}! Where are you with Spanish?`,`Привет, ${esc(nameFirst)}! Как у тебя с испанским?`)}</h1>
+    <h1>${T(`Hi${withName(' ')}! Where are you with Spanish?`,`Привет${withName(', ')}! Как у тебя с испанским?`)}</h1>
     <p>${T('Pick what sounds most like you. You can change it later.','Выбери, что больше всего похоже на тебя. Потом можно поменять.')}</p>
     <div class="opts" role="radiogroup" aria-label="${T('Your level','Твой уровень')}">
       ${CODES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c}" data-level="${c}"><span class="code">${c}</span><span><b>${LEVEL_TEXT[c][0]}</b><span class="s">${LEVEL_TEXT[c][1]}</span></span></button>`).join('')}
@@ -235,7 +238,7 @@ function chooseLevel(){
 /* ---------- 2. How do you want to learn? (A2+, no prices here on purpose) ---------- */
 function chooseTrack(){
   let pick=profile.chosen_track||profile.intent||null;
-  const stage=(live)=>`<div class="stages"><span class="st">${T('Explain','Объяснение')}</span><span class="st ${live?'':'alone'}">${T('Practise','Практика')}</span><span class="st">${T('Speak','Разговор')}</span></div>`;
+  const stage=(live)=>`<div class="stages"><span class="st ${live?'':'alone'}">${T('Explain','Объяснение')}</span><span class="st ${live?'':'alone'}">${T('Practise','Практика')}</span><span class="st">${T('Speak','Разговор')}</span></div>`;
   frame(`<div class="head"><div></div>${langSwitch}</div><section class="step" style="max-width:860px">
     <div class="step-n">${T('Step 2 of 2','Шаг 2 из 2')}</div>
     <h1>${T('How would you like to learn?','Как тебе удобнее учиться?')}</h1>
@@ -295,7 +298,7 @@ function packs(list,kind,label){
 }
 function teacherLed(trial){
   const code=codeOf(trial.level_id),isA1=code==='A1';
-  frame(`<div class="head"><div><h1>${T(`Let’s plan your lessons, ${esc(nameFirst)}`,`Спланируем твои уроки, ${esc(nameFirst)}`)}</h1>
+  frame(`<div class="head"><div><h1>${T(`Let’s plan your lessons${withName(', ')}`,`Спланируем твои уроки${withName(', ')}`)}</h1>
       <p>${T(`Level ${code} · Live lessons with Daniel`,`Уровень ${code} · Живые уроки с Даниэлем`)}</p></div>${langSwitch}</div>
     <section class="card cta"><div><h2>${T('Start with a free 20-minute consultation','Начни с бесплатной 20-минутной консультации')}</h2>
       <p>${T('We’ll check your level, set a goal and find times that suit you. Online, and in Russian if you like.','Проверим уровень, поставим цель и подберём удобное время. Онлайн, можно по-русски.')}</p></div>
@@ -348,7 +351,7 @@ async function courseMap(enr){
       ${sp.map((p,i)=>`<div class="pack"><div><b>${T(`${p.n} sessions`,`${p.n} сессий`)}${i===sp.length-1?`<span class="best">${T('best value','выгоднее всего')}</span>`:''}</b><span>${usd(p.each)} ${T('each','за сессию')} · ${usd(p.n*p.each)} ${T('total','всего')}</span></div>
         <a class="btn wa" target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="speaking-${p.n}" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${p.n} speaking sessions (level ${code}).`,`Привет, Даниэль! Хочу купить ${p.n} разговорных сессий (уровень ${code}).`)))}">${icon(I.wa)}${T('Buy','Купить')}</a></div>`).join('')}
     </section>`;
-  frame(`<div class="head"><div><h1>¡Hola, ${esc(nameFirst)}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p></div>${langSwitch}</div>
+  frame(`<div class="head"><div><h1>¡Hola${withName(', ')}!</h1><p>${T(`Level ${code} · ${trackLabel}`,`Уровень ${code} · ${trackLabel}`)}${trial?T(' · Trial',' · Пробный доступ'):''}</p></div>${langSwitch}</div>
     ${next?`<section class="card free"><div><div class="k">${trial?T('Your free lesson','Твой бесплатный урок'):T('Continue','Продолжить')}</div><h2>${esc(L(next,'title'))}</h2><p>${esc(L(next,'goal'))}</p>
       <div class="bar" aria-hidden="true"><i style="width:${pct(next.id)}%"></i></div></div>
       <a class="btn" href="../lesson/?id=${next.id}" data-goal="${trial?'lms_free_lesson_open':'lms_lesson_open'}">${pct(next.id)?T('Continue','Продолжить'):T('Start the lesson','Начать урок')}</a></section>`
