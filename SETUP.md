@@ -126,7 +126,7 @@ Claude starts `supabase login` in a terminal tab. Press Enter, sign in to Supaba
 ## 3. Give Supabase your Stripe secret key
 
 1. In Stripe, pick the right account at the top left (the **sandbox** while testing, your real account once live).
-2. **Developers → API keys** → **Secret key** → **Reveal** → copy it (`sk_test_…` while testing, `sk_live_…` when live).
+2. **Developers → API keys** → **Secret key** → **Reveal** → copy it (`sk_test_…` while testing). For the live account, use a **restricted key** (`rk_live_…`) with only: Checkout Sessions *Write*, Prices *Read*, Products *Read*, Customers *Write*.
 3. In Supabase: **Edge Functions → Secrets** → add a secret named `STRIPE_SECRET_KEY` with that value → **Save**.
 
 ## 4. Tell Stripe where to send payment confirmations (the webhook)
