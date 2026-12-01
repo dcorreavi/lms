@@ -152,7 +152,7 @@ const TYPES={
 };
 /* Levels show their CEFR code (A1…B2) once 005_levels_onboarding.sql has run. */
 const LV=l=>l?(l.code||('Level '+l.id)):'';
-let me=null,levels=[],units=[],lessons=[],acts=[],cur=null,view='course';
+let me=null,levels=[],units=[],lessons=[],acts=[],cur=null,view='course',googleResult='';
 
 /* Confirmations are drawn in the page: in-app browsers (Instagram, Telegram, this preview) block the browser's own pop-ups. */
 function ask(msg,yes,no){return new Promise(res=>{const d=document.createElement('dialog');d.className='ask';
@@ -169,6 +169,8 @@ function ask(msg,yes,no){return new Promise(res=>{const d=document.createElement
   if(error)return stop(`The course tables aren’t set up yet. Run <b>supabase/002_courses.sql</b> in Supabase’s SQL Editor.<br><small>${esc(error.message)}</small>`);
   /* Not the teacher: a plain message (the database refuses any edits anyway). Setup help is in SETUP.md. */
   if(!p.is_admin)return stop('This page is for the teacher only.');
+  const g=new URLSearchParams(location.search).get('google');
+  if(g){googleResult=g;history.replaceState(null,'',location.pathname+'#bookings')}
   await loadTree();shell();route();
 })();
 function stop(msg){app.innerHTML=`<div class="empty"><h2>Editor</h2><p style="margin-top:10px">${msg}</p><p style="margin-top:16px"><a href="../home/">← Back to the student area</a></p></div>`}
@@ -183,21 +185,21 @@ async function loadTree(){
 function shell(){
   app.innerHTML=`<header class="top">
       <a class="brand" href="../home/"><span class="mark" aria-hidden="true">ñ</span><span><b>Editor</b><small>Español con Daniel</small></span></a>
-      <nav class="tabs"><button class="tab" data-view="course">Course</button><button class="tab" data-view="students">Students</button></nav>
+      <nav class="tabs"><button class="tab" data-view="course">Course</button><button class="tab" data-view="students">Students</button><button class="tab" data-view="bookings">Bookings</button></nav>
       <div class="right"><button class="btn line" id="mapbtn" style="min-height:32px;padding:0 10px;font-size:13px">Course map</button><span>${esc(me.email)}</span><a href="../home/">Student view</a></div>
     </header>
     <div class="layout"><aside class="tree" id="tree"></aside><main id="main"></main></div>`;
   document.getElementById('mapbtn').onclick=()=>document.querySelector('.layout').classList.toggle('wide');
-  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const h=b.dataset.view==='students'?'students':(cur?'lesson='+cur.id:'');
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{const h=b.dataset.view==='course'?(cur?'lesson='+cur.id:''):b.dataset.view;
     if(location.hash.slice(1)===h)route();else location.hash=h});
   window.onhashchange=route;
 }
 function route(){
   const h=location.hash.slice(1);
-  view=h==='students'?'students':'course';
+  view=h==='students'||h==='bookings'?h:'course';
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
   const tree=document.getElementById('tree');
-  if(view==='students'){tree.style.display='none';document.querySelector('.layout').style.gridTemplateColumns='1fr';return students()}
+  if(view!=='course'){tree.style.display='none';document.querySelector('.layout').style.gridTemplateColumns='1fr';return view==='students'?students():bookings()}
   tree.style.display='';document.querySelector('.layout').style.gridTemplateColumns='';
   const m=h.match(/^lesson=(.+)$/),u=h.match(/^unit=(.+)$/);
   if(!m){cur=null;const mn=document.getElementById('main');delete mn.dataset.split;mn.classList.remove('split-on');document.querySelector('.layout').classList.remove('wide')}
@@ -452,7 +454,8 @@ async function students(){
   if(p.error)return main.innerHTML=`<div class="empty err">${esc(p.error.message)}</div>`;
   const enr=e.data||[],buys=b.data||[];
   /* Purchases: Stripe payments arrive by themselves; packs paid on WhatsApp can be added by hand.
-     After each session or lesson, press −1 (↶ undoes it). */
+     Booking a session in the student area uses a credit by itself (cancelling in time gives it back).
+     −1 is only for sessions arranged outside the booking page (↶ undoes it). */
   const KIND={self_study:'Self-study',speaking:'Speaking (25 min)',one_to_one:'One-to-one (50 min)'};
   const buyRow=x=>{const rest=x.quantity-x.sessions_used,pack=x.kind!=='self_study';
     return `<div class="buy"><b>${KIND[x.kind]}${pack?' × '+x.quantity:' · '+esc((x.levels||[]).join(' + '))}</b>
@@ -461,7 +464,7 @@ async function students(){
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
   const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
   const cap=s=>String(s).replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
-  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Card payments on Stripe unlock self-study and add packs by themselves. If someone paid on WhatsApp, press <b>Activate</b> or add their pack below. Press <b>−1</b> after each session or lesson.</p></div></div>
+  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Card payments on Stripe unlock self-study and add packs by themselves. If someone paid on WhatsApp, press <b>Activate</b> or add their pack below. Sessions booked in the student area take their credit by themselves: press <b>−1</b> only for a session arranged outside it (for example on WhatsApp).</p></div></div>
     <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th><th>Purchases</th></tr></thead><tbody>
     ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
@@ -497,6 +500,118 @@ async function students(){
     if(!await ask(`Remove this access for the student? Their progress is kept.`,'Remove','Cancel'))return;
     const {error}=await sb.from('enrollments').delete().eq('user_id',id).eq('level_id',+l);
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
+}
+/* ---------- bookings: upcoming sessions, Google Calendar connection, booking rules ----------
+   Everything that changes a booking goes through the "booking" function, so the calendar event,
+   the student's credit and the emails always match. Settings are saved straight to booking_settings. */
+async function fn(name,body){
+  const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(C.supabaseUrl+'/functions/v1/'+name,{method:'POST',
+    headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
+  return j;
+}
+const FN_ERRORS={not_connected:'Google Calendar isn’t connected (or access was removed). Press Connect Google Calendar.',
+  google_secrets_missing:'GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET aren’t in Supabase → Edge Functions → Secrets yet (SETUP.md, “Bookings”).',
+  calendar:'Google Calendar refused the change. Try again in a minute.',admin:'Only the teacher can do this.',
+  'Failed to fetch':'The booking function isn’t reachable. Is it deployed?'};
+const fnError=e=>FN_ERRORS[e.message]||e.message;
+const GOOGLE_RESULT={ok:['Google Calendar connected ✓ Press Test to check that the Meet link works.',false],
+  cancelled:['Connecting was cancelled on Google’s page. Press Connect Google Calendar to try again.',true],
+  expired:['That took too long (over 15 minutes). Press Connect Google Calendar again.',true],
+  scopes:['Google didn’t give both permissions. Press Connect again and tick both boxes (see your calendar’s free/busy times, and edit events).',true],
+  failed:['Google didn’t finish connecting. Press Connect again; if it keeps failing, check the client ID, secret and redirect address in SETUP.md.',true]};
+const WD=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const BKIND={consultation:'Free consultation · 20 min',speaking:'Speaking · 25 min',one_to_one:'One-to-one · 50 min'};
+const hoursText=list=>(list||[]).map(([a,b])=>a+'–'+b).join(', ');
+function parseHours(text){
+  const t=text.trim();if(!t)return [];
+  return t.split(/[,;]+/).map(x=>{const m=x.trim().match(/^(\d{1,2})[:.](\d{2})\s*[-–—]\s*(\d{1,2})[:.](\d{2})$/);
+    if(!m)throw new Error(`“${x.trim()}” isn’t like 09:00–13:00`);
+    const a=`${m[1].padStart(2,'0')}:${m[2]}`,b=`${m[3].padStart(2,'0')}:${m[4]}`;
+    if(a>=b||b>'24:00')throw new Error(`“${x.trim()}”: the end must come after the start`);return [a,b]})}
+
+async function bookings(){
+  const main=document.getElementById('main');main.innerHTML='<div class="spin"></div>';
+  const [st,bk]=await Promise.all([sb.from('booking_settings').select('*').eq('id',true).maybeSingle(),
+    sb.from('bookings').select('*').gte('starts_at',new Date(Date.now()-30*864e5).toISOString()).order('starts_at')]);
+  if(st.error||!st.data)return main.innerHTML=`<div class="empty">Bookings aren’t set up yet. Run <b>supabase/007_bookings.sql</b> in Supabase’s SQL Editor.<br><small>${esc(st.error?st.error.message:'')}</small></div>`;
+  const s=st.data,all=bk.data||[],now=Date.now(),tz=s.time_zone;
+  const when=d=>new Date(d).toLocaleString('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const upcoming=all.filter(b=>b.status==='confirmed'&&Date.parse(b.ends_at)>now);
+  const past=all.filter(b=>!upcoming.includes(b)).reverse();
+  const row=b=>`<tr${b.status==='cancelled'?' style="color:var(--soft)"':''}><td><b>${esc(when(b.starts_at))}</b>${b.time_zone&&b.time_zone!==tz?`<br><span class="help">Their time: ${esc(new Date(b.starts_at).toLocaleTimeString('en-GB',{timeZone:b.time_zone,hour:'2-digit',minute:'2-digit'}))} (${esc(b.time_zone)})</span>`:''}</td>
+    <td>${BKIND[b.kind]}${b.status==='cancelled'?`<br><span class="badge">Cancelled${b.cancelled_by==='daniel'?' by you':b.late_cancel?' late · credit used':''}</span>`:''}</td>
+    <td><b>${esc(b.name)}</b><br><a href="mailto:${esc(b.email)}">${esc(b.email)}</a> · ${esc((b.lang||'').toUpperCase())}${b.note?`<br><span class="help">“${esc(b.note)}”</span>`:''}${b.cta?`<br><span class="help">From: ${esc(b.cta)}${b.utm?' · '+esc(Object.values(b.utm).join(' / ')):''}</span>`:''}</td>
+    <td>${b.status==='confirmed'&&b.meet_url?`<a href="${esc(b.meet_url)}" target="_blank" rel="noopener">Meet link</a>`:''}</td>
+    <td>${b.status==='confirmed'?`<button class="btn danger" data-cancel="${b.id}" style="min-height:30px;font-size:13px">Cancel</button>`:''}</td></tr>`;
+  const table=(list,emptyText)=>list.length?`<table><thead><tr><th>When (${esc(tz)})</th><th>What</th><th>Who</th><th></th><th></th></tr></thead><tbody>${list.map(row).join('')}</tbody></table>`:`<p class="help">${emptyText}</p>`;
+  const gr=GOOGLE_RESULT[googleResult];googleResult='';
+  const num=(k,label,help,min,max)=>`<div class="field"><label for="bs_${k}">${label}</label><input type="number" id="bs_${k}" min="${min}" max="${max}" value="${esc(s[k])}">${help?`<p class="help">${help}</p>`:''}</div>`;
+
+  main.innerHTML=`<div class="head"><div><h1>Bookings</h1><p>Students book free consultations on the website and paid sessions in the student area. Each booking goes into your Google Calendar with a Meet link, and both of you get an email. <b>Cancel here, not in Google Calendar</b>: then the student is told and gets the credit back.</p></div></div>
+    ${gr?`<p class="${gr[1]?'err':'saved'}" style="margin-bottom:14px;font-size:14px">${esc(gr[0])}</p>`:''}
+    <section class="card"><h3 style="margin-bottom:6px">Google Calendar</h3>
+      <p class="help" style="font-size:13.5px;margin-bottom:12px">${s.google_connected_at?`Connected: <b>${esc(s.google_email||'your Google account')}</b> since ${esc(new Date(s.google_connected_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}. Free times = your hours below minus anything busy in that calendar.`:'Not connected yet. Do the Google Cloud steps in SETUP.md (“Bookings”) first, then press Connect.'}</p>
+      <div class="row-actions"><button class="btn ${s.google_connected_at?'line':'primary'}" id="g_connect">${s.google_connected_at?'Connect again':'Connect Google Calendar'}</button>
+        ${s.google_connected_at?'<button class="btn line" id="g_test">Test</button>':''}<span class="saved" id="g_msg"></span></div></section>
+    <section class="card"><h3 style="margin-bottom:12px">Upcoming (${upcoming.length})</h3>${table(upcoming,'Nothing booked yet.')}
+      ${past.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Past 30 days and cancelled (${past.length})</summary><div style="margin-top:10px">${table(past,'')}</div></details>`:''}
+      <p class="err" id="b_err" style="margin-top:10px"></p></section>
+    <form class="card" id="bs"><h3 style="margin-bottom:4px">Rules</h3><p class="help" style="font-size:13.5px;margin-bottom:14px">Changes apply to new bookings straight away. To take a day off, put a <b>Busy</b> event in your Google Calendar (all-day events count only if they’re set to “Busy”, or use “Out of office”).</p>
+      <div class="grid2"><div class="field"><label for="bs_time_zone">Your time zone (working hours are in this zone)</label><input type="text" id="bs_time_zone" value="${esc(s.time_zone)}" list="tzs"><datalist id="tzs">${(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):[]).map(z=>`<option value="${z}">`).join('')}</datalist></div>
+        <div class="field"><label for="bs_notify_email">Send “New booking” emails to</label><input type="text" id="bs_notify_email" value="${esc(s.notify_email||'')}" placeholder="${esc(me.email)} (your sign-in email)"></div></div>
+      <div class="field"><label>Working hours, for every kind of session (e.g. 09:00–13:00, 16:00–20:00; leave a day empty for no bookings)</label>
+        <div class="grid2">${WD.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:92px;font-weight:600">${d}</span><input type="text" data-hours="${i+1}" value="${esc(hoursText((s.hours||{})[i+1]))}"></div>`).join('')}</div></div>
+      <details style="margin-bottom:12px"${s.consult_hours&&Object.keys(s.consult_hours).length?' open':''}><summary style="cursor:pointer;font-weight:600;font-size:13.5px">Different hours for free consultations (optional)</summary>
+        <p class="help" style="margin:6px 0 8px">If you fill in any day here, consultations use only these hours. All empty = the working hours above.</p>
+        <div class="grid2">${WD.map((d,i)=>`<div style="display:flex;align-items:center;gap:8px"><span style="width:92px;font-weight:600">${d}</span><input type="text" data-chours="${i+1}" value="${esc(hoursText((s.consult_hours||{})[i+1]))}"></div>`).join('')}</div></details>
+      <div class="grid2">
+        <div class="field"><label for="bs_step_min">Start times every</label><select id="bs_step_min">${[15,20,30,60].map(n=>`<option value="${n}"${s.step_min===n?' selected':''}>${n} minutes</option>`).join('')}</select></div>
+        ${num('buffer_min','Buffer around each call (minutes)','Kept free before and after every call and every busy event.',0,60)}
+        ${num('notice_hours','Minimum notice (hours)','Nobody can book a time sooner than this.',0,168)}
+        ${num('cancel_hours','Free cancel / reschedule until … hours before (paid sessions)','Later, a cancellation uses up the credit and moving isn’t possible. Free consultations can be moved any time.',0,168)}
+        ${num('days_ahead_consult','How far ahead: consultations (days)','',1,60)}
+        ${num('days_ahead_paid','How far ahead: paid sessions (days)','',1,60)}
+        ${num('consults_per_day','Free consultations per day (max)','0 = no consultations for now.',0,20)}
+      </div>
+      <details style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:600;font-size:13.5px">Which calendars (advanced)</summary>
+        <div class="grid2" style="margin-top:8px"><div class="field"><label for="bs_busy">Calendars that count as busy (comma-separated IDs)</label><input type="text" id="bs_busy" value="${esc((s.busy_calendars||[]).join(', '))}"><p class="help">“primary” is your main calendar. Other calendar IDs are in Google Calendar → Settings → the calendar → Integrate calendar.</p></div>
+        <div class="field"><label for="bs_event_calendar">Calendar new bookings go into</label><input type="text" id="bs_event_calendar" value="${esc(s.event_calendar)}"></div></div></details>
+      <div class="row-actions"><button class="btn primary">Save rules</button><span class="saved" id="bs_msg"></span></div></form>`;
+
+  const gmsg=document.getElementById('g_msg');
+  document.getElementById('g_connect').onclick=async e=>{e.target.disabled=true;gmsg.className='saved';gmsg.textContent='Opening Google…';
+    try{const j=await fn('google-connect',{});location.href=j.url}catch(err){e.target.disabled=false;gmsg.className='saved err';gmsg.textContent=fnError(err)}};
+  const test=document.getElementById('g_test');
+  if(test)test.onclick=async()=>{test.disabled=true;gmsg.className='saved';gmsg.textContent='Making a test event in your calendar and deleting it…';
+    try{const j=await fn('booking',{action:'test'});
+      gmsg.textContent=j.meet?`Works ✓ The test event got a Meet link (${j.meet.replace('https://','')}) and was deleted. ${j.consultation_slots} consultation times are free in the booking window.`:'The event was made, but Google gave it no Meet link. Tell Claude.';
+      if(!j.meet)gmsg.className='saved err';
+    }catch(err){gmsg.className='saved err';gmsg.textContent=fnError(err)}test.disabled=false};
+
+  main.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=async()=>{const x=all.find(y=>y.id===b.dataset.cancel);
+    if(!await ask(`Cancel ${x.name}’s ${({consultation:'free consultation',speaking:'speaking session',one_to_one:'one-to-one lesson'})[x.kind]} on ${when(x.starts_at)}? ${x.purchase_id?'The credit goes back to their pack, ':''}${x.purchase_id?'the':'The'} event is removed from your calendar and ${x.name.split(' ')[0]} gets an email.`,'Cancel it','Keep it'))return;
+    b.disabled=true;
+    try{await fn('booking',{action:'cancel',id:x.id});bookings()}catch(err){b.disabled=false;document.getElementById('b_err').textContent=fnError(err)}});
+
+  document.getElementById('bs').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('bs_msg');
+    const v=id=>document.getElementById(id).value.trim();
+    try{
+      const hours={},consult={};
+      main.querySelectorAll('[data-hours]').forEach(i=>{const h=parseHours(i.value);if(h.length)hours[i.dataset.hours]=h});
+      main.querySelectorAll('[data-chours]').forEach(i=>{const h=parseHours(i.value);if(h.length)consult[i.dataset.chours]=h});
+      const zone=v('bs_time_zone');try{new Intl.DateTimeFormat('en',{timeZone:zone})}catch(_){throw new Error(`“${zone}” isn’t a time zone. Pick one from the list, e.g. Europe/Madrid.`)}
+      const row={time_zone:zone,hours,consult_hours:Object.keys(consult).length?consult:null,step_min:+v('bs_step_min'),
+        buffer_min:+v('bs_buffer_min'),notice_hours:+v('bs_notice_hours'),cancel_hours:+v('bs_cancel_hours'),
+        days_ahead_consult:+v('bs_days_ahead_consult'),days_ahead_paid:+v('bs_days_ahead_paid'),consults_per_day:+v('bs_consults_per_day'),
+        busy_calendars:v('bs_busy').split(',').map(x=>x.trim()).filter(Boolean),event_calendar:v('bs_event_calendar')||'primary',
+        notify_email:v('bs_notify_email')||null,updated_at:new Date().toISOString()};
+      if(!row.busy_calendars.length)row.busy_calendars=['primary'];
+      const {error}=await sb.from('booking_settings').update(row).eq('id',true);
+      msg('bs_msg',error);
+    }catch(err){m.className='saved err';m.textContent=err.message}};
 }
 </script>
 </body></html>

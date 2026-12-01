@@ -187,6 +187,24 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .more-q{margin-top:18px;font-size:14.5px;color:var(--soft)}.more-q a{font-weight:600}
 @media(max-width:860px){.plans,.plans.n2{grid-template-columns:minmax(0,1fr)}.plan.top{transform:none;order:-1}.phero{padding:28px 24px 26px}.plans{gap:22px}}
 ::selection{background:#C9D5FA;color:var(--ink)}
+/* live classes */
+.bks{display:grid;gap:10px;margin-top:14px}
+.bk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.bk.hl{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.bk .when b{display:block;font-size:15.5px}.bk .when span{font-size:13.5px;color:var(--soft)}
+.bk .acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.bk .btn{min-height:40px;font-size:14px}
+.live .card+.card{margin-top:16px}
+.pick{margin-top:16px}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.day{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:8px 6px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:12px;color:var(--soft)}
+.day b{font:700 19px/1.1 'Space Grotesk',sans-serif;color:var(--ink)}
+.day:hover{border-color:#B9C4EE}
+.day[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#DCE4FB}.day[aria-pressed=true] b{color:#fff}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:12px}
+.time{min-height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.time:hover{border-color:#B9C4EE}.time[aria-pressed=true]{border-color:var(--accent);background:var(--tint);color:var(--accent)}
+.pick .actions{margin-top:16px}
+.ask.pickdlg{width:min(600px,94vw)}
 /* course map */
 .free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--accent);border-color:var(--accent);color:#fff}
 .free .k{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#C9D5FA}
@@ -250,10 +268,13 @@ const CODES=['A1','A2','B1','B2'];
 const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
 const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 const usd=n=>'$'+n;
-let user=null,profile={},enrolls=[],levels=[],purchases=[],nameFirst='',flash='';
-/* 'home' or 'pricing' (./?view=pricing, linked from the top bar, the course map and the end of a lesson). */
-let view=new URLSearchParams(location.search).get('view')==='pricing'?'pricing':'home';
-/* Sessions or lessons left in the student's packs ('speaking' or 'one_to_one'). Daniel counts them down in the editor. */
+let user=null,profile={},enrolls=[],levels=[],purchases=[],myBookings=[],nameFirst='',flash='';
+/* 'home', 'pricing' (./?view=pricing, linked from the top bar, the course map and the end of a lesson)
+   or 'live' (./?view=live: book, join, move or cancel sessions; links in booking emails add &booking=<id>). */
+const Q=new URLSearchParams(location.search);
+let view=Q.get('booking')?'live':['pricing','live'].includes(Q.get('view'))?Q.get('view'):'home';
+/* Sessions or lessons left to book in the student's packs ('speaking' or 'one_to_one').
+   Booking one in Live classes takes it at once (cancelling in time gives it back); Daniel can also count one down in the editor. */
 const packLeft=kind=>purchases.filter(p=>p.kind===kind).reduce((n,p)=>n+p.quantity-p.sessions_used,0);
 /* The fallback for cards Stripe can't take (e.g. issued in Russia). */
 const waAlt=text=>`<p class="alt">${T('Card issued in Russia?','Карта российского банка?')} <a target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="russian-card" href="${esc(wa(text))}">${T('Pay via WhatsApp','Оплати через WhatsApp')}</a></p>`;
@@ -295,7 +316,8 @@ document.title=T('Español con Daniel · Student area','Español con Daniel · �
     sb.from('profiles').select('*').eq('id',user.id).single(),
     sb.from('enrollments').select('*').eq('user_id',user.id),
     sb.from('levels').select('*').order('id'),
-    sb.from('purchases').select('*').eq('user_id',user.id)]);
+    sb.from('purchases').select('*').eq('user_id',user.id),
+    loadBookings()]);
   profile=p.data||{};enrolls=e.data||[];levels=l.data||[];purchases=b.data||[];
   sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',user.id).then(()=>{});
   /* A track picked on the landing page ("Two ways to learn") is remembered by the sign-up page. */
@@ -312,14 +334,15 @@ async function afterPayment(id){
   frame(`<section class="card" style="text-align:center;max-width:520px"><div class="spin" style="margin:6px auto 14px"></div><p>${T('Confirming your payment…','Подтверждаем оплату…')}</p></section>`,{nav:false});
   let got=null;
   for(let i=0;i<15&&!got;i++){if(i)await sleep(1500);const {data}=await sb.from('purchases').select('*').eq('stripe_session_id',id).maybeSingle();got=data}
+  if(got&&got.kind!=='self_study')view='live';
   if(!got){flash=`<p class="flash wait">${T('Thanks! Your payment is still being confirmed. This can take a minute: refresh the page shortly. If nothing changes, write to Daniel on WhatsApp.','Спасибо! Оплата ещё подтверждается — это может занять минуту. Обнови страницу чуть позже. Если ничего не изменится, напиши Даниэлю в WhatsApp.')}</p>`;return}
   goal('lms_purchase',{item:got.item,value:(got.amount_cents||0)/100,currency:'USD'});
   const [e,b]=await Promise.all([sb.from('enrollments').select('*').eq('user_id',user.id),sb.from('purchases').select('*').eq('user_id',user.id)]);
   enrolls=e.data||enrolls;purchases=b.data||purchases;
   const n=got.quantity;
   flash=`<p class="flash">✓ ${got.kind==='self_study'?T(`Payment received. ${(got.levels||[]).join(' + ')} ${n>1?'are':'is'} unlocked: every lesson is open. ¡A estudiar!`,`Оплата прошла. ${(got.levels||[]).join(' + ')} — открыто: все уроки доступны. ¡A estudiar!`)
-    :got.kind==='speaking'?T(`Payment received. ${n} speaking sessions added. Book your first one whenever you’re ready.`,`Оплата прошла. Добавлено ${n} разговорных сессий. Записывайся, когда будешь готов(а).`)
-    :T(`Payment received. ${n} one-to-one lessons added. Write to Daniel on WhatsApp to set your schedule.`,`Оплата прошла. Добавлено ${n} индивидуальных уроков. Напиши Даниэлю в WhatsApp, чтобы договориться о расписании.`)}</p>`;
+    :got.kind==='speaking'?T(`Payment received. ${n} speaking sessions added. Book your first one in Live classes whenever you’re ready.`,`Оплата прошла. Добавлено ${n} разговорных сессий. Записывайся в разделе «Живые уроки», когда будешь готов(а).`)
+    :T(`Payment received. ${n} one-to-one lessons added. Book your times in Live classes.`,`Оплата прошла. Добавлено ${n} индивидуальных уроков. Выбери время в разделе «Живые уроки».`)}</p>`;
 }
 
 const lvlByCode=c=>levels.find(l=>(l.code||'')===c)||levels[CODES.indexOf(c)]||{id:CODES.indexOf(c)+1,code:c,self_study:c!=='A1'};
@@ -331,6 +354,7 @@ function route(){
   const active=actives.find(x=>x.level_id===last)||actives.find(x=>codeOf(x.level_id)===profile.self_level)||actives[0];
   const trial=enrolls.find(x=>x.status==='trial');
   if(view==='pricing'&&enrolls.length)return pricing();
+  if(view==='live')return live();
   view='home';
   if(active)return courseMap(active);
   if(trial&&trial.track==='self_study')return courseMap(trial);
@@ -346,13 +370,13 @@ function frame(inner,{nav=true}={}){
   nameFirst=full.split(/\s+/)[0]||'';
   const initials=(full?full.split(/\s+/).slice(0,2).map(w=>w[0]).join(''):mail[0]||'?').toUpperCase();
   const pic=m.avatar_url||m.picture,soon=T('Soon','Скоро');
-  const hasCourse=enrolls.length>0,onTrial=enrolls.some(x=>x.status==='trial'),pricingOn=view==='pricing';
+  const hasCourse=enrolls.length>0,onTrial=enrolls.some(x=>x.status==='trial'),pricingOn=view==='pricing',liveOn=view==='live',homeOn=!pricingOn&&!liveOn;
   app.className='shell';
   app.innerHTML=`<aside>
       <a class="brand" href="${esc(C.siteUrl||'/')}"><span class="mark" aria-hidden="true">ñ</span><b>Español con Daniel</b></a>
       ${nav?`<nav aria-label="${T('Main','Главное')}">
-        <a class="nav${pricingOn?'':' on'}" href="./"${pricingOn?'':' aria-current="page"'}>${icon(I.home)}${T('Home','Главная')}</a>
-        <span class="nav">${icon(I.cam)}${T('Live classes','Живые уроки')}<small>${soon}</small></span>
+        <a class="nav${homeOn?' on':''}" href="./"${homeOn?' aria-current="page"':''}>${icon(I.home)}${T('Home','Главная')}</a>
+        <a class="nav${liveOn?' on':''}" href="./?view=live"${liveOn?' aria-current="page"':''}>${icon(I.cam)}${T('Live classes','Живые уроки')}${myBookings.length?`<small>${myBookings.length}</small>`:''}</a>
         <span class="nav">${icon(I.pen)}${T('Feedback','Отзывы учителя')}<small>${soon}</small></span>
       </nav>`:''}
     </aside><main>
@@ -497,6 +521,154 @@ function bindLevelTabs(enr){
 }
 const pricesLink=(from,text)=>`<a class="more" href="./?view=pricing&from=${from}">${text}${icon(I.arrow)}</a>`;
 
+/* ---------- Live classes: book, join, move or cancel sessions with Daniel ----------
+   Free times come from Daniel's Google Calendar through our "booking" Supabase function, which also makes
+   the calendar event with a Google Meet link and emails both sides. Times show in the student's own time zone. */
+const KIND={speaking:{min:25,name:()=>T('Speaking session','Разговорная сессия'),pack:()=>T('25-minute speaking session','25-минутная разговорная сессия')},
+  one_to_one:{min:50,name:()=>T('One-to-one lesson','Индивидуальный урок'),pack:()=>T('50-minute one-to-one lesson','50-минутный индивидуальный урок')}};
+const LOC=()=>EN?'en-GB':'ru-RU';
+const myTz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC'}catch(_){return 'UTC'}})();
+const tzLabel=()=>{let off='';try{off=new Intl.DateTimeFormat('en-GB',{timeZoneName:'shortOffset'}).formatToParts(new Date()).find(p=>p.type==='timeZoneName').value}catch(_){}
+  return myTz.split('/').pop().replace(/_/g,' ')+(off?', '+off:'')};
+const fmtDay=d=>new Date(d).toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'});
+const fmtTime=d=>new Date(d).toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit'});
+const fmtWhen=d=>new Date(d).toLocaleString(LOC(),{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+let cancelHours=24;
+/* The free consultation is booked on the public site's booking page. */
+const consultUrl=cta=>{const u=new URL(C.bookingUrl||'https://learnspanishwithdaniel.xyz/book/');u.searchParams.set('lang',EN?'en':'ru');u.searchParams.set('cta',cta);return u.href};
+
+async function loadBookings(){
+  const {data}=await sb.from('bookings').select('*').eq('user_id',user.id).eq('status','confirmed')
+    .gte('ends_at',new Date().toISOString()).order('starts_at');
+  myBookings=data||[];
+}
+async function api(body){
+  const {data:{session}}=await sb.auth.getSession();
+  const r=await fetch(C.supabaseUrl+'/functions/v1/booking',{method:'POST',
+    headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+session.access_token},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error||'server');e.data=j;throw e}
+  return j;
+}
+const apiErr=e=>({
+  taken:T('Someone just took that time. Please pick another one.','Это время только что заняли. Выбери, пожалуйста, другое.'),
+  no_credit:T('You have no sessions of this kind left to book. Get a pack first.','Не осталось занятий этого типа. Сначала купи пакет.'),
+  late:T(`It’s less than ${cancelHours} hours before the session, so it can’t be moved any more. If something came up, write to Daniel on WhatsApp.`,`До занятия меньше ${cancelHours} ч, перенести уже нельзя. Если что-то случилось, напиши Даниэлю в WhatsApp.`),
+  past:T('This session has already started.','Это занятие уже началось.'),
+  cancelled:T('This session was already cancelled.','Это занятие уже отменено.')
+}[e.message]||T('Booking isn’t working right now. Please try again in a few minutes, or write to Daniel on WhatsApp.','Запись сейчас не работает. Попробуй через несколько минут или напиши Даниэлю в WhatsApp.'));
+
+/* Home and pricing: the next booked session, or how many are left to book. */
+function sessionStrip(kind,always){
+  const n=packLeft(kind),b=myBookings[0];
+  if(b)return `<section class="strip">${icon(I.cam)}<p><b>${T('Next','Ближайшее')}: ${esc(KIND[b.kind].name())}, ${esc(fmtWhen(b.starts_at))}</b>${n?` <span>${T(`${n} more to book.`,`Ещё можно записаться: ${n}.`)}</span>`:''}</p>
+    ${b.meet_url?`<a class="btn primary" href="${esc(b.meet_url)}" target="_blank" rel="noopener" data-goal="lms_session_join" data-item="${b.kind}">${T('Join','Войти')}</a>`:''}<a class="btn line" href="./?view=live">${n?T('Book more','Записаться ещё'):T('Manage','Управлять')}</a></section>`;
+  if(!n&&!always)return '';
+  return `<section class="strip">${icon(I.cam)}<p><b>${n?(kind==='speaking'?T(`You have ${n} speaking session${n>1?'s':''} to book.`,`Можно записаться на разговорные сессии: ${n}.`):T(`You have ${n} one-to-one lesson${n>1?'s':''} to book.`,`Можно записаться на индивидуальные уроки: ${n}.`)):T('Your live lessons','Твои живые уроки')}</b>
+    <span>${n?T('Pick a time that suits you.','Выбери удобное время.'):T('Get a pack of lessons, then book your times here.','Купи пакет уроков и выбирай время здесь.')}</span></p>
+    <a class="btn line" href="./?view=${n?'live':'pricing&from=live-strip'}"${kind==='speaking'?' data-goal="lms_speaking_book_click"':''}>${n?T('Book a time','Выбрать время'):T('See packs','Пакеты')}</a></section>`;
+}
+
+async function live(){
+  const highlight=Q.get('booking');
+  const kinds=['speaking','one_to_one'].filter(k=>packLeft(k)>0);
+  const card=b=>`<article class="bk${b.id===highlight?' hl':''}" id="b-${b.id}">
+      <div class="when"><b>${esc(fmtWhen(b.starts_at))}</b><span>${esc(KIND[b.kind].name())} · ${KIND[b.kind].min} ${T('min','мин')} · Google Meet</span></div>
+      <div class="acts">${b.meet_url?`<a class="btn primary" href="${esc(b.meet_url)}" target="_blank" rel="noopener" data-goal="lms_session_join" data-item="${b.kind}">${icon(I.cam)}${T('Join','Войти')}</a>`:''}
+        <button type="button" class="btn line" data-move="${b.id}">${T('Reschedule','Перенести')}</button>
+        <button type="button" class="link" data-cancel="${b.id}">${T('Cancel','Отменить')}</button></div></article>`;
+  frame(`<div class="home live">
+    <div class="head"><div><h1>${T('Live classes','Живые уроки')}</h1>
+      <p>${T('Video calls with Daniel on Google Meet. Times are in your time zone','Видеозвонки с Даниэлем в Google Meet. Время — в твоём часовом поясе')} (${esc(tzLabel())}).</p></div></div>
+    ${myBookings.length?`<section class="card"><h2>${T('Your upcoming sessions','Ближайшие занятия')}</h2><div class="bks">${myBookings.map(card).join('')}</div>
+      <p class="muted" id="rule" style="margin-top:14px"></p></section>`:''}
+    ${kinds.map(k=>`<section class="card book"><h2>${T('Book','Записаться')}: ${esc(KIND[k].pack())}</h2>
+      <p>${k==='speaking'?T(`You have ${packLeft(k)} left. Each one uses one session from your pack.`,`Осталось: ${packLeft(k)}. Каждая запись — одна сессия из пакета.`):T(`You have ${packLeft(k)} left. Each one uses one lesson from your pack.`,`Осталось: ${packLeft(k)}. Каждая запись — один урок из пакета.`)}</p>
+      <div class="pick" id="pick-${k}"><div class="spin" style="margin:26px auto"></div></div></section>`).join('')}
+    ${kinds.length?'':`<section class="card"><h2>${myBookings.length?T('Want more sessions?','Хочешь больше занятий?'):T('Nothing to book yet','Пока не на что записаться')}</h2>
+      <p>${T('Get a pack of speaking sessions or one-to-one lessons, then pick your times here.','Купи пакет разговорных сессий или индивидуальных уроков — и выбирай время здесь.')}</p>
+      <div class="actions"><a class="btn primary" href="./?view=pricing&from=live">${T('See packs and prices','Пакеты и цены')}</a></div></section>`}
+    <p class="muted" style="margin-top:18px">${T('Prefer to sort it out in a message?','Удобнее договориться в сообщениях?')} <a target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! A question about my sessions.','Привет, Даниэль! Вопрос о моих занятиях.')))}">${T('Write to Daniel on WhatsApp','Напиши Даниэлю в WhatsApp')}</a></p>
+  </div>`);
+  flash='';
+  const rule=()=>{const r=$('#rule');if(r)r.textContent=T(`You can reschedule or cancel for free until ${cancelHours} hours before. After that, a cancelled session counts as used.`,`Перенести или отменить можно бесплатно не позже чем за ${cancelHours} ч. Позже отменённое занятие считается использованным.`)};
+  rule();
+  kinds.forEach(k=>picker($('#pick-'+k),k,t=>T(`Book ${fmtDay(t)}, ${fmtTime(t)}`,`Записаться: ${fmtDay(t)}, ${fmtTime(t)}`),
+    async(start,el)=>{
+      try{await api({action:'book',kind:k,start,lang:EN?'en':'ru',tz:myTz})}catch(e){pickErr(el,e);return false}
+      goal('lms_session_booked',{item:k,level:profile.self_level||''});
+      await refresh();
+      flash=`<p class="flash">✓ ${T('Booked','Записано')}: ${esc(KIND[k].name())}, ${esc(fmtWhen(start))}. ${T('The Google Meet link is below and in your email.','Ссылка на Google Meet — ниже и в письме.')}</p>`;
+      live();return true},rule));
+  if(!kinds.length&&myBookings.length)api({action:'get',id:myBookings[0].id}).then(j=>{cancelHours=j.booking.cancel_hours;rule()}).catch(()=>{});
+  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>moveBooking(myBookings.find(x=>x.id===b.dataset.move)));
+  document.querySelectorAll('[data-cancel]').forEach(b=>b.onclick=()=>cancelBooking(myBookings.find(x=>x.id===b.dataset.cancel)));
+  if(highlight){const h=document.getElementById('b-'+highlight);if(h)h.scrollIntoView({block:'center'})}
+}
+async function refresh(){
+  const [{data}]=await Promise.all([sb.from('purchases').select('*').eq('user_id',user.id),loadBookings()]);
+  purchases=data||purchases;
+}
+const pickErr=(el,e)=>{let p=el.querySelector('.err');if(!p){p=document.createElement('p');p.className='err';el.appendChild(p)}p.textContent=apiErr(e);
+  if(e.message==='taken')setTimeout(()=>el.dispatchEvent(new Event('reload')),1200)};
+
+/* Day buttons, then the free times of that day, then one button to confirm. */
+async function picker(el,kind,label,onPick,onLoad){
+  el.addEventListener('reload',()=>picker(el,kind,label,onPick,onLoad),{once:true});
+  el.innerHTML='<div class="spin" style="margin:26px auto"></div>';
+  let j;
+  try{j=await api({action:'slots',kind})}catch(e){el.innerHTML=`<p class="err">${esc(apiErr(e))}</p>`;return}
+  cancelHours=j.cancel_hours;if(onLoad)onLoad();
+  const slots=j.slots.map(t=>new Date(t)),key=d=>d.toDateString();
+  if(!slots.length){el.innerHTML=`<p class="muted">${T('No free times in the next few weeks. Write to Daniel on WhatsApp and he’ll find one for you.','В ближайшие недели свободного времени нет. Напиши Даниэлю в WhatsApp — он подберёт время.')}</p>`;return}
+  const days=[...new Map(slots.map(d=>[key(d),d])).values()];
+  let day=key(days[0]),pick=null;
+  const draw=()=>{
+    const sl=(el.querySelector('.days')||{}).scrollLeft||0;
+    el.innerHTML=`<div class="days" role="group" aria-label="${T('Day','День')}">${days.map(d=>`<button type="button" class="day" aria-pressed="${key(d)===day}" data-day="${key(d)}"><span>${esc(d.toLocaleDateString(LOC(),{weekday:'short'}))}</span><b>${d.getDate()}</b><span>${esc(d.toLocaleDateString(LOC(),{month:'short'}))}</span></button>`).join('')}</div>
+      <div class="times" role="group" aria-label="${T('Time','Время')}">${slots.filter(d=>key(d)===day).map(d=>`<button type="button" class="time" aria-pressed="${!!pick&&+pick===+d}" data-t="${+d}">${esc(fmtTime(d))}</button>`).join('')}</div>
+      <div class="actions"><button type="button" class="btn primary go-pick"${pick?'':' disabled'}>${pick?esc(label(pick)):T('Pick a time','Выбери время')}</button></div>`;
+    el.querySelector('.days').scrollLeft=sl;
+    el.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=b.dataset.day;pick=null;draw()});
+    el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{pick=new Date(+b.dataset.t);draw();el.querySelector('.go-pick').focus()});
+    const go=el.querySelector('.go-pick');
+    go.onclick=async()=>{go.disabled=true;go.innerHTML='<span class="spin" aria-label="…"></span>';
+      if(!await onPick(pick.toISOString(),el)){go.disabled=false;go.textContent=label(pick)}};
+  };
+  draw();
+}
+
+async function moveBooking(b){
+  if(Date.parse(b.starts_at)-Date.now()<cancelHours*36e5)return ask(apiErr({message:'late'}),T('OK','Понятно'),T('Close','Закрыть'));
+  const d=document.createElement('dialog');d.className='ask pickdlg';
+  d.innerHTML=`<h2 class="h3">${T('Pick a new time','Выбери новое время')}</h2><p class="muted" style="margin:0 0 14px">${esc(KIND[b.kind].name())} · ${T('now','сейчас')}: ${esc(fmtWhen(b.starts_at))}</p><div class="pick"></div>
+    <div class="actions" style="margin-top:10px"><button type="button" class="link" data-x>${T('Keep the current time','Оставить как есть')}</button></div>`;
+  document.body.appendChild(d);d.showModal();
+  const close=()=>{d.close();d.remove()};d.querySelector('[data-x]').onclick=close;d.addEventListener('cancel',close);
+  picker(d.querySelector('.pick'),b.kind,t=>T(`Move to ${fmtDay(t)}, ${fmtTime(t)}`,`Перенести на ${fmtDay(t)}, ${fmtTime(t)}`),async(start,el)=>{
+    try{await api({action:'reschedule',id:b.id,start})}catch(e){pickErr(el,e);return false}
+    close();goal('lms_session_moved',{item:b.kind});await refresh();
+    flash=`<p class="flash">✓ ${T('Moved to','Перенесено на')} ${esc(fmtWhen(start))}. ${T('We’ve emailed you the new time.','Новое время — в письме.')}</p>`;
+    live();return true});
+}
+async function cancelBooking(b){
+  const late=Date.parse(b.starts_at)-Date.now()<cancelHours*36e5,what=`${KIND[b.kind].name().toLowerCase()}, ${fmtWhen(b.starts_at)}`;
+  const q=late?T(`Cancel your ${what}? It’s less than ${cancelHours} hours away, so this session counts as used.`,`Отменить: ${what}? До занятия меньше ${cancelHours} ч, поэтому оно будет считаться использованным.`)
+    :T(`Cancel your ${what}? The session goes back to your pack, and you can book another time.`,`Отменить: ${what}? Занятие вернётся в твой пакет, и можно будет выбрать другое время.`);
+  if(!await ask(q,T('Cancel it','Отменить'),T('Keep it','Оставить')))return;
+  try{await api({action:'cancel',id:b.id,accept_late:late})}
+  catch(e){
+    if(e.message!=='late'){flash=`<p class="flash wait">${esc(apiErr(e))}</p>`;await refresh();return live()}
+    if(e.data&&e.data.cancel_hours!=null)cancelHours=e.data.cancel_hours;
+    if(!await ask(T(`It’s less than ${cancelHours} hours away now, so this session will count as used. Cancel anyway?`,`До занятия уже меньше ${cancelHours} ч, поэтому оно будет считаться использованным. Всё равно отменить?`),T('Cancel it','Отменить'),T('Keep it','Оставить')))return;
+    try{await api({action:'cancel',id:b.id,accept_late:true})}catch(e2){flash=`<p class="flash wait">${esc(apiErr(e2))}</p>`;await refresh();return live()}
+  }
+  goal('lms_session_cancelled',{item:b.kind});
+  await refresh();
+  flash=`<p class="flash">✓ ${T('Cancelled','Отменено')}: ${esc(what)}.</p>`;
+  live();
+}
+
 /* ---------- 3a. Teacher-led trial: the free consultation comes first ---------- */
 function teacherLed(trial){
   const code=codeOf(trial.level_id),isA1=code==='A1',n=packLeft('one_to_one');
@@ -505,10 +677,9 @@ function teacherLed(trial){
     <section class="next">
       <div class="nx"><h2>${T('Start with a free 20-minute consultation','Начни с бесплатной 20-минутной консультации')}</h2>
         <p>${T('We’ll check your level, set a goal and find times that suit you. Online, and in Russian if you like.','Проверим уровень, поставим цель и подберём удобное время. Онлайн, можно по-русски.')}</p></div>
-      <a class="btn go" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="teacher-led">${T('Book a free consultation','Записаться на консультацию')}${icon(I.arrow)}</a>
+      <a class="btn go" href="${esc(consultUrl('lms-teacher-led'))}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="teacher-led">${T('Book a free consultation','Записаться на консультацию')}${icon(I.arrow)}</a>
     </section>
-    ${n?`<section class="strip">${icon(I.cam)}<p><b>${T(`You have ${n} one-to-one lesson${n>1?'s':''} left.`,`У тебя осталось индивидуальных уроков: ${n}.`)}</b> <span>${T('Set your schedule with Daniel on WhatsApp.','Расписание — с Даниэлем в WhatsApp.')}</span></p>
-      <a class="btn line" target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I’d like to book my lessons.','Привет, Даниэль! Хочу записаться на уроки.')))}">${icon(I.wa)}WhatsApp</a></section>`:''}
+    ${sessionStrip('one_to_one')}
     ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why A1 is always taught live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому уровень A1 всегда проходит вживую.')}</p>`:''}
     <p class="after">${pricesLink('teacher-home',T('See lesson packs and prices','Пакеты уроков и цены'))}</p>
   </div>`);
@@ -566,12 +737,8 @@ async function courseMap(enr){
 
   /* Sessions or lessons already paid for: how to use them (no prices here; those live on the Pricing page). */
   let strip='';
-  if(selfStudy&&packLeft('speaking')){const n=packLeft('speaking'),book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session (level ${code}).`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию (уровень ${code}).`));
-    strip=`<section class="strip">${icon(I.cam)}<p><b>${T(`You have ${n} speaking session${n>1?'s':''} left.`,`У тебя осталось разговорных сессий: ${n}.`)}</b> <span>${T('Book one whenever you’re ready.','Записывайся, когда будешь готов(а).')}</span></p>
-      <a class="btn line" target="_blank" rel="noopener" data-goal="lms_speaking_book_click" href="${esc(book)}">${icon(I.wa)}${T('Book a session','Записаться')}</a></section>`}
-  if(!selfStudy&&!trial){const n=packLeft('one_to_one');
-    strip=`<section class="strip">${icon(I.cam)}<p><b>${n?T(`You have ${n} one-to-one lesson${n>1?'s':''} left.`,`У тебя осталось индивидуальных уроков: ${n}.`):T('Your live lessons','Твои живые уроки')}</b> <span>${T('Book or move lessons with Daniel on WhatsApp.','Записывайся и переноси уроки с Даниэлем в WhatsApp.')}</span></p>
-      <a class="btn line" target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I’d like to book my next lesson.','Привет, Даниэль! Хочу записаться на следующий урок.')))}">${icon(I.wa)}WhatsApp</a></section>`}
+  if(selfStudy)strip=sessionStrip('speaking');
+  if(!selfStudy&&!trial)strip=sessionStrip('one_to_one',true);
 
   const lessonRow=l=>{const ok=open(l),p=pct(l.id);
     return ok?`<a class="les${p===100?' done':''}" href="../lesson/?id=${l.id}"><span class="n">${p===100?icon(I.check):l.position}</span><span class="t"><b>${esc(L(l,'title'))}</b><span>${esc(L(l,'goal'))}</span></span><span class="r">${l.is_free&&trial?T('Free','Бесплатно'):p?p+'%':''}</span></a>`
@@ -635,8 +802,8 @@ function pricing(){
   /* --- Speaking sessions --- */
   let speaking='';
   if(selfStudy){
-    const sp=P.speaking||[],base=sp.length?sp[0].each:0,n=packLeft('speaking'),book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session (level ${lv}).`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию (уровень ${lv}).`));
-    speaking=`${n?`<section class="strip">${icon(I.cam)}<p><b>${T(`You have ${n} speaking session${n>1?'s':''} left.`,`У тебя осталось разговорных сессий: ${n}.`)}</b></p><a class="btn line" target="_blank" rel="noopener" data-goal="lms_speaking_book_click" href="${esc(book)}">${icon(I.wa)}${T('Book a session','Записаться')}</a></section>`:''}
+    const sp=P.speaking||[],base=sp.length?sp[0].each:0;
+    speaking=`${sessionStrip('speaking')}
       <div class="plans n${sp.length}">${sp.map((p,k)=>card({
         title:T(`${p.n} sessions`,`${p.n} сессий`),sub:T('25 minutes each, one-to-one','по 25 минут, один на один'),
         price:p.n*p.each,unit:T(`$${p.each} per session`,`$${p.each} за сессию`),
@@ -651,16 +818,16 @@ function pricing(){
   let lessons='';
   if(teacher){
     const oo=P.oneToOne||[],base=oo.length?oo[0].each:0,n=packLeft('one_to_one');
-    lessons=`${n?`<p class="left">${T(`You have ${n} one-to-one lesson${n>1?'s':''} left`,`У тебя осталось индивидуальных уроков: ${n}`)}</p>`:''}
+    lessons=`${n?`<p class="left">${T(`You have ${n} one-to-one lesson${n>1?'s':''} left to book`,`Осталось записаться на индивидуальные уроки: ${n}`)} · <a href="./?view=live">${T('Book','Записаться')}</a></p>`:''}
       <div class="plans n${oo.length}">${oo.map((p,k)=>card({
         title:T(`${p.n} lessons`,`${p.n} уроков`),sub:T('50 minutes each, one-to-one','по 50 минут, один на один'),
         price:p.n*p.each,unit:T(`$${p.each} per lesson`,`$${p.each} за урок`),
         save:p.each<base?T(`Save $${(base-p.each)*p.n}`,`Экономия $${(base-p.each)*p.n}`):'',
         top:k===oo.length-1,flag:k===oo.length-1?T('Best value','Выгоднее всего'):'',
         cta:T(`Get ${p.n} lessons`,`Купить ${p.n} уроков`),item:`one_to_one_${p.n}`,
-        incl:[T('Live video lessons with Daniel','Живые уроки по видеосвязи с Даниэлем'),T('All the course materials included','Все материалы курса включены'),T('Times that suit you, set on WhatsApp','Удобное время — договоримся в WhatsApp')]
+        incl:[T('Live video lessons with Daniel','Живые уроки по видеосвязи с Даниэлем'),T('All the course materials included','Все материалы курса включены'),T('Book times that suit you, right here','Удобное время — записываешься прямо здесь')]
       })).join('')}</div>
-      ${trialE&&trialE.track==='teacher_led'?`<p class="anchor">${icon(I.cam)}<span>${T('Not sure yet?','Ещё не решил(а)?')} <a href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="pricing">${T('Book a free 20-minute consultation first','Сначала бесплатная 20-минутная консультация')}</a></span></p>`:''}`;
+      ${trialE&&trialE.track==='teacher_led'?`<p class="anchor">${icon(I.cam)}<span>${T('Not sure yet?','Ещё не решил(а)?')} <a href="${esc(consultUrl('lms-pricing'))}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="pricing">${T('Book a free 20-minute consultation first','Сначала бесплатная 20-минутная консультация')}</a></span></p>`:''}`;
   }
 
   /* --- Opening: what they get, for their level --- */
@@ -674,7 +841,7 @@ function pricing(){
     [T('Can I pay with a card from a Russian bank?','Можно оплатить картой российского банка?'),T('Stripe doesn’t accept cards issued in Russia. Write to Daniel on WhatsApp and he’ll arrange another way to pay.','Stripe не принимает карты, выпущенные в России. Напиши Даниэлю в WhatsApp — он предложит другой способ оплаты.'),true],
     [T('Is this a subscription?','Это подписка?'),T('No. You pay once, and there’s nothing to cancel.','Нет. Платишь один раз, отменять ничего не нужно.')],
     ...(courseOn&&P.selfStudyEarlyAccess?[[T('What does early access mean?','Что значит «ранний доступ»?'),T('Daniel is still adding lessons to each level, with new ones every week. When a level is complete its price goes up, and you keep full access to everything at the price you paid.','Даниэль ещё добавляет уроки в каждый уровень — новые появляются каждую неделю. Когда уровень будет готов, цена вырастет, а у тебя останется полный доступ по той цене, которую ты заплатил(а).')]]:[]),
-    ...(selfStudy?[[T('How do speaking sessions work?','Как проходят разговорные сессии?'),T('Each one is a 25-minute video call with Daniel, built on the speaking tasks at the end of your lessons. Once you have a pack, book a time with him on WhatsApp.','Каждая — 25-минутный видеозвонок с Даниэлем по заданиям на говорение из твоих уроков. Когда у тебя есть пакет, договорись о времени с ним в WhatsApp.')]]:[]),
+    ...(selfStudy?[[T('How do speaking sessions work?','Как проходят разговорные сессии?'),T('Each one is a 25-minute video call with Daniel, built on the speaking tasks at the end of your lessons. Once you have a pack, pick a time in Live classes: it goes straight into Daniel’s calendar, with a Google Meet link.','Каждая — 25-минутный видеозвонок с Даниэлем по заданиям на говорение из твоих уроков. Когда у тебя есть пакет, выбери время в разделе «Живые уроки» — оно сразу попадёт в календарь Даниэля, со ссылкой на Google Meet.')]]:[]),
     [T('How can I pay?','Как можно оплатить?'),T('By card, Apple Pay or Google Pay on Stripe’s secure payment page.','Картой, Apple Pay или Google Pay на защищённой странице оплаты Stripe.')]];
 
   frame(`<div class="pricing">

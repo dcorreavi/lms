@@ -6,8 +6,7 @@ window.LMS_CONFIG = {
   supabaseUrl: 'https://nsmbeynoqtmtbfwowzyp.supabase.co',
   supabaseKey: 'sb_publishable_-mhA6q_UKcN6reJ6gzNVZg_BcTGU1j8',
   siteUrl: 'https://learnspanishwithdaniel.xyz',
-  bookingUrl: 'https://calendly.com/dcorreavi/free-consultation',   // free 20-min consultation
-  speakingBookingUrl: '',      // Calendly link for the 25-min speaking session; until it exists, booking goes through WhatsApp
+  bookingUrl: 'https://learnspanishwithdaniel.xyz/book/',   // free 20-min consultation: the booking page on the main site
   whatsapp: '34632274353',     // +34 632 274 353 — international format, digits only (no +)
   vkPixel: '3812030',          // same VK Ads pixel as the main site
 

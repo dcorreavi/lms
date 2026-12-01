@@ -292,7 +292,7 @@ function produceBody(a){const c=a.content||{},ph=(c.useful||[]).length?`<div cla
   if(a.type==='roleplay')return `<p>${esc(B(c.situation))}</p>${B(c.student_role)?`<div class="lbl">${T('Your role','Твоя роль')}</div><p>${esc(B(c.student_role))}</p>`:''}${B(c.teacher_role)?`<div class="lbl">${T('Daniel’s role','Роль Даниэля')}</div><p>${esc(B(c.teacher_role))}</p>`:''}${ph}`;
   return body(a)}
 function produceSection(list){
-  const book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session for the lesson “${lesson.title_en}”.`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию по уроку «${lesson.title_ru||lesson.title_en}».`));
+  const book='../home/?view=live';   // Live classes: pick a time from Daniel's calendar
   return `<section class="stage" id="st-produce"><div class="stage-h"><span class="chip produce">${T('SPEAK WITH DANIEL','РАЗГОВОР С ДАНИЭЛЕМ')}</span></div>
     ${EMBED?'':`<div class="finished">✓ ${T('You’ve finished the lesson’s exercises. Now it’s time to speak!','Упражнения урока выполнены. Теперь — время говорить!')}</div>`}
     <p class="d" style="margin-top:12px">${T('This part happens live: a 25-minute speaking session where you use what you practised. Read the tasks and get ready.','Эта часть проходит вживую: 25-минутная разговорная сессия, где ты используешь то, что отработал(а). Прочитай задания и подготовься.')}</p>
@@ -300,10 +300,10 @@ function produceSection(list){
     <div class="speak-cta"><h3>${T('Ready to speak?','Готов(а) говорить?')}</h3>
       ${spLeft||isAdmin?`<p>${T('Book a 25-minute session with Daniel. Book as many as you like.','Запишись на 25-минутную сессию с Даниэлем — сколько захочешь.')}</p>
       ${spLeft?`<span class="left">${T(`You have ${spLeft} speaking session${spLeft>1?'s':''} left`,`У тебя осталось разговорных сессий: ${spLeft}`)}</span>`:''}
-      <div class="row"><a class="btn coral" href="${esc(book)}" target="_blank" rel="noopener" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a></div>`
+      <div class="row"><a class="btn coral" href="${esc(book)}" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a></div>`
       :`<p>${T('Speak with Daniel for 25 minutes, using what you practised in this lesson.','Поговори с Даниэлем 25 минут на материале этого урока.')}</p>
       <div class="row"><a class="btn coral" href="../home/?view=pricing&from=lesson#speaking" id="getsp">${T('Get speaking sessions','Выбрать разговорные сессии')}</a></div>
-      <p class="alt">${T('Already paid?','Уже оплатил(а)?')} <a target="_blank" rel="noopener" href="${esc(book)}" id="bookbtn">${T('Book a session','Записаться')}</a></p>`}
+      <p class="alt">${T('Already paid?','Уже оплатил(а)?')} <a href="${esc(book)}" id="bookbtn">${T('Book a session','Записаться')}</a></p>`}
     </div>
   </section>`;
 }
