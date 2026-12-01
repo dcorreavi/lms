@@ -153,6 +153,75 @@ No code needed. In Stripe: **Invoices → Create invoice**, add the customer and
 
 ---
 
+# Bookings: Google Calendar + Google Meet (replaces Calendly)
+
+Students book straight into your Google Calendar: free consultations on the website (`learnspanishwithdaniel.xyz/book/`), paid sessions in the student area (**Live classes**). Each booking gets a Google Meet link, and both of you get an email (through Brevo). Everything here is free: the Calendar API, Meet (one-to-one calls up to 24 hours), Supabase and Brevo's free plan.
+
+**Keep secret:** the Google *client secret* and the Brevo *API key*. Paste them only into Supabase's Secrets page.
+
+## 1. Google Cloud: a small "calendar connector" (about 10 minutes)
+
+Use a **new, separate project**, so the students' "Continue with Google" screen stays exactly as it is.
+
+1. Go to **console.cloud.google.com**, signed in with the Google account whose calendar you teach from.
+2. Project picker at the top → **New project** → name it `Calendar connector` → **Create**, then select it.
+3. Search for **Google Calendar API** → **Enable**.
+4. Search for **Google Auth Platform** → **Get started**:
+   - App name: `Español con Daniel bookings` · Support email: yours
+   - Audience: **External**
+   - Contact email: yours → agree → **Create**
+5. **Audience** → **Publish app** → Confirm. (If it stays in "Testing", Google disconnects it every 7 days.)
+6. **Data access** → **Add or remove scopes** → tick these two (use the filter box), then **Update** → **Save**:
+   - `.../auth/calendar.freebusy` (see when you're busy, not what the events are)
+   - `.../auth/calendar.events` (create, move and delete the lesson events)
+7. **Clients** → **Create client**:
+   - Application type: **Web application** · Name: `Booking engine`
+   - **Authorized redirect URIs** → **Add URI**: `https://nsmbeynoqtmtbfwowzyp.supabase.co/functions/v1/google-connect`
+   - **Create**. Copy the **Client ID** and the **Client secret**.
+8. In Supabase: **Edge Functions → Secrets** → add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` with those values → **Save**.
+
+> Google won't review this app, and it doesn't need to: only you ever connect to it.
+
+## 2. Brevo: an API key for the booking emails
+
+1. Brevo → **SMTP & API** → **API keys** tab → **Generate a new API key** → name it `Booking emails` → copy it.
+2. Supabase → **Edge Functions → Secrets** → add `BREVO_API_KEY` with that value → **Save**.
+
+Emails go out from `hola@learnspanishwithdaniel.xyz` (the sender you already set up for sign-in emails). If you'd like another verified sender, add a secret `BOOKING_FROM_EMAIL` with it.
+
+## 3. The bookings table
+
+1. Supabase → **Integrations** → find **Cron** → **Enable** (it sends the reminder emails). If the SQL below says `pg_cron` is missing, this step is the fix.
+2. **SQL Editor** → **New query** → paste all of `supabase/007_bookings.sql` → **Run**.
+
+## 4. Let Claude install the two programs
+
+Claude deploys `booking` and `google-connect` (the same way as the Stripe ones).
+
+## 5. Connect your calendar
+
+1. Open the editor → **Bookings** tab → **Connect Google Calendar**.
+2. Choose your Google account. Google says **"Google hasn't verified this app"**: that's expected for your own private app. Click **Advanced** → **Go to Español con Daniel bookings (unsafe)**.
+3. Tick **both** boxes (free/busy and events) → **Continue**. You come back to the editor with "Google Calendar connected ✓".
+4. Press **Test**. It makes a test event in your calendar with a Meet link and deletes it straight away. You should see "Works ✓".
+
+## 6. Your rules
+
+In the same tab, under **Rules**: your time zone, working hours for each day, buffer, minimum notice, how far ahead people can book, consultations per day and the free-cancel time. Save.
+
+**Days off and other plans:** anything **busy** in your Google Calendar blocks those times. All-day events count only if they're set to **Busy** (or use **Out of office**).
+
+**Cancelling a booking:** use **Cancel** in the editor's Bookings tab, not delete in Google Calendar. Then the student gets an email and their credit back.
+
+## How it works for students
+
+- **Free consultation:** every booking button on the website, the placement game and the speaking check opens `learnspanishwithdaniel.xyz/book/`. The email has a link to reschedule or cancel.
+- **Paid sessions:** in the student area, **Live classes** shows the free times for the packs they have. Booking uses one credit; cancelling in time (by default 24 hours before) gives it back. After that, moving isn't possible and a cancellation counts as used.
+- **Reminders:** about 3 hours before each session, by email.
+- **Tracking (VK Ads / Google Analytics):** website `consultation_booked` (plus `consultation_moved`, `consultation_cancelled`); student area `lms_session_booked`, `lms_session_moved`, `lms_session_cancelled`, `lms_session_join`. Create the ones you want as goals in VK Ads.
+
+---
+
 # Speaking practice ("Say it")
 
 Self-study students say the lesson's sentences out loud; a small Supabase program (`transcribe`) sends each recording to OpenAI's speech-to-text and returns what it heard. Each sentence can be recorded 3 times per student (150 recordings a day at most). It costs about $0.003 per minute of speech.

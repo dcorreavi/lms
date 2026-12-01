@@ -9,6 +9,14 @@ verify_jwt = false
 [functions.stripe-webhook]
 verify_jwt = false
 
+# The booking engine and the one-time "Connect Google Calendar" step check who's calling themselves
+# (the student's sign-in, Daniel's admin flag, or the code in an email link). Google's return to google-connect carries no token.
+[functions.booking]
+verify_jwt = false
+
+[functions.google-connect]
+verify_jwt = false
+
 # transcribe checks the student's sign-in itself (and needs the browser's CORS pre-check), like create-checkout.
 [functions.transcribe]
 verify_jwt = false
