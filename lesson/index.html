@@ -68,6 +68,49 @@ main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
 .mi{min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left}
 .mi.sel{border-color:var(--accent);background:var(--tint)}.mi.ok{border-color:var(--ok);background:var(--ok-bg);color:#14532D;cursor:default}
 .mi.no{border-color:var(--bad);background:var(--bad-bg);animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* present: shared */
+mark,.chat.hl .w[data-t]{background:#FFE7A3;color:inherit;font-weight:700;border-radius:4px;padding:0 2px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px}.play svg{flex:none}
+.tnotes{margin-top:16px;border:1px dashed #D5D5CF;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--soft)}
+.tnotes summary{cursor:pointer;font-weight:600}.tnotes p{margin-top:8px}
+.box{padding:14px 16px;border-radius:12px;background:var(--present-bg);margin-bottom:14px}.box .q-t{margin-top:2px}
+.box.done{background:var(--ok-bg)}
+/* picture cards */
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcard{display:flex;flex-direction:column;padding:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-align:left}
+.pcard img,.pcard .noimg,.pgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#F2E3C6}
+.pcard .cap{padding:10px 12px 12px;min-height:58px}
+.pcard .cap b{display:block;font-weight:500;line-height:1.4}.pcard .cap span{display:block;margin-top:4px;font-size:13px;color:var(--soft);line-height:1.35}
+.pcard .tap{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);font-weight:600}
+.pcard.open{border-color:#C7D2F4}.pcard.playing{box-shadow:0 0 0 3px #B9C4EE}
+.pcheck{margin-top:16px;padding:16px;border-radius:12px;background:var(--present-bg)}
+.pcheck h4{margin:0;font:700 16px 'Space Grotesk',Inter,sans-serif}.pcheck .say{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pgrid button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:#fff}
+.pgrid button.right{border-color:var(--ok)}.pgrid button.no{border-color:var(--bad);animation:sh .3s}
+/* dialogue */
+.scene{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%;border-radius:12px;margin-bottom:14px;background:#F2E3C6}
+.chat{display:grid;gap:10px}
+.bub{max-width:88%;justify-self:start}.bub.r{justify-self:end}
+.bub .who{margin:0 6px 3px;font-size:12.5px;font-weight:700;color:var(--soft)}.bub.r .who{text-align:right}
+.bub .tx{padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--bg);font-size:16.5px;line-height:1.5}
+.bub.r .tx{border-radius:16px 16px 4px 16px;background:#EEF2FD}
+.bub.playing .tx{box-shadow:0 0 0 2px var(--accent)}
+.bub .tr{margin:4px 6px 0;font-size:13.5px;color:var(--soft)}
+.bub .tools{display:flex;gap:6px;margin:5px 4px 0}.bub.r .tools{justify-content:flex-end}
+.mini{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--soft)}
+.w{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:inherit;border-radius:4px}
+.chat.find .w{cursor:pointer;box-shadow:inset 0 -2px 0 #D8DCEA}.chat.find .w:hover{background:#FFF3CC}
+.chat .w.got{background:#FFE7A3;font-weight:700;box-shadow:none}.chat .w.miss{background:var(--bad-bg)}
+.count{font-weight:700;color:var(--present)}
+/* discover */
+.exbox{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:16.5px;margin-bottom:6px}
+.why{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:14.5px}.why.ok{background:var(--ok-bg);color:#14532D}.why.bad{background:#FEF3C7;color:#78350F}
+.rule{margin-top:18px;padding:16px 18px;border-radius:12px;border:1.5px solid #C7D2F4;background:#F7F9FF;animation:rise .35s ease both}
+.rule h4{margin:0 0 8px;font:700 17px 'Space Grotesk',Inter,sans-serif;color:var(--present)}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft);font-weight:700}.tbl td:first-child{color:var(--soft);font-size:14px}.tbl td{font-weight:500}
+.tnote{margin-top:10px;font-size:13.5px;color:var(--soft)}
 /* produce */
 .prompt{font-size:19px;font-weight:600;line-height:1.4;padding:14px 16px;border-radius:12px;background:var(--produce-bg);color:#7C2D12}
 .lbl{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
@@ -92,8 +135,8 @@ main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
 .act.editing{box-shadow:0 0 0 3px #B9C4EE}
 .act{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 body.embed{background:#fff}body.embed main{padding-top:20px}body.embed .act{animation:none}
-@media(max-width:600px){.m{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:14px;padding:8px 10px}.act{padding:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mi.no,.act{animation:none}.prog i{transition:none}}
+@media(max-width:600px){.pc,.pgrid{grid-template-columns:1fr 1fr}.tbl{font-size:14px}.tbl th,.tbl td{padding:6px}.bub{max-width:94%}.m{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:14px;padding:8px 10px}.act{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mi.no,.act,.rule,.pgrid button.no{animation:none}.prog i{transition:none}}
 </style>
 <script>var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3812030",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s)};f()})(document,window,"tmr-code");</script>
 </head><body>
@@ -122,7 +165,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 /* Answers count with or without accents and capitals; a missing accent is pointed out gently. */
 const norm=s=>String(s||'').trim().toLowerCase().replace(/[¡!¿?.,;:"«»]/g,'').replace(/\s+/g,' ');
 const bare=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
-const STAGE={present:[T('Present','Объяснение'),T('New language, explained.','Новая тема с объяснением.')],
+const STAGE={present:[T('Present','Объяснение'),T('New language: see it, hear it, work out the rule.','Новая тема: смотри, слушай и находи правило.')],
              practice:[T('Practice','Практика'),T('Exercises that check themselves. Try again as often as you like.','Упражнения с проверкой. Можно повторять сколько угодно.')],
              produce:[T('Speak','Разговор'),'']};
 document.getElementById('backt').textContent=T('Course','Курс');
@@ -228,10 +271,11 @@ function updateAfter(){
 }
 const lockIcon=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
 const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}${a.stage==='produce'?`<div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>`:''}</div><div class="next" id="n-${a.id}"></div></article>`;
-const typeLabel=t=>({explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
+const typeLabel=t=>({pictures:T('Picture cards','Картинки'),dialogue:T('Dialogue','Диалог'),discover:T('Discover the rule','Найди правило'),explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
 
 function body(a){
   const c=a.content||{},instr=B(c.instructions)?`<p class="instr">${esc(B(c.instructions))}</p>`:'';
+  if(a.type==='pictures'||a.type==='dialogue'||a.type==='discover')return presentBody(a,c,instr);
   if(a.type==='explain')return `<div class="body">${para(B(c.body))}</div>${(c.examples||[]).length?`<div class="ex">${c.examples.map(x=>`<div><b lang="es">${esc(x.es)}</b><span>${esc(EN?x.en:(x.ru||x.en))}</span></div>`).join('')}</div>`:''}
       <div class="row"><button class="btn line" data-gotit>${T('Got it','Понятно')} ✓</button></div>`;
   if(a.type==='video'){const e=embed(c.url);return `${instr}${e?`<div class="video"><iframe src="${esc(e)}" title="${esc(a.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:(c.url?`<p><a href="${esc(c.url)}" target="_blank" rel="noopener">${T('Open the video','Открыть видео')}</a></p>`:'')}
@@ -254,6 +298,7 @@ function embed(u){if(!u)return'';let m;
 function bind(a){
   const el=document.getElementById('a-'+a.id),c=a.content||{},sc=el.querySelector('[data-score]');
   const g=el.querySelector('[data-gotit]');if(g)g.onclick=()=>complete(a,null);
+  if(a.type==='pictures')bindPictures(a,el,c);if(a.type==='dialogue')bindDialogue(a,el,c);if(a.type==='discover')bindDiscover(a,el,c);
   if(a.type==='choice'){const qs=c.questions||[];let right=0,answered=0;
     const reset=()=>{right=0;answered=0;sc.textContent='';el.querySelector('[data-retry]').hidden=true;el.querySelectorAll('.o').forEach(o=>{o.disabled=false;o.className='o'})};
     el.querySelectorAll('.q').forEach(q=>{const i=+q.dataset.q;q.querySelectorAll('.o').forEach(o=>o.onclick=()=>{
@@ -284,6 +329,124 @@ async function complete(a,score){
   showNext(a);updateProgress();updateAfter();
   if(isAdmin)return;                                   // teacher preview: nothing is saved
   await sb.from('progress').upsert({user_id:me.id,activity_id:a.id,score:done.get(a.id),completed_at:new Date().toISOString()});
+}
+
+/* ---------- Present: picture cards, dialogue, discover the rule ----------
+   New language in [square brackets] is highlighted. Pictures and audio are links (or paths like /media/lessons/…).
+   Teacher notes show only to Daniel, folded, so they stay out of sight when he shares his screen. */
+const spk=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+const hl=s=>String(s||'').split(/(\[[^\]]+\])/).map(p=>/^\[.+\]$/.test(p)?`<mark>${esc(p.slice(1,-1))}</mark>`:esc(p)).join('');
+const plainEs=s=>String(s||'').replace(/[\[\]]/g,'');
+/* Every word becomes a (tappable) token; words in [brackets] are the ones to find. */
+const toks=s=>String(s||'').split(/(\[[^\]]+\])/).map(p=>/^\[.+\]$/.test(p)?`<button class="w" data-t="1" tabindex="-1">${esc(p.slice(1,-1))}</button>`
+  :p.split(/([\p{L}\p{M}]+)/u).map((w,i)=>i%2?`<button class="w" tabindex="-1">${esc(w)}</button>`:esc(w)).join('')).join('');
+const notesHTML=c=>isAdmin&&c.notes?`<details class="tnotes"><summary>${T('Teacher notes (only you see these)','Заметки для учителя (видишь только ты)')}</summary>${para(c.notes)}</details>`:'';
+const opts=o=>B(o).split('|').map(s=>s.trim()).filter(Boolean);
+const player=new Audio();let playTok=0;
+function stopAudio(){playTok++;player.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'))}
+function playUrl(url,el,then){stopAudio();if(!url){if(then)then();return}const tok=playTok;if(el)el.classList.add('playing');
+  player.src=url;player.onended=player.onerror=()=>{if(tok!==playTok)return;if(el)el.classList.remove('playing');if(then)then()};
+  player.play().catch(()=>{if(tok===playTok&&el)el.classList.remove('playing')})}
+
+function presentBody(a,c,instr){
+  if(a.type==='pictures')return `${instr}<div class="pc">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
+      ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<div class="cap"><span class="tap">${x.audio?spk+' '+T('Tap to listen','Нажми и послушай'):T('Tap to read','Нажми и прочитай')}</span></div></button>`).join('')}</div>
+    <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
+  if(a.type==='dialogue'){const lines=c.lines||[],names=[...new Set(lines.map(l=>l.who))],g=opts(c.gist_opts),audio=lines.some(l=>l.audio);
+    return `${instr}${c.img?`<img class="scene" src="${esc(c.img)}" alt="" loading="lazy">`:''}
+    ${B(c.gist_q)&&g.length>1?`<div class="box" data-gist><div class="lbl" style="margin-top:0">${audio?T('Listen and answer','Послушай и ответь'):T('Read and answer','Прочитай и ответь')}</div>
+      <div class="q-t">${esc(B(c.gist_q))}</div><div class="opts">${g.map((o,j)=>`<button class="o" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`:''}
+    ${audio?`<div class="row" style="margin:0 0 14px"><button class="btn line play" data-playall>${spk} <span>${T('Play the conversation','Включить диалог')}</span></button></div>`:''}
+    <div class="chat" data-chat>${lines.map((l,i)=>`<div class="bub ${names.indexOf(l.who)%2?'r':''}" data-line="${i}"><div class="who">${esc(l.who)}</div>
+      <div class="tx" lang="es">${toks(l.es)}</div><div class="tr" hidden>${esc(EN?l.en:(l.ru||l.en))}</div>
+      <div class="tools">${l.audio?`<button class="mini" data-say="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}${(EN?l.en:(l.ru||l.en))?`<button class="mini" data-tr="${i}" hidden>${T('Translation','Перевод')}</button>`:''}</div></div>`).join('')}</div>
+    <div class="box" data-notice hidden style="margin:16px 0 0"></div>
+    <div class="row" data-end hidden><button class="btn line" data-dlgdone>${T('Got it','Понятно')} ✓</button><span class="score" data-score></span></div>${notesHTML(c)}`}
+  if(a.type==='discover'){const rows=(c.table||[]).map(r=>String(r).split('|').map(x=>x.trim()));
+    return `${instr}${(c.examples||[]).length?`<div class="exbox" lang="es">${c.examples.map(x=>`<div>${hl(x)}</div>`).join('')}</div>`:''}<div data-qs></div>
+    <div class="rule" data-rule hidden><h4>${T('The rule','Правило')}</h4><div class="body">${para(B(c.rule))}</div>
+      ${rows.length?`<table class="tbl" lang="es"><thead><tr>${rows[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+      ${B(c.table_note)?`<p class="tnote">${esc(B(c.table_note))}</p>`:''}</div>
+    <div class="row" data-end hidden><button class="btn line" data-ddone>${T('Got it','Понятно')} ✓</button><span class="score" data-score></span></div>${notesHTML(c)}`}
+}
+
+/* Picture cards: tap each picture (hear it, read it), then a short "which picture?" check. */
+function bindPictures(a,el,c){
+  const cards=c.cards||[],opened=new Set(),box=el.querySelector('[data-pcheck]'),end=el.querySelector('[data-end]'),sc=el.querySelector('[data-score]');
+  const open=(b,i)=>{const x=cards[i];b.classList.add('open');opened.add(i);
+    b.querySelector('.cap').innerHTML=`<b lang="es">${hl(x.es)}</b>${(EN?x.en:(x.ru||x.en))?`<span>${esc(EN?x.en:(x.ru||x.en))}</span>`:''}`};
+  el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=+b.dataset.card;open(b,i);playUrl(cards[i].audio,b);if(opened.size===cards.length)ready()});
+  if(EMBED)el.querySelectorAll('[data-card]').forEach(b=>open(b,+b.dataset.card));
+  let started=false;
+  function ready(){if(started||box.innerHTML)return;
+    if(cards.length<3){end.hidden=false;sc.textContent='';complete(a,null);return}
+    box.innerHTML=`<div class="pcheck"><h4>${T('Now check yourself','Теперь проверь себя')}</h4><p class="instr" style="margin:4px 0 12px">${cards.some(x=>x.audio)?T('Listen and tap the right picture.','Послушай и нажми на нужную картинку.'):T('Read and tap the right picture.','Прочитай и нажми на нужную картинку.')}</p><button class="btn primary" data-go>${T('Start','Начать')}</button></div>`;
+    box.querySelector('[data-go]').onclick=run}
+  function run(){started=true;stopAudio();
+    const rounds=shuffle(cards.map((_,i)=>i)).slice(0,Math.min(4,cards.length)),order=shuffle(cards.map((_,i)=>i));let r=0,first=0,missed=false;
+    const draw=()=>{const x=cards[rounds[r]];missed=false;
+      box.innerHTML=`<div class="pcheck"><h4>${T(`Picture ${r+1} of ${rounds.length}`,`Картинка ${r+1} из ${rounds.length}`)}</h4>
+        <div class="say">${x.audio?`<button class="btn line play" data-again>${spk} ${T('Listen again','Ещё раз')}</button>`:`<span lang="es">${esc(plainEs(x.es))}</span>`}</div>
+        <div class="pgrid">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}</button>`).join('')}</div></div>`;
+      if(x.audio){playUrl(x.audio);box.querySelector('[data-again]').onclick=()=>playUrl(x.audio)}
+      box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(+b.dataset.pick===rounds[r]){b.classList.add('right');if(!missed)first++;
+          box.querySelectorAll('[data-pick]').forEach(z=>z.disabled=true);setTimeout(()=>{r++;r<rounds.length?draw():finish()},650)}
+        else{missed=true;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}})};
+    const finish=()=>{stopAudio();box.innerHTML=`<div class="pcheck"><h4>${first===rounds.length?T('All right first time!','Всё верно с первого раза!'):T(`${first} of ${rounds.length} right first time`,`С первого раза: ${first} из ${rounds.length}`)}</h4>
+        <div class="row" style="margin-top:10px"><button class="btn line" data-go>${T('Try again','Ещё раз')}</button></div></div>`;
+      box.querySelector('[data-go]').onclick=run;complete(a,first/rounds.length)};
+    draw()}
+}
+
+/* Dialogue: a question about the meaning first, then translations open up, then "find the words". */
+function bindDialogue(a,el,c){
+  const lines=c.lines||[],chat=el.querySelector('[data-chat]'),gist=el.querySelector('[data-gist]'),nb=el.querySelector('[data-notice]'),end=el.querySelector('[data-end]');
+  const targets=[...chat.querySelectorAll('.w[data-t]')],parts=[];let finding=false,found=0,miss=0;
+  el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const i=+b.dataset.say;playUrl(lines[i].audio,chat.querySelector(`[data-line="${i}"]`))});
+  el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const t=chat.querySelector(`[data-line="${b.dataset.tr}"] .tr`);t.hidden=!t.hidden});
+  const pa=el.querySelector('[data-playall]');
+  if(pa)pa.onclick=()=>{if(pa.dataset.on){stopAudio();delete pa.dataset.on;pa.querySelector('span').textContent=T('Play the conversation','Включить диалог');return}
+    pa.dataset.on='1';pa.querySelector('span').textContent=T('Stop','Стоп');
+    const go=i=>{while(i<lines.length&&!lines[i].audio)i++;
+      if(i>=lines.length){delete pa.dataset.on;pa.querySelector('span').textContent=T('Play the conversation','Включить диалог');return}
+      const b=chat.querySelector(`[data-line="${i}"]`);b.scrollIntoView({block:'nearest',behavior:'smooth'});playUrl(lines[i].audio,b,()=>setTimeout(()=>go(i+1),350))};
+    go(0)};
+  chat.querySelectorAll('.tx').forEach(t=>t.addEventListener('click',e=>{if(finding)return;const i=+t.closest('[data-line]').dataset.line;if(lines[i].audio)playUrl(lines[i].audio,t.closest('.bub'))}));
+  const afterGist=()=>{el.querySelectorAll('[data-tr]').forEach(b=>b.hidden=false);
+    if(B(c.notice)&&targets.length)startFind();else{chat.classList.add('hl');end.hidden=false}};
+  const startFind=()=>{finding=true;chat.classList.add('find');nb.hidden=false;
+    chat.querySelectorAll('.w').forEach(w=>{w.tabIndex=0;w.onclick=e=>{e.stopPropagation();if(!finding||w.classList.contains('got'))return;
+      if(w.dataset.t){w.classList.add('got');found++;cnt()}else{miss++;w.classList.add('miss');setTimeout(()=>w.classList.remove('miss'),450)}}});
+    nb.innerHTML=`<div class="lbl" style="margin-top:0">${T('Now notice','Теперь обрати внимание')}</div><p style="margin-top:2px;font-weight:600">${esc(B(c.notice))}</p>
+      <div class="row" style="margin-top:10px"><span class="count" data-count></span><button class="btn line" data-show style="min-height:36px">${T('Show me','Покажи')}</button></div>`;
+    nb.querySelector('[data-show]').onclick=()=>{miss+=targets.length-found;targets.forEach(w=>w.classList.add('got'));found=targets.length;cnt()};cnt()};
+  const cnt=()=>{nb.querySelector('[data-count]').textContent=`${found} / ${targets.length}`;
+    if(found===targets.length){finding=false;chat.classList.remove('find');chat.classList.add('hl');chat.querySelectorAll('.w').forEach(w=>{w.tabIndex=-1;w.onclick=null});
+      nb.classList.add('done');nb.querySelector('[data-show]').remove();nb.querySelector('[data-count]').textContent=miss?T(`All found · ${miss} wrong tap${miss>1?'s':''}`,`Всё найдено · ошибок: ${miss}`):T('All found, no mistakes!','Всё найдено без ошибок!');
+      parts.push(targets.length/(targets.length+miss));done_()}};
+  const done_=()=>{stopAudio();end.hidden=false;const b=end.querySelector('[data-dlgdone]');if(b)b.hidden=!!B(c.notice)&&targets.length>0;
+    complete(a,parts.length?parts.reduce((x,y)=>x+y,0)/parts.length:null)};
+  end.querySelector('[data-dlgdone]').onclick=done_;
+  if(gist){const right=+(c.gist_answer||0);gist.querySelectorAll('.o').forEach(o=>o.onclick=()=>{const ok=+o.dataset.o===right;
+      gist.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.o===right)x.classList.add('right')});if(!ok)o.classList.add('wrong');
+      parts.push(ok?1:0);afterGist()})}
+  else afterGist();
+}
+
+/* Discover the rule: questions one at a time, each with its explanation, then the rule. */
+function bindDiscover(a,el,c){
+  const qs=c.questions||[],box=el.querySelector('[data-qs]'),rule=el.querySelector('[data-rule]'),end=el.querySelector('[data-end]'),sc=el.querySelector('[data-score]');let right=0;
+  const ask=(i,chain=true)=>{if(i>=qs.length)return reveal();const q=qs[i],o=(!EN&&q.options_ru&&q.options_ru.length===(q.options||[]).length)?q.options_ru:(q.options||[]);
+    box.insertAdjacentHTML('beforeend',`<div class="q" data-q="${i}" style="margin-top:16px"><div class="lbl" style="margin-top:0">${T(`Question ${i+1} of ${qs.length}`,`Вопрос ${i+1} из ${qs.length}`)}</div>
+      <div class="q-t">${esc(EN?q.q_en:(q.q_ru||q.q_en))}</div><div class="opts">${o.map((x,j)=>`<button class="o" data-o="${j}">${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></div>`);
+    const el2=box.lastElementChild;el2.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.answer;if(ok)right++;
+      el2.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.answer)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+      const w=EN?q.why_en:(q.why_ru||q.why_en),why=el2.querySelector('.why');if(w){why.hidden=false;why.className='why '+(ok?'ok':'bad');why.textContent=(ok?'✓ ':'')+w}
+      if(chain)setTimeout(()=>ask(i+1),250)})};
+  const reveal=()=>{rule.hidden=false;end.hidden=false;sc.textContent=qs.length?T(`${right} of ${qs.length} right`,`Правильно: ${right} из ${qs.length}`):''};
+  end.querySelector('[data-ddone]').onclick=()=>complete(a,qs.length?right/qs.length:null);
+  if(EMBED){qs.forEach((_,i)=>ask(i,false));reveal();return}       // editor preview: everything at once
+  ask(0);
 }
 
 /* ---------- Produce: "Speak with Daniel" ---------- */
