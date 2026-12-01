@@ -653,7 +653,7 @@ async function bookings(){
 async function clubCard(){
   const el=document.getElementById('club');if(!el)return;
   const [st,list]=await Promise.all([sb.from('club_settings').select('*').eq('id',true).maybeSingle(),fn('booking',{action:'club_sessions'}).catch(e=>({error:e}))]);
-  if(st.error||!st.data){el.innerHTML=`<h3>Speaking club</h3><p class="help" style="font-size:13.5px;margin-top:6px">Not set up yet. Run <b>supabase/008_speaking_club.sql</b> in Supabase’s SQL Editor.</p>`;return}
+  if(st.error||!st.data){el.innerHTML=`<h3>Speaking club</h3><p class="help" style="font-size:13.5px;margin-top:6px">Not set up yet. Run <b>supabase/012_speaking_club.sql</b> in Supabase’s SQL Editor.</p>`;return}
   const c=st.data,tz=c.time_zone;
   const when=d=>new Date(d).toLocaleString('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   const LBL={open:['Open','#0F766E','#E1F4EF'],full:['Full online','#9A3412','#FDEBDD'],closed:['Sign-ups closed','#5C5E66','#F6F6F3'],cancelled:['Cancelled','#B42318','#FDECEA']};

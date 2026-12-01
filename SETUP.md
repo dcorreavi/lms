@@ -238,7 +238,7 @@ Self-study students say the lesson's sentences out loud; a small Supabase progra
 
 Needs the "Bookings" steps above first (Google Calendar connected, Brevo key).
 
-1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/008_speaking_club.sql` → **Run**.
+1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/012_speaking_club.sql` → **Run**.
 2. Claude deploys the updated `booking` function.
 3. Editor → **Bookings** → **Speaking club** → **Club rules**. Check them and save. Defaults:
    - every Thursday at 19:00 Madrid time, 60 minutes;

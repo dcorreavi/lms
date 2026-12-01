@@ -1,5 +1,5 @@
 -- Speaking club: a weekly group call (Thursdays at 19:00 Madrid time by default) on Jitsi Meet, with breakout rooms.
--- Run after 007 in Supabase: SQL Editor → New query → paste all of this → Run. Running it again is safe.
+-- Run after 007_bookings.sql in Supabase: SQL Editor → New query → paste all of this → Run. Running it again is safe.
 --
 -- How it works:
 --   • Each Thursday is a "session". It's saved here the first time someone signs up for it
