@@ -482,13 +482,16 @@ async function tell(what: What, b: Booking, s: Settings, extra: { eventLink?: st
 //   club_join       → { start, name, email, level?, note?, lang, tz, cta?, utm?, website (hidden, empty) }
 //   club_get        → { id, token } one sign-up, for the link in the email
 //   club_cancel     → { id, token } frees the place
-//   club_admin_add / club_admin_remove / club_admin_cancel_session / club_admin_reopen  (Daniel only)
+//   club_admin_add / club_admin_remove / club_admin_topic / club_admin_cancel_session / club_admin_reopen  (Daniel only)
 // =====================================================================================================
 type ClubSettings = {
   active: boolean; weekday: number; start_time: string; time_zone: string; duration_min: number;
-  capacity: number; online_limit: number; weeks_ahead: number; close_hours: number; fixed_meet_url: string | null;
+  capacity: number; online_limit: number; weeks_ahead: number; close_hours: number; fixed_meet_url: string | null; default_level: string | null;
 };
-type ClubSession = { id: string; starts_at: string; ends_at: string; status: 'scheduled' | 'cancelled'; meet_url: string; google_event_id: string | null; cancel_reason: string | null };
+type ClubSession = {
+  id: string; starts_at: string; ends_at: string; status: 'scheduled' | 'cancelled'; meet_url: string; google_event_id: string | null; cancel_reason: string | null;
+  title_en: string | null; title_ru: string | null; about_en: string | null; about_ru: string | null; level: string | null;
+};
 type ClubSignup = {
   id: string; session_id: string; status: 'confirmed' | 'cancelled'; source: string; user_id: string | null; name: string; email: string;
   level: string | null; note: string | null; lang: 'en' | 'ru'; time_zone: string | null; cta: string | null; utm: Record<string, string> | null;
@@ -531,7 +534,7 @@ async function clubBusy(): Promise<[number, number][]> {
 }
 
 const clubCode = (id: string) => sign('club:' + id);
-const clubLink = async (x: ClubSignup) => `${SITE}/club/?s=${x.id}&t=${await clubCode(x.id)}&lang=${x.lang}`;
+const clubLink = async (x: ClubSignup) => `${SITE}/speaking-club/?s=${x.id}&t=${await clubCode(x.id)}&lang=${x.lang}`;
 
 /** Puts the session in Daniel's Google Calendar once (with the Jitsi link), the first time someone signs up. */
 async function ensureClubEvent(sessionId: string) {
@@ -578,8 +581,10 @@ async function club(action: string, req: Request, body: Record<string, unknown>,
         const status = ses?.status === 'cancelled' ? 'cancelled' : !clubOpen(c, t) ? 'closed' : left ? 'open' : 'full';
         return {
           starts_at: new Date(t).toISOString(), ends_at: new Date(t + dur).toISOString(), status, spots_left: status === 'open' ? left : 0,
+          title_en: ses?.title_en ?? null, title_ru: ses?.title_ru ?? null, about_en: ses?.about_en ?? null, about_ru: ses?.about_ru ?? null,
+          level: ses?.level || c.default_level || null,
           ...(isAdmin ? {
-            taken, session_id: ses?.id ?? null, meet_url: ses?.meet_url ?? null, cancel_reason: ses?.cancel_reason ?? null,
+            taken, session_id: ses?.id ?? null, meet_url: ses?.meet_url ?? null, cancel_reason: ses?.cancel_reason ?? null, own_level: ses?.level ?? null,
             people: people.map((x) => ({ id: x.id, name: x.name, email: x.email, level: x.level, note: x.note, lang: x.lang, source: x.source, cta: x.cta, utm: x.utm, created_at: x.created_at })),
           } : {}),
         };
@@ -648,6 +653,20 @@ async function club(action: string, req: Request, body: Record<string, unknown>,
     return reply(200, { signup: viewOf(y as ClubSignup) });
   }
 
+  if (action === 'club_admin_topic') {
+    const me = await signedIn(req);
+    if (!me?.isAdmin) return reply(403, { error: 'admin' });
+    const start = startOf(body.start);
+    if (start === null) return reply(400, { error: 'start' });
+    const txt = (k: string) => String(body[k] ?? '').replace(/\s+/g, ' ').trim();
+    const { error } = await admin.rpc('set_club_topic', {
+      p_start: new Date(start).toISOString(), p_end: new Date(start + dur).toISOString(),
+      p_title_en: txt('title_en'), p_title_ru: txt('title_ru'), p_about_en: txt('about_en'), p_about_ru: txt('about_ru'), p_level: txt('level'),
+    });
+    if (error) throw new Error(error.message);
+    return reply(200, { ok: true });
+  }
+
   if (action === 'club_admin_cancel_session' || action === 'club_admin_reopen') {
     const me = await signedIn(req);
     if (!me?.isAdmin) return reply(403, { error: 'admin' });
@@ -709,15 +728,16 @@ async function tellClub(what: ClubWhat, x: ClubSignup, ses: ClubSession, c: Club
     const ru = x.lang === 'ru', T = (en: string, r: string) => (ru ? r : en);
     const tz = validTz(x.time_zone) ?? c.time_zone, start = Date.parse(ses.starts_at);
     const first = esc(x.name.split(' ')[0]), title = T('Speaking club', 'Разговорный клуб');
+    const topic = (ru ? ses.title_ru || ses.title_en : ses.title_en || ses.title_ru) ?? '';
     const link = await clubLink(x);
-    const details = box(`<b>${esc(when(start, tz, ru))}</b><br>${T(`${title} · ${c.duration_min} min · Jitsi Meet video call`, `${title} · ${c.duration_min} мин · видеозвонок в Jitsi Meet`)}${what !== 'left' && what !== 'removed' && what !== 'session_cancelled' ? `: <a href="${esc(ses.meet_url)}" style="color:#2F55D4">${esc(ses.meet_url.replace('https://', ''))}</a>` : ''}`);
+    const details = box(`<b>${esc(when(start, tz, ru))}</b><br>${topic ? `${esc(topic)}<br>` : ''}${T(`${title} · ${c.duration_min} min · Jitsi Meet video call`, `${title} · ${c.duration_min} мин · видеозвонок в Jitsi Meet`)}${what !== 'left' && what !== 'removed' && what !== 'session_cancelled' ? `: <a href="${esc(ses.meet_url)}" style="color:#2F55D4">${esc(ses.meet_url.replace('https://', ''))}</a>` : ''}`);
     const join = button(ses.meet_url, T('Join the club on Jitsi', 'Войти в клуб в Jitsi')) +
       `<p style="color:#5C5E66;font-size:14px">${T('On a computer the link opens in your browser, nothing to install or sign up for. On a phone, install the free Jitsi Meet app first. We’ll practise in small groups, so have your camera and microphone ready.', 'На компьютере ссылка откроется в браузере — ничего устанавливать и регистрироваться не нужно. На телефоне сначала установи бесплатное приложение Jitsi Meet. Будем говорить в небольших группах, так что приготовь камеру и микрофон.')}</p>`;
     const change = `<p style="font-size:14px;color:#5C5E66">${T('Can’t make it?', 'Не получается прийти?')} <a href="${esc(link)}" style="color:#2F55D4">${T('Cancel your place', 'Отменить запись')}</a> ${T('so someone else can join.', '— тогда место достанется кому-то ещё.')}</p>`;
     const signoff = `<p>${T('See you there!', 'До встречи!')}<br>Daniel</p>`;
     const file = { name: 'speaking-club.ics', text: icsFile({ uid: 'club-' + x.id, sequence: 0, start: ses.starts_at, end: ses.ends_at,
       method: what === 'joined' || what === 'reminder' ? 'PUBLISH' : 'CANCEL', title: `Español con Daniel: ${title}`, url: ses.meet_url, where: 'Jitsi Meet' }) };
-    const again = `${SITE}/club/?lang=${x.lang}`;
+    const again = `${SITE}/speaking-club/?lang=${x.lang}`;
     const date = shortDate(start, tz, ru);
 
     const mail: Record<ClubWhat, [string, string]> = {

@@ -23,9 +23,11 @@ create table if not exists public.club_settings (
   weeks_ahead        smallint not null default 4 check (weeks_ahead between 1 and 12),      -- how many Thursdays are open
   close_hours        smallint not null default 2 check (close_hours between 0 and 72),      -- sign-ups close … hours before
   fixed_meet_url     text,                                          -- one link for every week; empty = a new Jitsi room each week
+  default_level      text,                                          -- level shown for dates without their own (e.g. 'A2–B1'); empty = no level shown
   updated_at         timestamptz not null default now(),
   check (online_limit <= capacity)
 );
+alter table public.club_settings add column if not exists default_level text;
 insert into public.club_settings (id) values (true) on conflict (id) do nothing;
 
 alter table public.club_settings enable row level security;
@@ -45,9 +47,19 @@ create table if not exists public.club_sessions (
   meet_url         text not null,
   google_event_id  text,                                     -- the event in Daniel's Google Calendar ('pending' while it's being made)
   cancel_reason    text,
+  title_en         text,                                     -- the topic, e.g. 'Work: talking about your job' (empty = "Speaking club")
+  title_ru         text,
+  about_en         text,                                     -- one line about what you'll do
+  about_ru         text,
+  level            text,                                     -- e.g. 'B1+' (empty = the default level from the settings)
   created_at       timestamptz not null default now(),
   check (ends_at > starts_at)
 );
+alter table public.club_sessions add column if not exists title_en text;
+alter table public.club_sessions add column if not exists title_ru text;
+alter table public.club_sessions add column if not exists about_en text;
+alter table public.club_sessions add column if not exists about_ru text;
+alter table public.club_sessions add column if not exists level text;
 alter table public.club_sessions enable row level security;
 revoke all on public.club_sessions from anon;
 revoke insert, update, delete on public.club_sessions from authenticated;
@@ -85,6 +97,15 @@ create policy "Daniel reads club sign-ups" on public.club_signups for select to 
 
 -- ---------- What the booking function calls (server only) ----------
 
+-- The video link for a new date: Daniel's fixed link, or a new private Jitsi room.
+create or replace function public.club_room_url(p_start timestamptz)
+returns text
+language sql security definer set search_path = '' as $$
+  select coalesce(nullif(s.fixed_meet_url, ''),
+         'https://meet.jit.si/EspanolConDaniel-Club-' || to_char(p_start at time zone s.time_zone, 'YYYYMMDD') || '-' || substr(md5(gen_random_uuid()::text), 1, 8))
+  from public.club_settings s where s.id
+$$;
+
 -- Sign someone up for the session starting at p_start. Creates the session the first time.
 -- Online sign-ups stop at online_limit; Daniel ('daniel') can go up to capacity. All or nothing.
 -- Returns the sign-up and whether the session row was just made (then the function adds it to Google Calendar).
@@ -102,8 +123,7 @@ declare
 begin
   select * into s from public.club_settings where id;
   insert into public.club_sessions (starts_at, ends_at, meet_url)
-  values (p_start, p_end, coalesce(nullif(s.fixed_meet_url, ''),
-          'https://meet.jit.si/EspanolConDaniel-Club-' || to_char(p_start at time zone s.time_zone, 'YYYYMMDD') || '-' || substr(md5(gen_random_uuid()::text), 1, 8)))
+  values (p_start, p_end, public.club_room_url(p_start))
   on conflict (starts_at) do nothing
   returning true into made;
   -- Lock the session so two people can't take the last place at the same moment.
@@ -157,6 +177,18 @@ begin
 end;
 $$;
 
+-- Daniel sets the topic, description and level of a date (before or after people sign up).
+create or replace function public.set_club_topic(
+  p_start timestamptz, p_end timestamptz, p_title_en text, p_title_ru text, p_about_en text, p_about_ru text, p_level text
+) returns void
+language sql security definer set search_path = '' as $$
+  insert into public.club_sessions (starts_at, ends_at, meet_url, title_en, title_ru, about_en, about_ru, level)
+  values (p_start, p_end, public.club_room_url(p_start), nullif(left(p_title_en, 120), ''), nullif(left(p_title_ru, 120), ''),
+          nullif(left(p_about_en, 300), ''), nullif(left(p_about_ru, 300), ''), nullif(left(p_level, 20), ''))
+  on conflict (starts_at) do update set
+    title_en = excluded.title_en, title_ru = excluded.title_ru, about_en = excluded.about_en, about_ru = excluded.about_ru, level = excluded.level;
+$$;
+
 -- Daniel changes his mind: the Thursday is on again (people who were told it's cancelled have to sign up again).
 create or replace function public.reopen_club_session(p_start timestamptz)
 returns void
@@ -168,6 +200,10 @@ revoke all on function public.join_club(timestamptz, timestamptz, text, uuid, te
 revoke all on function public.leave_club(uuid, text) from public, anon, authenticated;
 revoke all on function public.cancel_club_session(timestamptz, timestamptz, text) from public, anon, authenticated;
 revoke all on function public.reopen_club_session(timestamptz) from public, anon, authenticated;
+revoke all on function public.club_room_url(timestamptz) from public, anon, authenticated;
+revoke all on function public.set_club_topic(timestamptz, timestamptz, text, text, text, text, text) from public, anon, authenticated;
+grant execute on function public.club_room_url(timestamptz) to service_role;
+grant execute on function public.set_club_topic(timestamptz, timestamptz, text, text, text, text, text) to service_role;
 grant execute on function public.join_club(timestamptz, timestamptz, text, uuid, text, text, text, text, text, text, text, jsonb) to service_role;
 grant execute on function public.leave_club(uuid, text) to service_role;
 grant execute on function public.cancel_club_session(timestamptz, timestamptz, text) to service_role;

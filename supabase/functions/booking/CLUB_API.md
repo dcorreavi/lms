@@ -1,6 +1,6 @@
 # Speaking club: what the club page sends and gets back
 
-The page itself (on the main site, e.g. `learnspanishwithdaniel.xyz/club/`) comes later, from Daniel's design. This is everything it needs from the backend.
+The page is `learnspanishwithdaniel.xyz/speaking-club/` (site repo, `speaking-club/index.html`, built from Daniel's design). This is everything it needs from the backend.
 
 **Where:** `POST https://nsmbeynoqtmtbfwowzyp.supabase.co/functions/v1/booking`
 **Headers:** `Content-Type: application/json`, `apikey: <the public sb_publishable_… key>`
@@ -18,7 +18,8 @@ Errors come back as a non-200 status with `{ "error": "<code>" }`.
 {
   "active": true, "duration": 60, "capacity": 12, "online_limit": 10, "time_zone": "Europe/Madrid",
   "sessions": [
-    { "starts_at": "2026-12-03T18:00:00.000Z", "ends_at": "2026-12-03T19:00:00.000Z", "status": "open", "spots_left": 7 },
+    { "starts_at": "2026-12-03T18:00:00.000Z", "ends_at": "2026-12-03T19:00:00.000Z", "status": "open", "spots_left": 7,
+      "title_en": "Work", "title_ru": "Работа", "about_en": "Talk about your job…", "about_ru": "Рассказать о своей работе…", "level": "B1+" },
     { "starts_at": "2026-12-10T18:00:00.000Z", "ends_at": "…", "status": "full", "spots_left": 0 }
   ]
 }
@@ -30,6 +31,7 @@ Errors come back as a non-200 status with `{ "error": "<code>" }`.
   - `cancelled`: Daniel cancelled that date.
 - Show the times in the visitor's time zone (`Intl.DateTimeFormat` with their zone), like `/book/` does.
 - With `active: false`, `sessions` is empty: show "The club is taking a break" or similar.
+- `title_*`, `about_*` and `level` are set by Daniel in the editor for each date and may be empty: then the page shows a general title and hides the level.
 - No names are ever returned to the public page.
 
 ## 2. Sign up
@@ -58,7 +60,7 @@ Errors come back as a non-200 status with `{ "error": "<code>" }`.
 
 ## 3. Cancel a place (link in the emails)
 
-The emails link to `https://learnspanishwithdaniel.xyz/club/?s=<id>&t=<code>&lang=ru|en`, so the page must handle those parameters.
+The emails link to `https://learnspanishwithdaniel.xyz/speaking-club/?s=<id>&t=<code>&lang=ru|en`, so the page must handle those parameters.
 
 ```json
 { "action": "club_get", "id": "<s>", "token": "<t>" }
