@@ -141,18 +141,51 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .map .unit:first-of-type{margin-top:14px}
 .les .n svg{width:16px;height:16px}
 /* pricing */
-.ph{margin-bottom:8px}.ph h1{font-size:clamp(26px,4vw,32px);line-height:1.15}.ph p{margin-top:6px;color:var(--soft)}
-.psec{padding:28px 0 8px}.psec+.psec{margin-top:12px;border-top:1px solid var(--line)}
-.ps-h h2{font-size:21px;line-height:1.2}.ps-h p{margin-top:6px;color:var(--soft);max-width:60ch}
-.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:22px}
-.tier{position:relative;display:flex;flex-direction:column;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff}
-.tier.top{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 10px 26px rgba(47,85,212,.12)}
-.tier .badge{position:absolute;top:-11px;left:20px;padding:3px 10px;border-radius:20px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:700}
-.tier h3{font-size:18px}.tsub{margin-top:4px;font-size:13.5px;color:var(--soft)}
-.price{margin-top:20px;font:700 34px/1 'Space Grotesk',sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.per{margin-top:6px;font-size:13px;color:var(--soft)}
-.tier .btn{margin-top:auto;width:100%}.tier .per{margin-bottom:20px}
-.psec .strip{margin-top:16px}
+.pricing{max-width:1000px}
+.phero{position:relative;overflow:hidden;padding:40px 40px 34px;border-radius:22px;background:var(--ink);color:#fff}
+.phero::after{content:"";position:absolute;right:-120px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,85,212,.55),rgba(47,85,212,0));pointer-events:none}
+.phero>*{position:relative;z-index:1}
+.phero h1{max-width:20ch;font-size:clamp(28px,4.4vw,42px);line-height:1.08;letter-spacing:-.025em;color:#fff;text-wrap:balance}
+.phero p{max-width:56ch;margin-top:12px;font-size:16px;color:#C9CAD1}
+.trust{display:flex;flex-wrap:wrap;gap:10px 22px;margin:22px 0 0;padding:0;list-style:none;font-size:14px;color:#E6E9F5}
+.trust li,.incl li{display:grid;grid-template-columns:20px 1fr;align-items:start;gap:8px}
+.trust svg{width:18px;height:18px;color:#6EE7A8;margin-top:1px}
+.pricing .early{margin:16px 0 0}
+.seg{display:inline-flex;gap:4px;margin:28px 0 0;padding:4px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.seg button{min-height:42px;padding:0 18px;border:0;border-radius:10px;background:none;font-size:14.5px;font-weight:600;color:var(--soft);transition:background .15s,color .15s}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-selected=true]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch;margin-top:30px}
+.plans.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}.plans.n1{grid-template-columns:minmax(0,360px)}
+.plan{position:relative;display:flex;flex-direction:column;padding:28px 26px 26px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.plan.top{border-color:var(--accent);background:var(--accent);color:#fff;box-shadow:0 22px 44px rgba(47,85,212,.28);transform:translateY(-8px)}
+.flag{position:absolute;top:-13px;left:24px;padding:4px 11px;border-radius:20px;background:#FFE27A;color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.01em}
+.plan h3{font-size:21px;line-height:1.2}.plan.top h3{color:#fff}
+.psub{margin-top:4px;font-size:13.5px;color:var(--soft)}.plan.top .psub{color:#DCE4FB}
+.amt{display:flex;align-items:baseline;gap:10px;margin-top:22px}
+.amt b{font:700 48px/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.amt s{font-size:19px;font-weight:600;color:#9A9CA3}.plan.top .amt s{color:#B7C5F2}
+.unit{margin-top:8px;font-size:14px;font-weight:600;color:var(--soft)}.plan.top .unit{color:#DCE4FB}
+.save{align-self:flex-start;margin-top:12px;padding:4px 10px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:12.5px;font-weight:700}
+.save.none{visibility:hidden}.plan.top .save{background:rgba(255,255,255,.16);color:#fff}
+.plan .btn{width:100%;min-height:50px;margin-top:20px;font-size:15.5px}
+.plan.top .btn.primary{background:#fff;color:var(--accent)}.plan.top .btn.primary:hover{background:#EEF2FD;color:var(--accent-d)}
+.incl{display:grid;gap:10px;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px}
+.plan.top .incl{border-top-color:rgba(255,255,255,.22)}
+.incl svg{width:18px;height:18px;color:var(--ok);margin-top:1px}.plan.top .incl svg{color:#A7F3D0}
+.anchor{display:flex;align-items:flex-start;gap:12px;margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--tint);color:#23356F;font-size:14.5px}
+.anchor svg{flex:none;color:var(--accent)}.anchor b{color:var(--ink)}
+.pane .strip{margin-top:22px}.pane .left{margin-top:22px}
+.ru{margin-top:22px;font-size:14px;color:var(--soft)}.ru a{display:inline-flex;align-items:center;gap:5px;font-weight:600;vertical-align:bottom}.ru svg{width:17px;height:17px}
+.faq{max-width:760px;margin-top:52px}.faq h2{font-size:22px;margin-bottom:8px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;font-size:15.5px;font-weight:600;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;width:18px;height:18px;color:var(--soft);transition:transform .2s}
+.faq details[open] summary svg{transform:rotate(180deg)}
+.faq details p{max-width:65ch;padding:0 0 18px;color:var(--soft)}
+.more-q{margin-top:18px;font-size:14.5px;color:var(--soft)}.more-q a{font-weight:600}
+@media(max-width:860px){.plans,.plans.n2{grid-template-columns:minmax(0,1fr)}.plan.top{transform:none;order:-1}.phero{padding:28px 24px 26px}.plans{gap:22px}}
 ::selection{background:#C9D5FA;color:var(--ink)}
 /* course map */
 .free{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--accent);border-color:var(--accent);color:#fff}
@@ -555,56 +588,116 @@ async function courseMap(enr){
   bindLevelTabs(enr);
 }
 
-/* ---------- Pricing (?view=pricing): what the student can buy for their way of learning ---------- */
+/* ---------- Pricing (?view=pricing): a sales page for the student's way of learning ----------
+   Self-study students get two tabs (the course, and speaking sessions); teacher-led students get one-to-one packs.
+   ?view=pricing#speaking opens the speaking tab (the end of a lesson links there). */
 function pricing(){
   const from=new URLSearchParams(location.search).get('from')||'header';
   goal('lms_pricing_view',{from,level:profile.self_level||''});
   const trialE=enrolls.find(x=>x.status==='trial');
   const selfStudy=enrolls.some(x=>x.track==='self_study'),teacher=enrolls.some(x=>x.track==='teacher_led');
   const lv=profile.self_level||codeOf((trialE||enrolls[0]).level_id);
-  const tier=(o)=>`<article class="tier${o.best?' top':''}">${o.best?`<span class="badge">${T('Best value','Выгоднее всего')}</span>`:''}
-      <h3>${o.title}</h3><p class="tsub">${o.sub}</p>
-      <p class="price">${usd(o.price)}</p><p class="per">${o.per}</p>
-      ${buyBtn(o.item,T('Buy','Купить'),o.from)}</article>`;
-  let html='';
+  const courseOn=!!(trialE&&trialE.track==='self_study');
+  const per2=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
+  const ok=t=>`<li>${icon(I.check)}<span>${t}</span></li>`;
+  const card=o=>`<article class="plan${o.top?' top':''}">
+      ${o.flag?`<span class="flag">${o.flag}</span>`:''}
+      <h3>${o.title}</h3><p class="psub">${o.sub}</p>
+      <div class="amt">${o.was?`<s aria-label="${T('Later price','Цена потом')}">${usd(o.was)}</s>`:''}<b>${usd(o.price)}</b></div>
+      <p class="unit">${o.unit}</p>
+      ${o.save?`<p class="save">${o.save}</p>`:'<p class="save none" aria-hidden="true">&nbsp;</p>'}
+      ${buyBtn(o.item,o.cta,o.from)}
+      <ul class="incl">${o.incl.map(ok).join('')}</ul>
+    </article>`;
 
-  /* The whole self-study course (only while the student is on the free trial). */
-  if(trialE&&trialE.track==='self_study'){
-    const code=codeOf(trialE.level_id),i=CODES.indexOf(code),ss=P.selfStudy||{},max=Math.min(3,4-i);
-    html+=`<section class="psec" id="course"><div class="ps-h"><h2>${T('The whole self-study course','Весь самостоятельный курс')}</h2>
-        <p>${T('60 lessons per level: explanations, videos and exercises that check themselves. Speaking sessions are separate.','60 уроков на уровень: объяснения, видео и упражнения с проверкой. Разговорные сессии — отдельно.')}</p></div>
-      ${P.selfStudyEarlyAccess?`<p class="early"><b>${T('Early access','Ранний доступ')}</b> · ${T('New lessons every week. The price goes up when the level is complete, and you keep full access.','Новые уроки каждую неделю. Когда уровень будет готов, цена вырастет, а твой доступ останется полным.')}</p>`:''}
-      <div class="tiers">${[1,2,3].filter(n=>n<=max&&ss[n]).map(n=>tier({title:CODES.slice(i,i+n).join(' + '),
-          sub:n===1?T('1 level · 60 lessons','1 уровень · 60 уроков'):T(`${n} levels · ${60*n} lessons`,`${n} уровня · ${60*n} уроков`),
-          price:ss[n],per:n>1?T(`$${Math.round(ss[n]/n)} per level`,`$${Math.round(ss[n]/n)} за уровень`):T('One-time payment','Разовый платёж'),
-          item:`self_study_${n}`,from:code,best:n>1&&n===max})).join('')}</div>
-      ${waAlt(T(`Hi Daniel! I’d like to buy the self-study course (from level ${code}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить самостоятельный курс (с уровня ${code}). У меня карта российского банка.`))}
-    </section>`;
+  /* --- The whole self-study course --- */
+  let course='';
+  if(courseOn){
+    const code=codeOf(trialE.level_id),i=CODES.indexOf(code),ss=P.selfStudy||{},later=P.selfStudyLater||{},max=Math.min(3,4-i);
+    const ns=[1,2,3].filter(n=>n<=max&&ss[n]),one=ss[1];
+    const live=(P.oneToOne||[]).map(p=>p.each),liveLo=Math.min(...live),liveHi=Math.max(...live),perLo=ss[max]/(60*max);
+    course=`<div class="plans n${ns.length}">${ns.map(n=>card({
+        title:CODES.slice(i,i+n).join(' + '),
+        sub:n===1?T('1 level · 60 lessons','1 уровень · 60 уроков'):T(`${n} levels · ${60*n} lessons`,`${n} уровня · ${60*n} уроков`),
+        price:ss[n],was:P.selfStudyEarlyAccess&&later[n]>ss[n]?later[n]:0,
+        unit:T(`$${per2(ss[n]/(60*n))} per lesson`,`$${per2(ss[n]/(60*n))} за урок`),
+        save:n>1&&one*n>ss[n]?T(`Save $${one*n-ss[n]} vs one level at a time`,`Экономия $${one*n-ss[n]}`):'',
+        top:n>1&&n===max,flag:n>1&&n===max?T('Best value','Выгоднее всего'):'',
+        cta:T(`Unlock ${CODES.slice(i,i+n).join(' + ')}`,`Открыть ${CODES.slice(i,i+n).join(' + ')}`),item:`self_study_${n}`,from:code,
+        incl:[T(`Every lesson of ${CODES.slice(i,i+n).join(', ')}`,`Все уроки: ${CODES.slice(i,i+n).join(', ')}`),
+              T('Explanations, videos and exercises that check themselves','Объяснения, видео и упражнения с проверкой'),
+              T('Study at your own pace, on any device','В своём темпе, с любого устройства'),
+              ...(P.selfStudyEarlyAccess?[T('New lessons every week, at this price','Новые уроки каждую неделю — по этой цене')]:[])]
+      })).join('')}</div>
+      <p class="anchor">${icon(I.cam)}<span>${T(`A live 50-minute lesson costs $${liveLo}–${liveHi}. Self-study works out at <b>$${per2(perLo)}–${per2(one/60)} a lesson</b>, and you add speaking sessions with Daniel only when you want them.`,`Живой урок на 50 минут стоит $${liveLo}–${liveHi}. Самостоятельный курс — <b>$${per2(perLo)}–${per2(one/60)} за урок</b>, а разговорные сессии с Даниэлем добавляешь, только когда хочешь.`)}</span></p>`;
   }
-  /* Speaking sessions (self-study students). */
+
+  /* --- Speaking sessions --- */
+  let speaking='';
   if(selfStudy){
-    const sp=P.speaking||[],n=packLeft('speaking'),book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session (level ${lv}).`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию (уровень ${lv}).`));
-    html+=`<section class="psec" id="speaking"><div class="ps-h"><h2>${T('Speaking sessions with Daniel','Разговорные сессии с Даниэлем')}</h2>
-        <p>${T('25 minutes of speaking only, using what you practised in your lessons. Book them whenever you’re ready.','25 минут только разговора — на материале твоих уроков. Записывайся, когда будешь готов(а).')}</p></div>
-      ${n?`<section class="strip">${icon(I.cam)}<p><b>${T(`You have ${n} speaking session${n>1?'s':''} left.`,`У тебя осталось разговорных сессий: ${n}.`)}</b></p><a class="btn line" target="_blank" rel="noopener" data-goal="lms_speaking_book_click" href="${esc(book)}">${icon(I.wa)}${T('Book a session','Записаться')}</a></section>`:''}
-      <div class="tiers">${sp.map((p,k)=>tier({title:T(`${p.n} sessions`,`${p.n} сессий`),sub:T('25 minutes each','по 25 минут'),price:p.n*p.each,
-          per:T(`$${p.each} per session`,`$${p.each} за сессию`),item:`speaking_${p.n}`,best:k===sp.length-1})).join('')}</div>
-      ${waAlt(T(`Hi Daniel! I’d like to buy speaking sessions (level ${lv}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить разговорные сессии (уровень ${lv}). У меня карта российского банка.`))}
-    </section>`;
+    const sp=P.speaking||[],base=sp.length?sp[0].each:0,n=packLeft('speaking'),book=C.speakingBookingUrl||wa(T(`Hi Daniel! I’d like to book a 25-minute speaking session (level ${lv}).`,`Привет, Даниэль! Хочу записаться на 25-минутную разговорную сессию (уровень ${lv}).`));
+    speaking=`${n?`<section class="strip">${icon(I.cam)}<p><b>${T(`You have ${n} speaking session${n>1?'s':''} left.`,`У тебя осталось разговорных сессий: ${n}.`)}</b></p><a class="btn line" target="_blank" rel="noopener" data-goal="lms_speaking_book_click" href="${esc(book)}">${icon(I.wa)}${T('Book a session','Записаться')}</a></section>`:''}
+      <div class="plans n${sp.length}">${sp.map((p,k)=>card({
+        title:T(`${p.n} sessions`,`${p.n} сессий`),sub:T('25 minutes each, one-to-one','по 25 минут, один на один'),
+        price:p.n*p.each,unit:T(`$${p.each} per session`,`$${p.each} за сессию`),
+        save:p.each<base?T(`Save $${(base-p.each)*p.n}`,`Экономия $${(base-p.each)*p.n}`):'',
+        top:k===sp.length-1,flag:k===sp.length-1?T('Best value','Выгоднее всего'):'',
+        cta:T(`Get ${p.n} sessions`,`Купить ${p.n} сессий`),item:`speaking_${p.n}`,
+        incl:[T('A video call with Daniel','Видеозвонок с Даниэлем'),T('Speak using the tasks from your lessons','Говоришь на материале своих уроков'),T('Book whenever you’re ready','Записываешься, когда готов(а)')]
+      })).join('')}</div>`;
   }
-  /* One-to-one live lessons (teacher-led students). */
+
+  /* --- One-to-one lessons (teacher-led) --- */
+  let lessons='';
   if(teacher){
-    const oo=P.oneToOne||[],n=packLeft('one_to_one');
-    html+=`<section class="psec" id="lessons"><div class="ps-h"><h2>${T('One-to-one lessons with Daniel','Индивидуальные уроки с Даниэлем')}</h2>
-        <p>${T('50-minute lessons on video. The bigger the pack, the cheaper each lesson. Pay by card here; we’ll set the schedule together on WhatsApp.','Уроки по 50 минут по видеосвязи. Чем больше пакет, тем дешевле урок. Оплати картой здесь, а расписание обсудим в WhatsApp.')}</p></div>
-      ${n?`<p class="left">${T(`You have ${n} one-to-one lesson${n>1?'s':''} left`,`У тебя осталось индивидуальных уроков: ${n}`)}</p>`:''}
-      <div class="tiers">${oo.map((p,k)=>tier({title:T(`${p.n} lessons`,`${p.n} уроков`),sub:T('50 minutes each','по 50 минут'),price:p.n*p.each,
-          per:T(`$${p.each} per lesson`,`$${p.each} за урок`),item:`one_to_one_${p.n}`,best:k===oo.length-1})).join('')}</div>
-      ${waAlt(T(`Hi Daniel! I’d like to buy a pack of one-to-one lessons (level ${lv}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить пакет индивидуальных уроков (уровень ${lv}). У меня карта российского банка.`))}
-      ${trialE&&trialE.track==='teacher_led'?`<p class="after"><a class="more" href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="pricing">${T('Not sure yet? Book a free consultation first','Не уверен(а)? Сначала бесплатная консультация')}${icon(I.arrow)}</a></p>`:''}
-    </section>`;
+    const oo=P.oneToOne||[],base=oo.length?oo[0].each:0,n=packLeft('one_to_one');
+    lessons=`${n?`<p class="left">${T(`You have ${n} one-to-one lesson${n>1?'s':''} left`,`У тебя осталось индивидуальных уроков: ${n}`)}</p>`:''}
+      <div class="plans n${oo.length}">${oo.map((p,k)=>card({
+        title:T(`${p.n} lessons`,`${p.n} уроков`),sub:T('50 minutes each, one-to-one','по 50 минут, один на один'),
+        price:p.n*p.each,unit:T(`$${p.each} per lesson`,`$${p.each} за урок`),
+        save:p.each<base?T(`Save $${(base-p.each)*p.n}`,`Экономия $${(base-p.each)*p.n}`):'',
+        top:k===oo.length-1,flag:k===oo.length-1?T('Best value','Выгоднее всего'):'',
+        cta:T(`Get ${p.n} lessons`,`Купить ${p.n} уроков`),item:`one_to_one_${p.n}`,
+        incl:[T('Live video lessons with Daniel','Живые уроки по видеосвязи с Даниэлем'),T('All the course materials included','Все материалы курса включены'),T('Times that suit you, set on WhatsApp','Удобное время — договоримся в WhatsApp')]
+      })).join('')}</div>
+      ${trialE&&trialE.track==='teacher_led'?`<p class="anchor">${icon(I.cam)}<span>${T('Not sure yet?','Ещё не решил(а)?')} <a href="${esc(C.bookingUrl)}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="pricing">${T('Book a free 20-minute consultation first','Сначала бесплатная 20-минутная консультация')}</a></span></p>`:''}`;
   }
-  frame(`<div class="pricing"><div class="ph"><h1>${T('Prices','Цены')}</h1><p>${T('One-time payments in US dollars, by card. No subscription.','Разовая оплата в долларах США картой. Без подписки.')}</p></div>${html}</div>`);
+
+  /* --- Opening: what they get, for their level --- */
+  const head=courseOn?[T(`Learn all of ${lv} at your own pace`,`Пройди весь ${lv} в своём темпе`),T('Every lesson unlocked: explanations, videos and exercises that check themselves. Speak with Daniel whenever you’re ready.','Все уроки открыты: объяснения, видео и упражнения с проверкой. А говорить с Даниэлем — когда будешь готов(а).')]
+    :selfStudy?[T('Speak Spanish with Daniel','Говори по-испански с Даниэлем'),T('Short, focused speaking sessions built on what you practised in your lessons.','Короткие разговорные сессии на материале твоих уроков.')]
+    :[T('Live lessons with Daniel','Живые уроки с Даниэлем'),T('One-to-one lessons at times that suit you. The bigger the pack, the less each lesson costs.','Индивидуальные уроки в удобное время. Чем больше пакет, тем дешевле каждый урок.')];
+  const trust=[T('One-time payment, no subscription','Разовая оплата, без подписки'),T('Secure checkout by Stripe','Безопасная оплата через Stripe'),
+    ...(courseOn&&P.selfStudyEarlyAccess?[T('Early-access price: it goes up when the level is complete','Цена раннего доступа: вырастет, когда уровень будет готов')]:[])];
+  const tabs=courseOn&&selfStudy;
+  const faq=[
+    [T('Can I pay with a card from a Russian bank?','Можно оплатить картой российского банка?'),T('Stripe doesn’t accept cards issued in Russia. Write to Daniel on WhatsApp and he’ll arrange another way to pay.','Stripe не принимает карты, выпущенные в России. Напиши Даниэлю в WhatsApp — он предложит другой способ оплаты.'),true],
+    [T('Is this a subscription?','Это подписка?'),T('No. You pay once, and there’s nothing to cancel.','Нет. Платишь один раз, отменять ничего не нужно.')],
+    ...(courseOn&&P.selfStudyEarlyAccess?[[T('What does early access mean?','Что значит «ранний доступ»?'),T('Daniel is still adding lessons to each level, with new ones every week. When a level is complete its price goes up, and you keep full access to everything at the price you paid.','Даниэль ещё добавляет уроки в каждый уровень — новые появляются каждую неделю. Когда уровень будет готов, цена вырастет, а у тебя останется полный доступ по той цене, которую ты заплатил(а).')]]:[]),
+    ...(selfStudy?[[T('How do speaking sessions work?','Как проходят разговорные сессии?'),T('Each one is a 25-minute video call with Daniel, built on the speaking tasks at the end of your lessons. Once you have a pack, book a time with him on WhatsApp.','Каждая — 25-минутный видеозвонок с Даниэлем по заданиям на говорение из твоих уроков. Когда у тебя есть пакет, договорись о времени с ним в WhatsApp.')]]:[]),
+    [T('How can I pay?','Как можно оплатить?'),T('By card, Apple Pay or Google Pay on Stripe’s secure payment page.','Картой, Apple Pay или Google Pay на защищённой странице оплаты Stripe.')]];
+
+  frame(`<div class="pricing">
+    <section class="phero">
+      <h1>${head[0]}</h1><p>${head[1]}</p>
+      <ul class="trust">${trust.map(ok).join('')}</ul>
+    </section>
+    ${tabs?`<div class="seg" role="tablist" aria-label="${T('What to buy','Что купить')}">
+        <button type="button" role="tab" id="tab-course" aria-controls="course" aria-selected="true">${T('The course','Курс')}</button>
+        <button type="button" role="tab" id="tab-speaking" aria-controls="speaking" aria-selected="false">${T('Speaking sessions','Разговорные сессии')}</button></div>`:''}
+    ${course?`<section class="pane" id="course" role="${tabs?'tabpanel':'region'}" aria-label="${T('The course','Курс')}">${course}</section>`:''}
+    ${speaking?`<section class="pane" id="speaking" role="${tabs?'tabpanel':'region'}" aria-label="${T('Speaking sessions','Разговорные сессии')}"${tabs?' hidden':''}>${speaking}</section>`:''}
+    ${lessons?`<section class="pane" id="lessons">${lessons}</section>`:''}
+    <p class="ru">${T('Card issued in Russia?','Карта российского банка?')} <a target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="russian-card" href="${esc(wa(T(`Hi Daniel! I’d like to buy ${courseOn?'the self-study course':selfStudy?'speaking sessions':'a pack of one-to-one lessons'} (level ${lv}). My card is from a Russian bank.`,`Привет, Даниэль! Хочу купить ${courseOn?'самостоятельный курс':selfStudy?'разговорные сессии':'пакет индивидуальных уроков'} (уровень ${lv}). У меня карта российского банка.`)))}">${icon(I.wa)}${T('Pay via WhatsApp','Оплати через WhatsApp')}</a></p>
+    <section class="faq"><h2>${T('Questions','Вопросы')}</h2>
+      ${faq.map(([q,a])=>`<details><summary>${q}${icon(I.down)}</summary><p>${a}</p></details>`).join('')}
+      <p class="more-q">${T('Something else?','Другой вопрос?')} <a target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I have a question about the prices.','Привет, Даниэль! У меня вопрос о ценах.')))}">${T('Ask Daniel on WhatsApp','Спроси Даниэля в WhatsApp')}</a></p>
+    </section>
+  </div>`);
+  /* Tabs: The course / Speaking sessions. */
+  const show=t=>{['course','speaking'].forEach(k=>{const p=document.getElementById(k),b=document.getElementById('tab-'+k);if(p)p.hidden=k!==t;if(b)b.setAttribute('aria-selected',String(k===t))})};
+  if(tabs){document.querySelectorAll('.seg [role=tab]').forEach(b=>b.onclick=()=>{show(b.getAttribute('aria-controls'));goal('lms_pricing_tab',{tab:b.getAttribute('aria-controls')})});
+    if(location.hash==='#speaking')show('speaking')}
   if(location.hash){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({block:'start'})}
 }
 </script>

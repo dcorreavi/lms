@@ -15,6 +15,7 @@ window.LMS_CONFIG = {
      self_study_1…, speaking_4…, one_to_one_4…), so when a price changes here, Stripe's price must change too. */
   prices: {
     selfStudy: { 1: 99, 2: 179, 3: 249 },                        // 1 level, 2 levels, all 3 self-study levels (A2–B2)
+    selfStudyLater: { 1: 149, 2: 269, 3: 349 },                  // the price once a level is complete; shown crossed out during early access
     selfStudyEarlyAccess: true,  // shows "Early access: new lessons every week…" next to the self-study prices; set to false once the levels are complete
     speaking:  [ { n: 4, each: 12 }, { n: 8, each: 10 }, { n: 16, each: 9 } ],   // 25-min speaking sessions
     oneToOne:  [ { n: 4, each: 25 }, { n: 8, each: 20 }, { n: 16, each: 18 } ],  // teacher-led one-to-one, 50 min
