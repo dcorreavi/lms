@@ -21,7 +21,8 @@ const BREVO_KEY = Deno.env.get('BREVO_API_KEY') ?? '';
 const FROM = { name: 'Español con Daniel', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@learnspanishwithdaniel.xyz' };
 const SITE = 'https://learnspanishwithdaniel.xyz';
 const APP = 'https://app.learnspanishwithdaniel.xyz';
-const SITE_ORIGINS = ['https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz', 'http://localhost:8765'];
+// localhost ports: previewing the site on Daniel's Mac (8775 when 8765 is already in use).
+const SITE_ORIGINS = ['https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz', 'http://localhost:8765', 'http://localhost:8775'];
 const APP_ORIGINS = ['https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 const ORIGINS = [...SITE_ORIGINS, ...APP_ORIGINS];
 
