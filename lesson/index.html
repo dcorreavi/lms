@@ -119,6 +119,7 @@ mark,.chat.hl .w[data-t]{background:#FFE7A3;color:inherit;font-weight:700;border
 .said{margin-top:8px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left}
 .said .good{color:var(--ok)}.said .mid{color:#B45309}.said .low{color:var(--bad)}
 .cmp{margin-top:4px;font-size:16.5px;line-height:1.5}.cmp .heard{color:#14532D;background:var(--ok-bg);border-radius:4px}.cmp .stress{color:#92400E;background:#FEF3C7;border-radius:4px}.cmp .missed{color:var(--bad);text-decoration:underline wavy;text-underline-offset:3px}
+.lvl{display:inline-block;width:90px;height:8px;border-radius:4px;background:#E4E4DF;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
 .heard-t{margin-top:4px;font-size:13px;color:var(--soft)}
 .btn.rec-on{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px #C2410C33}}
 .btn .spin.dark{border-color:#D5D5CF;border-top-color:var(--accent)}
@@ -483,13 +484,26 @@ function compareSpeech(expected,heard){
 /* The sentence with each word green (heard) or red (missed); punctuation kept as written. */
 function markSpeech(expected,ok,acc){let k=0;
   return plainEs(expected).split(/([\p{L}\p{M}0-9]+)/u).map((w,i)=>{if(!(i%2))return esc(w);const c=ok[k]?(acc[k]?'stress':'heard'):'missed';k++;return `<span class="${c}">${esc(w)}</span>`}).join('')}
-async function recordVoice(onStart,maxMs=15000){
-  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+/* The microphone opens once per activity and stays open, so it's ready when the student speaks (Bluetooth headsets
+   need a moment to switch on). "Speak now" shows only once it is recording, with a level bar; near-silence isn't sent. */
+let micStream=null;
+async function openMic(){if(micStream&&micStream.getAudioTracks().some(t=>t.readyState==='live'))return micStream;
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}
+function closeMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
+async function recordVoice(onStart,onLevel,maxMs=15000){
+  const stream=await openMic(),AC=window.AudioContext||window.webkitAudioContext,ac=AC?new AC():null;let an=null,buf=null;
+  if(ac){try{await ac.resume()}catch(_){}an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);buf=new Float32Array(an.fftSize)}
   const type=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
   const rec=new MediaRecorder(stream,type?{mimeType:type}:undefined),chunks=[];
   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
-  return new Promise(res=>{rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());res(new Blob(chunks,{type:rec.mimeType||type||'audio/webm'}))};
-    rec.start();const t=setTimeout(()=>rec.state==='recording'&&rec.stop(),maxMs);onStart(()=>{clearTimeout(t);if(rec.state==='recording')rec.stop()})});
+  await new Promise(r=>setTimeout(r,350));                       // let the microphone settle
+  let peak=0,loud=0,raf=0,t0=Date.now(),last=t0;
+  const meter=()=>{if(an){an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;const rms=Math.sqrt(q/buf.length),now=Date.now();
+      peak=Math.max(peak,rms);if(rms>.02)loud+=now-last;last=now;onLevel(Math.min(1,rms*8))}};
+  return new Promise(res=>{rec.onstop=()=>{clearInterval(raf);if(ac)ac.close();
+      res({blob:new Blob(chunks,{type:rec.mimeType||type||'audio/webm'}),ms:Date.now()-t0,peak,loud,metered:!!an})};
+    rec.start(250);t0=last=Date.now();raf=setInterval(meter,50);const t=setTimeout(()=>rec.state==='recording'&&rec.stop(),maxMs);
+    onStart(()=>{clearTimeout(t);if(rec.state==='recording')rec.stop()})});
 }
 async function transcribe(a,line,blob){
   const {data}=await sb.auth.getSession(),fd=new FormData(),ext=/mp4/.test(blob.type)?'mp4':'webm';
@@ -535,20 +549,27 @@ async function bindSay(a,el,c){
       box.innerHTML=`${msg||''}<div class="row" style="margin-top:8px">${n&&canRec&&realId?`<button class="btn ${good?'line':'primary'}" data-mic>${mic} ${best[i]!=null?T('Try again','Ещё раз'):T('Say it','Скажи')}</button><span class="tries">${isAdmin?'':T(`${n} ${n>1?'tries':'try'} left`,`Попыток: ${n}`)}</span>`:''}
         <button class="btn ${good?'primary':'line'}" data-next>${best[i]!=null||!n||!canRec||!realId?T('Continue','Дальше')+' →':T('Skip','Пропустить')}</button></div>`;
       box.querySelector('[data-next]').onclick=next;const m=box.querySelector('[data-mic]');if(m)m.onclick=go};
-    const go=async()=>{stopAudio();let stop=null;
-      box.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn coral rec-on" data-stop>■ ${T('Stop','Стоп')}</button><span class="tries">${T('Speak now…','Говори…')}</span></div>`;
-      let blob;try{blob=await recordVoice(s=>{stop=s;box.querySelector('[data-stop]').onclick=()=>s()})}
+    const go=async()=>{stopAudio();
+      box.innerHTML=`<div class="row" style="margin-top:8px"><span class="tries">${T('Getting the microphone ready…','Включаю микрофон…')}</span></div>`;
+      let rec;try{rec=await recordVoice(stop=>{
+          box.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn coral rec-on" data-stop>■ ${T('Stop','Стоп')}</button><span class="lvl" aria-hidden="true"><i></i></span><span class="tries">${T('Speak now…','Говори…')}</span></div>`;
+          box.querySelector('[data-stop]').onclick=()=>stop()},v=>{const x=box.querySelector('.lvl i');if(x)x.style.width=Math.round(v*100)+'%'})}
       catch(_){return controls(`<p class="why bad">${T('The microphone isn’t available. Allow it in your browser, or say the sentence out loud and tap Continue.','Микрофон недоступен. Разреши доступ в браузере или просто скажи фразу вслух и нажми «Дальше».')}</p>`)}
+      const url=URL.createObjectURL(rec.blob),mineBtn=`<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="mini" data-mine>${spk} ${T('My recording','Моя запись')}</button></div>`;
+      const show=msg=>{controls(msg+mineBtn);box.querySelector('[data-mine]').onclick=()=>playUrl(url,b)};
+      if(rec.ms<700||(rec.metered&&rec.loud<350))
+        return show(`<p class="why bad">${T('We couldn’t hear you. Check that the right microphone is on and not muted, then try again. This didn’t use a try.','Мы тебя не услышали. Проверь, что включён нужный микрофон и звук не выключен, и попробуй ещё раз. Попытка не потрачена.')}</p>`);
       box.innerHTML=`<div class="row" style="margin-top:8px"><span class="btn line" aria-busy="true"><span class="spin dark"></span> ${T('Listening…','Слушаю…')}</span></div>`;
-      let r;try{r=await transcribe(a,i,blob)}catch(_){r={status:0}}
-      if(r.status===429){used[i]=MAX_TRIES;return controls(`<p class="why bad">${r.error==='daily'?T('That’s enough recordings for today. Come back tomorrow!','На сегодня записей достаточно. Возвращайся завтра!'):T('No tries left for this sentence.','Попытки для этой фразы закончились.')}</p>`)}
-      if(r.status!==200){if(r.left!=null)used[i]=MAX_TRIES-r.left;return controls(`<p class="why bad">${T('Sorry, that didn’t work. Try again in a moment.','Не получилось. Попробуй ещё раз чуть позже.')}</p>`)}
+      let r;try{r=await transcribe(a,i,rec.blob)}catch(_){r={status:0}}
+      if(r.status===429){used[i]=MAX_TRIES;return show(`<p class="why bad">${r.error==='daily'?T('That’s enough recordings for today. Come back tomorrow!','На сегодня записей достаточно. Возвращайся завтра!'):T('No tries left for this sentence.','Попытки для этой фразы закончились.')}</p>`)}
+      if(r.status!==200){if(r.left!=null)used[i]=MAX_TRIES-r.left;return show(`<p class="why bad">${T('Sorry, that didn’t work. Try again in a moment.','Не получилось. Попробуй ещё раз чуть позже.')}</p>`)}
       used[i]=MAX_TRIES-r.left;const {ok,acc,score}=compareSpeech(l.es,r.text);best[i]=Math.max(best[i]||0,score);
       const verdict=score>=.85?`<b class="good">¡Muy bien!</b>`:score>=.6?`<b class="mid">${T('Almost!','Почти!')}</b>`:`<b class="low">${T('Let’s try that again.','Давай ещё раз.')}</b>`;
-      controls(`<div class="said">${verdict}<div class="cmp" lang="es">${markSpeech(l.es,ok,acc)}</div>${acc.some(Boolean)?`<div class="heard-t">${T('Amber: check the stress on these words.','Жёлтым: проверь ударение в этих словах.')}</div>`:''}<div class="heard-t">${T('We heard','Мы услышали')}: «${esc(r.text||'…')}»</div></div>`)};
+      show(`<div class="said">${verdict}<div class="cmp" lang="es">${markSpeech(l.es,ok,acc)}</div>${acc.some(Boolean)?`<div class="heard-t">${T('Amber: check the stress on these words.','Жёлтым: проверь ударение в этих словах.')}</div>`:''}
+        <div class="heard-t">${T('We heard','Мы услышали')}: «${esc(r.text||'…')}»</div>${score<.25?`<div class="heard-t">${T('That doesn’t sound like the sentence. Play your recording to check the microphone caught you clearly.','Это не похоже на фразу. Послушай свою запись: хорошо ли микрофон тебя записал?')}</div>`:''}</div>`)};
     controls(!realId?`<p class="tnote">${T('Save the activity to try the microphone.','Сохрани упражнение, чтобы попробовать микрофон.')}</p>`:'');
   };
-  const finish=()=>{const v=Object.values(best),s=v.length?v.reduce((x,y)=>x+y,0)/v.length:null;
+  const finish=()=>{closeMic();const v=Object.values(best),s=v.length?v.reduce((x,y)=>x+y,0)/v.length:null;
     end.hidden=false;el.querySelector('[data-score]').textContent=s==null?T('Well done! Now you’re ready to speak.','Отлично! Теперь ты готов(а) говорить.'):T(`Done · ${Math.round(s*100)}% of the words came through`,`Готово · распознано ${Math.round(s*100)}% слов`);
     complete(a,s)};
   start.querySelector('[data-go]').onclick=()=>{start.remove();step(0)};
