@@ -29,6 +29,13 @@ Pages are self-contained HTML files with inline CSS and JS, with no build step, 
 
 English and Russian, the same as the public site: each string is written as `T('English','Russian')`. The choice is saved in `localStorage` (`lang`). This domain can't read the main site's saved choice, so links from the main site add `?lang=en` or `?lang=ru`. Russian copy uses «ты», matching the site.
 
+## Lesson content
+
+- Activity types and their content shapes: `supabase/002_courses.sql` and `supabase/008_present_activity_types.sql`; the editor's `TYPES` (`admin/index.html`) and `body()` in `lesson/index.html` render them.
+- Present activities (picture cards, dialogue, discover the rule) are written with the `present-activities` skill (`~/.claude/skills/present-activities/`): lesson file → pictures and audio → an SQL file to run in Supabase.
+- Lesson stages: present → practice → rehearse ("Say it": the student says the sentences out loud) → produce. Self-study does all but produce alone; "Say it" recordings go to the Supabase function `transcribe` (OpenAI speech-to-text, 3 tries a sentence, logged in `speech_attempts`).
+- Lesson pictures (.webp) and audio (.mp3) live in `media/lessons/<level>-u<unit>-l<lesson>/` and are linked as `/media/lessons/…`. Keep them small (pictures ≈40–60 KB, audio ≈30–70 KB).
+
 ## Preview
 
 Use the `static` launch config, which serves this folder at http://localhost:8766. Without Supabase keys, sign-in shows a "setup isn't finished" note and `home/` shows a sample student.

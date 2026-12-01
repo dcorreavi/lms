@@ -219,3 +219,15 @@ In the same tab, under **Rules**: your time zone, working hours for each day, bu
 - **Paid sessions:** in the student area, **Live classes** shows the free times for the packs they have. Booking uses one credit; cancelling in time (by default 24 hours before) gives it back. After that, moving isn't possible and a cancellation counts as used.
 - **Reminders:** about 3 hours before each session, by email.
 - **Tracking (VK Ads / Google Analytics):** website `consultation_booked` (plus `consultation_moved`, `consultation_cancelled`); student area `lms_session_booked`, `lms_session_moved`, `lms_session_cancelled`, `lms_session_join`. Create the ones you want as goals in VK Ads.
+
+---
+
+# Speaking practice ("Say it")
+
+Self-study students say the lesson's sentences out loud; a small Supabase program (`transcribe`) sends each recording to OpenAI's speech-to-text and returns what it heard. Each sentence can be recorded 3 times per student (150 recordings a day at most). It costs about $0.003 per minute of speech.
+
+**Keep secret:** the OpenAI API key (`sk-…`). Paste it only into Supabase's Secrets page, never into the chat or a file here.
+
+1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/010_speaking_practice.sql` → **Run**. Then, in a new query, `supabase/011_sample_lesson_say.sql` (the sample lesson's "Say it" activity).
+2. Supabase → **Edge Functions → Secrets** → add `OPENAI_API_KEY` with your OpenAI key → **Save**.
+3. Claude deploys `transcribe` (`supabase functions deploy transcribe`), after `supabase login` if needed.

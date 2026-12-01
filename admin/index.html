@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB;--err:#B42318;
-  --present:#2F55D4;--present-bg:#EAEEFB;--practice:#0F766E;--practice-bg:#E1F4EF;--produce:#C2410C;--produce-bg:#FDEBDD}
+  --present:#2F55D4;--present-bg:#EAEEFB;--practice:#0F766E;--practice-bg:#E1F4EF;--produce:#C2410C;--produce-bg:#FDEBDD;--rehearse:#7C3AED;--rehearse-bg:#F1EAFE}
 *{box-sizing:border-box}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:14.5px/1.45 Inter,system-ui,sans-serif}
 h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}p{margin:0}
@@ -55,18 +55,18 @@ textarea{min-height:84px;resize:vertical}
 .saved{font-size:13px;color:#16A34A}.saved.err{color:var(--err)}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:16px}
 .head h1{font-size:26px}.head p{color:var(--soft);margin-top:4px}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
 .sum{border-radius:12px;padding:12px 14px}.sum b{display:block;font-size:13px}.sum span{font-size:12.5px}
-.sum.present{background:var(--present-bg);color:var(--present)}.sum.practice{background:var(--practice-bg);color:var(--practice)}.sum.produce{background:var(--produce-bg);color:var(--produce)}
+.sum.present{background:var(--present-bg);color:var(--present)}.sum.practice{background:var(--practice-bg);color:var(--practice)}.sum.produce{background:var(--produce-bg);color:var(--produce)}.sum.rehearse{background:var(--rehearse-bg);color:var(--rehearse)}
 .tracks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:22px;font-size:13px;color:var(--soft)}
 .tracks div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.tracks b{color:var(--ink)}
 .warn{color:var(--produce);font-weight:600}
 .stage{margin-bottom:22px}
 .stage-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
 .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700;letter-spacing:.02em}
-.chip.present{background:var(--present-bg);color:var(--present)}.chip.practice{background:var(--practice-bg);color:var(--practice)}.chip.produce{background:var(--produce-bg);color:var(--produce)}
+.chip.present{background:var(--present-bg);color:var(--present)}.chip.practice{background:var(--practice-bg);color:var(--practice)}.chip.produce{background:var(--produce-bg);color:var(--produce)}.chip.rehearse{background:var(--rehearse-bg);color:var(--rehearse)}
 .act{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left-width:4px;border-radius:12px;padding:10px 12px;margin-bottom:8px}
-.act.present{border-left-color:var(--present)}.act.practice{border-left-color:var(--practice)}.act.produce{border-left-color:var(--produce)}
+.act.present{border-left-color:var(--present)}.act.practice{border-left-color:var(--practice)}.act.produce{border-left-color:var(--produce)}.act.rehearse{border-left-color:var(--rehearse)}
 .act .t{flex:1;min-width:0}.act .t b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.act .t span{font-size:12.5px;color:var(--soft)}
 .icon-btn{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--soft)}
 .icon-btn:hover{color:var(--ink)}.icon-btn:disabled{opacity:.35}
@@ -128,14 +128,32 @@ const C=window.LMS_CONFIG||{};
 const sb=window.supabase.createClient(C.supabaseUrl,C.supabaseKey);
 const app=document.getElementById('app'),dlg=document.getElementById('dlg');
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const STAGES=[['present','Present','Explain the new language: explanations, examples, videos.'],
+const STAGES=[['present','Present','Show the new language in context: picture cards, a dialogue, then discovering the rule (or an explanation or video).'],
               ['practice','Practice','Controlled exercises with right/wrong answers.'],
+              ['rehearse','Say it','Saying the lesson’s sentences out loud. Self-study: a dialogue where the student speaks and the app checks the words (3 tries a sentence). Teacher-led: the phrases to drill together.'],
               ['produce','Produce','Free speaking: what you do live together, or in the 25-min session.']];
 const SESSION_MIN=25;
 const BI=(k,label,area)=>({k,t:'bi',label,area});
 const INSTR=BI('instructions','Instructions for the student');
 /* What each activity type asks for. The content is saved as JSON in activities.content. */
+const NOTES={k:'notes',t:'area',label:'Teacher notes (only you see these: questions to ask and things to point out in a live lesson)'};
+const MEDIA_HELP='Pictures and audio: a full link, or a path in this site like /media/lessons/a2-u1-l1/pic-1.webp.';
 const TYPES={
+  pictures:{label:'Picture cards',stages:['present'],fields:[INSTR,
+    {k:'cards',t:'rows',label:'Cards',help:'One picture per card. The student taps it to hear and read the caption, then does a quick "which picture?" check (3+ cards). Put the new language in [square brackets] to highlight it. '+MEDIA_HELP,
+     cols:[{k:'img',label:'Picture link'},{k:'audio',label:'Audio link (optional)'},{k:'es',label:'Spanish caption'},{k:'en',label:'English'},{k:'ru',label:'Russian'}]},NOTES]},
+  dialogue:{label:'Dialogue',stages:['present'],fields:[BI('instructions','Situation, for the student'),{k:'img',t:'text',label:'Scene picture link (optional)'},
+    BI('gist_q','First question, about the meaning (optional)'),BI('gist_opts','Its options, separated by |'),{k:'gist_answer',t:'num1',label:'Number of the correct option (1, 2, 3…)'},
+    {k:'lines',t:'rows',label:'Lines',help:'Speaker name, then the line. Put the new language in [square brackets]: it gets highlighted, and it is what the student looks for in the "find" task. '+MEDIA_HELP,
+     cols:[{k:'who',label:'Speaker'},{k:'es',label:'Spanish'},{k:'audio',label:'Audio link (optional)'},{k:'en',label:'English'},{k:'ru',label:'Russian'}]},
+    BI('notice','"Find" task: what the student looks for (optional), e.g. "Find the 6 verbs in the past"'),NOTES]},
+  discover:{label:'Discover the rule',stages:['present'],fields:[INSTR,{k:'examples',t:'lines',label:'Examples (one per line, new language in [square brackets])'},
+    {k:'questions',t:'rows',label:'Questions',help:'Each question takes the student one step towards the rule. The explanation shows after they answer.',
+     cols:[{k:'q_en',label:'Question — English'},{k:'q_ru',label:'Question — Russian'},{k:'options',label:'Options, separated by |',kind:'pipe'},{k:'options_ru',label:'Options in Russian, if different (optional)',kind:'pipe'},{k:'answer',label:'Number of the correct option (1, 2, 3…)',kind:'num1'},{k:'why_en',label:'Explanation — English'},{k:'why_ru',label:'Explanation — Russian'}]},
+    BI('rule','The rule (shown at the end)',true),{k:'table',t:'lines',label:'Table (optional): one row per line, columns separated by |, the first line is the header'},BI('table_note','Note under the table (optional)'),NOTES]},
+  say:{label:'Say it (spoken dialogue)',stages:['rehearse'],fields:[INSTR,{k:'student',t:'text',label:'The student plays (speaker name, exactly as in the lines)'},
+    {k:'lines',t:'rows',label:'Lines',help:'The student says the lines of the speaker above (they see the text and can hear it first); the other lines play as audio. Put the new language in [square brackets]. '+MEDIA_HELP,
+     cols:[{k:'who',label:'Speaker'},{k:'es',label:'Spanish'},{k:'audio',label:'Audio link'},{k:'en',label:'English'},{k:'ru',label:'Russian'}]},NOTES]},
   explain:{label:'Explanation',stages:['present'],fields:[BI('body','Explanation',true),
     {k:'examples',t:'rows',label:'Examples',cols:[{k:'es',label:'Spanish'},{k:'en',label:'English'},{k:'ru',label:'Russian'}]}]},
   video:{label:'Video',stages:['present'],fields:[{k:'url',t:'text',label:'Video link (YouTube, Vimeo or Loom)'},INSTR]},
@@ -302,7 +320,7 @@ function ensureSplit(){
 function renderLesson(){
   const L=cur,u=units.find(x=>x.id===L.unit_id)||{},lvl=levels.find(x=>x.id===u.level_id)||{};
   const mins=s=>acts.filter(a=>a.stage===s).reduce((n,a)=>n+(a.minutes||0),0);
-  const pm=mins('present'),qm=mins('practice'),rm=mins('produce');
+  const pm=mins('present'),qm=mins('practice')+mins('rehearse'),rm=mins('produce'),sm=mins('rehearse');
   const main=ensureSplit();
   main.innerHTML=`<div class="head"><div><h1>${esc(L.title_en||'Untitled lesson')}</h1><p>${esc(LV(lvl))} · Unit ${u.position} · Lesson ${L.position} · ${L.published?'<b style="color:#16A34A">Published</b>':'Draft'}${L.is_free?' · <b style="color:var(--produce)">Free trial lesson</b>':''}</p></div></div>
     <div class="card">
@@ -319,12 +337,13 @@ function renderLesson(){
     </div>
     <div class="summary">
       <div class="sum present"><b>Present · ${pm} min</b><span>${acts.filter(a=>a.stage==='present').length} activities</span></div>
-      <div class="sum practice"><b>Practice · ${qm} min</b><span>${acts.filter(a=>a.stage==='practice').length} activities</span></div>
+      <div class="sum practice"><b>Practice · ${qm-sm} min</b><span>${acts.filter(a=>a.stage==='practice').length} activities</span></div>
+      <div class="sum rehearse"><b>Say it · ${sm} min</b><span>${acts.filter(a=>a.stage==='rehearse').length} activities</span></div>
       <div class="sum produce"><b>Produce · ${rm} min</b><span>${acts.filter(a=>a.stage==='produce').length} activities</span></div>
     </div>
     <div class="tracks">
-      <div><b>Teacher-led</b> (live, 50 min): all three stages together · ${pm+qm+rm} min planned${pm+qm+rm>50?' <span class="warn">— more than 50 min</span>':''}</div>
-      <div><b>Self-study</b>${lvl.self_study?`: Present + Practice alone (${pm+qm} min), then a ${SESSION_MIN}-min speaking session for Produce (${rm} min)${rm>SESSION_MIN?` <span class="warn">— Produce is longer than ${SESSION_MIN} min</span>`:''}${rm===0?' <span class="warn">— no Produce activities yet</span>':''}`:': not offered at this level (teacher-led only)'}</div>
+      <div><b>Teacher-led</b> (live, 50 min): all stages together · ${pm+qm+rm} min planned${pm+qm+rm>50?' <span class="warn">— more than 50 min</span>':''}</div>
+      <div><b>Self-study</b>${lvl.self_study?`: Present, Practice and Say it alone (${pm+qm} min), then a ${SESSION_MIN}-min speaking session for Produce (${rm} min)${rm>SESSION_MIN?` <span class="warn">— Produce is longer than ${SESSION_MIN} min</span>`:''}${rm===0?' <span class="warn">— no Produce activities yet</span>':''}`:': not offered at this level (teacher-led only)'}</div>
     </div>
     ${STAGES.map(([s,name,help])=>{const list=acts.filter(a=>a.stage===s);
       return `<section class="stage"><div class="stage-h"><div><span class="chip ${s}">${name.toUpperCase()}</span> <span class="help" style="display:inline">${help}</span></div>
@@ -361,6 +380,7 @@ function fieldHTML(f,c){
   if(f.t==='bi'){const o=v||{};const tag=(lang)=>f.area?`<textarea data-bi="${f.k}" data-lang="${lang}">${esc(o[lang])}</textarea>`:`<input type="text" data-bi="${f.k}" data-lang="${lang}" value="${esc(o[lang])}">`;
     return `<div class="field"><div class="grid2"><div><label>${esc(f.label)} — English</label>${tag('en')}</div><div><label>${esc(f.label)} — Russian</label>${tag('ru')}</div></div></div>`}
   if(f.t==='text')return `<div class="field"><label>${esc(f.label)}</label><input type="text" data-k="${f.k}" value="${esc(v)}"></div>`;
+  if(f.t==='num1')return `<div class="field"><label>${esc(f.label)}</label><input type="number" min="1" data-n="${f.k}" value="${v==null?'':v+1}" style="max-width:120px"></div>`;
   if(f.t==='area')return `<div class="field"><label>${esc(f.label)}</label><textarea data-k="${f.k}">${esc(v)}</textarea></div>`;
   if(f.t==='lines')return `<div class="field"><label>${esc(f.label)}</label><textarea data-lines="${f.k}">${esc((v||[]).join('\n'))}</textarea></div>`;
   if(f.t==='rows'){const rows=(v&&v.length?v:[{}]);
@@ -378,6 +398,7 @@ function collect(type,root){
   TYPES[type].fields.forEach(f=>{
     if(f.t==='bi'){const o={};root.querySelectorAll(`[data-bi="${f.k}"]`).forEach(e=>{if(e.value.trim())o[e.dataset.lang]=e.value.trim()});if(Object.keys(o).length)out[f.k]=o}
     else if(f.t==='text'||f.t==='area'){const e=root.querySelector(`[data-k="${f.k}"]`);if(e.value.trim())out[f.k]=e.value.trim()}
+    else if(f.t==='num1'){const e=root.querySelector(`[data-n="${f.k}"]`);if(e.value.trim())out[f.k]=Math.max(0,(parseInt(e.value,10)||1)-1)}
     else if(f.t==='lines'){const a=root.querySelector(`[data-lines="${f.k}"]`).value.split('\n').map(s=>s.trim()).filter(Boolean);if(a.length)out[f.k]=a}
     else if(f.t==='rows'){const rows=[];root.querySelectorAll(`[data-rows="${f.k}"] .rowi`).forEach(r=>{const o={};let any=false;
         f.cols.forEach(col=>{let x=r.querySelector(`[data-c="${col.k}"]`).value.trim();if(!x)return;any=true;
@@ -393,6 +414,17 @@ function problems(type,c){
   if(type==='choice')(c.questions||[]).forEach((q,i)=>{if(!q.options||q.options.length<2)p.push(`Question ${i+1} needs at least two options.`);else if(q.answer>=q.options.length)p.push(`Question ${i+1}: the correct option number is higher than the number of options.`)});
   if(type==='gap')(c.items||[]).forEach((it,i)=>{if(!/\[[^\]]+\]/.test(it.text||''))p.push(`Sentence ${i+1} has no [answer] in brackets.`)});
   if(type==='match'&&(c.pairs||[]).some(x=>!x.left||!x.right))p.push('Every pair needs both a left and a right side.');
+  const brackets=t=>/\[[^\]]+\]/.test(t||'');
+  if(type==='pictures'){(c.cards||[]).forEach((x,i)=>{if(!x.img)p.push(`Card ${i+1} has no picture.`);if(!x.es)p.push(`Card ${i+1} has no Spanish caption.`)});
+    if((c.cards||[]).length<3)p.push('With fewer than 3 cards there is no "which picture?" check.')}
+  if(type==='dialogue'){const n=c.gist_opts?String(c.gist_opts.en||c.gist_opts.ru||'').split('|').filter(x=>x.trim()).length:0;
+    if(c.gist_q&&n<2)p.push('The first question needs at least two options, separated by |.');
+    if(c.gist_q&&c.gist_answer!=null&&c.gist_answer>=n)p.push('The correct option number is higher than the number of options.');
+    (c.lines||[]).forEach((l,i)=>{if(!l.who||!l.es)p.push(`Line ${i+1} needs a speaker and the Spanish.`)});
+    if(c.notice&&!(c.lines||[]).some(l=>brackets(l.es)))p.push('There is a "find" task, but no [words in brackets] to find.')}
+  if(type==='say'){const who=new Set((c.lines||[]).map(l=>l.who));if(!c.student||!who.has(c.student))p.push('“The student plays” must match a speaker name in the lines.');
+    (c.lines||[]).forEach((l,i)=>{if(!l.who||!l.es)p.push(`Line ${i+1} needs a speaker and the Spanish.`);else if(l.who!==c.student&&!l.audio)p.push(`Line ${i+1} has no audio: the student won’t hear it.`)})}
+  if(type==='discover')(c.questions||[]).forEach((q,i)=>{if(!q.options||q.options.length<2)p.push(`Question ${i+1} needs at least two options.`);else if(q.answer>=q.options.length)p.push(`Question ${i+1}: the correct option number is higher than the number of options.`)});
   if(type==='video'&&c.url&&!/^https?:\/\//.test(c.url))p.push('The video link should start with https://');
   return p;
 }

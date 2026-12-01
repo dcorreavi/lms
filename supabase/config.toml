@@ -16,3 +16,7 @@ verify_jwt = false
 
 [functions.google-connect]
 verify_jwt = false
+
+# transcribe checks the student's sign-in itself (and needs the browser's CORS pre-check), like create-checkout.
+[functions.transcribe]
+verify_jwt = false
