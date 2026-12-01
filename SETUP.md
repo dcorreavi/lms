@@ -150,3 +150,15 @@ If prices change in `config.js`, the Stripe prices must change too: tell Claude.
 ## Invoices (companies, custom packs)
 
 No code needed. In Stripe: **Invoices → Create invoice**, add the customer and the lines, send. The client pays on Stripe's invoice page. Packs bought this way don't appear in the editor by themselves: add them there with **Add (paid on WhatsApp)**.
+
+---
+
+# Speaking practice ("Say it")
+
+Self-study students say the lesson's sentences out loud; a small Supabase program (`transcribe`) sends each recording to OpenAI's speech-to-text and returns what it heard. Each sentence can be recorded 3 times per student (150 recordings a day at most). It costs about $0.003 per minute of speech.
+
+**Keep secret:** the OpenAI API key (`sk-…`). Paste it only into Supabase's Secrets page, never into the chat or a file here.
+
+1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/010_speaking_practice.sql` → **Run**. Then, in a new query, `supabase/011_sample_lesson_say.sql` (the sample lesson's "Say it" activity).
+2. Supabase → **Edge Functions → Secrets** → add `OPENAI_API_KEY` with your OpenAI key → **Save**.
+3. Claude deploys `transcribe` (`supabase functions deploy transcribe`), after `supabase login` if needed.
