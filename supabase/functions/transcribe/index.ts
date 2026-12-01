@@ -39,6 +39,7 @@ Deno.serve(async (req) => {
   const audio = form.get('audio'), activityId = String(form.get('activity_id') ?? ''), line = Number(form.get('line'));
   if (!(audio instanceof File) || !audio.size) return reply(400, { error: 'audio' });
   if (audio.size > MAX_BYTES) return reply(413, { error: 'too_long' });
+  if (audio.size < 2000) return reply(400, { error: 'too_short' });   // a click, not speech: not counted
   if (!/^[0-9a-f-]{36}$/i.test(activityId) || !Number.isInteger(line) || line < 0) return reply(400, { error: 'activity' });
 
   // The student must be allowed to see this activity (the database's own rules decide, with their token),
@@ -77,6 +78,8 @@ Deno.serve(async (req) => {
     method: 'POST', headers: { Authorization: 'Bearer ' + Deno.env.get('OPENAI_API_KEY') }, body: fd });
   if (!r.ok) return reply(502, { error: 'transcribe', left });
   const text = String((await r.json()).text ?? '').trim();
+  // Nothing heard: give the try back.
+  if (!text) { await admin.from('speech_attempts').delete().eq('id', row.id); return reply(200, { text, left: isAdmin ? left : left + 1 }); }
   await admin.from('speech_attempts').update({ heard: text.slice(0, 500) }).eq('id', row.id);
   return reply(200, { text, left });
 });
