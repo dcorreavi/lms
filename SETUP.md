@@ -231,3 +231,23 @@ Self-study students say the lesson's sentences out loud; a small Supabase progra
 1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/010_speaking_practice.sql` → **Run**. Then, in a new query, `supabase/011_sample_lesson_say.sql` (the sample lesson's "Say it" activity).
 2. Supabase → **Edge Functions → Secrets** → add `OPENAI_API_KEY` with your OpenAI key → **Save**.
 3. Claude deploys `transcribe` (`supabase functions deploy transcribe`), after `supabase login` if needed.
+
+---
+
+# Speaking club (weekly group call on Jitsi)
+
+Needs the "Bookings" steps above first (Google Calendar connected, Brevo key).
+
+1. Supabase → **SQL Editor** → **New query** → paste all of `supabase/012_speaking_club.sql` → **Run**.
+2. Claude deploys the updated `booking` function.
+3. Editor → **Bookings** → **Speaking club** → **Club rules**. Check them and save. Defaults:
+   - every Thursday at 19:00 Madrid time, 60 minutes;
+   - the page closes at 10 sign-ups, and you can add people up to 12;
+   - 4 weeks open, sign-ups close 2 hours before.
+
+**On the night:**
+1. Open the Jitsi link of that date. It's in your Google Calendar and in the editor.
+2. Sign in on Jitsi (Google is fine) so you're the host.
+3. Open breakout rooms from the participants panel.
+
+**Days off:** press **Cancel date** in the editor. Everyone who signed up gets an email, and the page stops offering that date.

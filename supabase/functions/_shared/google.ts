@@ -68,11 +68,13 @@ export async function busyTimes(token: string, calendars: string[], fromMs: numb
 export type EventInput = {
   requestId: string; summary: string; description: string; startMs: number; endMs: number;
   guest?: { email: string; name: string }; bookingId: string;
+  /** For events that use another video service (the speaking club on Jitsi): no Meet link, this address instead. */
+  location?: string;
 };
 
 /** Creates the event with a Google Meet link. Google is told NOT to email the guest: our own emails do that. */
 export async function createEvent(token: string, calendar: string, e: EventInput): Promise<{ id: string; meet: string | null; link: string | null }> {
-  let ev = await call(token, 'POST', `/calendars/${encodeURIComponent(calendar)}/events?conferenceDataVersion=1&sendUpdates=none`, {
+  let ev = await call(token, 'POST', `/calendars/${encodeURIComponent(calendar)}/events?conferenceDataVersion=${e.location ? 0 : 1}&sendUpdates=none`, {
     summary: e.summary,
     description: e.description,
     start: { dateTime: new Date(e.startMs).toISOString() },
@@ -81,7 +83,9 @@ export async function createEvent(token: string, calendar: string, e: EventInput
     guestsCanInviteOthers: false,
     guestsCanSeeOtherGuests: false,
     extendedProperties: { private: { booking_id: e.bookingId } },
-    conferenceData: { createRequest: { requestId: e.requestId, conferenceSolutionKey: { type: 'hangoutsMeet' } } },
+    ...(e.location
+      ? { location: e.location }
+      : { conferenceData: { createRequest: { requestId: e.requestId, conferenceSolutionKey: { type: 'hangoutsMeet' } } } }),
   });
   // Google usually adds the Meet link at once; if it's still being made, ask again a few times.
   for (let i = 0; i < 4 && !meetOf(ev) && ev.conferenceData?.createRequest?.status?.statusCode === 'pending'; i++) {

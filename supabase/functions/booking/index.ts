@@ -21,7 +21,8 @@ const BREVO_KEY = Deno.env.get('BREVO_API_KEY') ?? '';
 const FROM = { name: 'Español con Daniel', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@learnspanishwithdaniel.xyz' };
 const SITE = 'https://learnspanishwithdaniel.xyz';
 const APP = 'https://app.learnspanishwithdaniel.xyz';
-const SITE_ORIGINS = ['https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz', 'http://localhost:8765'];
+// localhost ports: previewing the site on Daniel's Mac (8775 when 8765 is already in use).
+const SITE_ORIGINS = ['https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz', 'http://localhost:8765', 'http://localhost:8775'];
 const APP_ORIGINS = ['https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 const ORIGINS = [...SITE_ORIGINS, ...APP_ORIGINS];
 
@@ -81,6 +82,8 @@ async function freeSlots(s: Settings, kind: Kind): Promise<number[]> {
   const dur = DURATION[kind] * MIN, buf = s.buffer_min * MIN;
 
   const busy = await busyTimes(await accessToken(admin), s.busy_calendars?.length ? s.busy_calendars : ['primary'], now, latest + DAY);
+  // Speaking-club evenings are busy too, even before anyone has signed up (so they're not in Google Calendar yet).
+  busy.push(...await clubBusy());
   // Our own bookings too (in case the calendar event is still being created).
   const { data: rows } = await admin.from('bookings').select('kind, starts_at, ends_at').eq('status', 'confirmed')
     .gte('ends_at', new Date(now - DAY).toISOString()).lte('starts_at', new Date(latest + DAY).toISOString());
@@ -279,11 +282,15 @@ Deno.serve(async (req) => {
       return reply(200, { meet: ev.meet, account: s.google_email, consultation_slots: slots.length });
     }
 
+    if (action.startsWith('club_')) return await club(action, req, body, reply, fromSite);
+
     return reply(400, { error: 'action' });
   } catch (err) {
     if (err instanceof NotConnected) return reply(503, { error: 'not_connected' });
     const msg = String((err as Error)?.message ?? err);
-    for (const code of ['taken', 'no_credit', 'already_booked', 'day_full', 'not_found']) if (msg.includes(code)) return reply(409, { error: code });
+    for (const code of ['taken', 'no_credit', 'already_booked', 'day_full', 'not_found', 'already_joined', 'full', 'session_cancelled']) {
+      if (msg.includes(code)) return reply(409, { error: code });
+    }
     console.error(msg);
     return reply(500, { error: 'server' });
   }
@@ -291,6 +298,7 @@ Deno.serve(async (req) => {
 
 // ---------- Reminders ----------
 async function remind() {
+  const clubSent = await remindClub();
   const now = Date.now();
   // Claim the due ones first, so two runs at once can't both send.
   const { data, error } = await admin.from('bookings').update({ reminder_sent_at: new Date().toISOString() })
@@ -300,7 +308,7 @@ async function remind() {
   if (error) throw new Error(error.message);
   let sent = 0;
   const due = (data ?? []) as Booking[];
-  if (!due.length) return { sent };
+  if (!due.length) return { sent, club: clubSent };
   const s = await settings();
   for (const b of due) {
     // Booked less than 3 hours ahead: the confirmation was the reminder.
@@ -308,7 +316,7 @@ async function remind() {
     await tell('reminder', b, s, {});
     sent++;
   }
-  return { sent };
+  return { sent, club: clubSent };
 }
 
 // ---------- Emails (Brevo) ----------
@@ -337,14 +345,17 @@ const shortDate = (ms: number, tz: string, ru: boolean) =>
 const gcal = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 function ics(b: Booking, method: 'PUBLISH' | 'CANCEL') {
+  return icsFile({ uid: b.id, sequence: b.sequence, start: b.starts_at, end: b.ends_at, method,
+    title: `Español con Daniel: ${kindName(b.kind, b.lang === 'ru')}`, url: b.meet_url, where: 'Google Meet' });
+}
+function icsFile(e: { uid: string; sequence: number; start: string; end: string; method: 'PUBLISH' | 'CANCEL'; title: string; url: string | null; where: string }) {
   const t = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
-  const title = `${b.lang === 'ru' ? 'Español con Daniel: ' : 'Español con Daniel: '}${kindName(b.kind, b.lang === 'ru')}`;
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Espanol con Daniel//Booking//EN', `METHOD:${method}`, 'BEGIN:VEVENT',
-    `UID:${b.id}@learnspanishwithdaniel.xyz`, `SEQUENCE:${b.sequence + (method === 'CANCEL' ? 1 : 0)}`, `DTSTAMP:${gcal(Date.now())}`,
-    `DTSTART:${gcal(Date.parse(b.starts_at))}`, `DTEND:${gcal(Date.parse(b.ends_at))}`, `SUMMARY:${t(title)}`,
-    ...(b.meet_url ? [`LOCATION:${t(b.meet_url)}`, `URL:${b.meet_url}`, `DESCRIPTION:${t('Google Meet: ' + b.meet_url)}`] : []),
-    `STATUS:${method === 'CANCEL' ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT', 'END:VCALENDAR', '',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Espanol con Daniel//Booking//EN', `METHOD:${e.method}`, 'BEGIN:VEVENT',
+    `UID:${e.uid}@learnspanishwithdaniel.xyz`, `SEQUENCE:${e.sequence + (e.method === 'CANCEL' ? 1 : 0)}`, `DTSTAMP:${gcal(Date.now())}`,
+    `DTSTART:${gcal(Date.parse(e.start))}`, `DTEND:${gcal(Date.parse(e.end))}`, `SUMMARY:${t(e.title)}`,
+    ...(e.url ? [`LOCATION:${t(e.url)}`, `URL:${e.url}`, `DESCRIPTION:${t(e.where + ': ' + e.url)}`] : []),
+    `STATUS:${e.method === 'CANCEL' ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT', 'END:VCALENDAR', '',
   ].join('\r\n');
 }
 
@@ -462,5 +473,306 @@ async function tell(what: What, b: Booking, s: Settings, extra: { eventLink?: st
       page(`<p>${head}.</p>${box(rows)}<p style="font-size:14px"><a href="${APP}/admin/">Open the editor</a></p>`));
   } catch (err) {
     console.error('email', String(err));   // an email problem never undoes the booking
+  }
+}
+
+// =====================================================================================================
+// Speaking club: a weekly group call on Jitsi Meet (Thursdays 19:00 Madrid time by default).
+// Actions (the club page on the website calls these; Daniel's editor calls the club_admin_* ones):
+//   club_sessions   → the coming dates with places left (no names). Daniel signed in: also the people.
+//   club_join       → { start, name, email, level?, note?, lang, tz, cta?, utm?, website (hidden, empty) }
+//   club_get        → { id, token } one sign-up, for the link in the email
+//   club_cancel     → { id, token } frees the place
+//   club_admin_add / club_admin_remove / club_admin_topic / club_admin_cancel_session / club_admin_reopen  (Daniel only)
+// =====================================================================================================
+type ClubSettings = {
+  active: boolean; weekday: number; start_time: string; time_zone: string; duration_min: number;
+  capacity: number; online_limit: number; weeks_ahead: number; close_hours: number; fixed_meet_url: string | null; default_level: string | null;
+};
+type ClubSession = {
+  id: string; starts_at: string; ends_at: string; status: 'scheduled' | 'cancelled'; meet_url: string; google_event_id: string | null; cancel_reason: string | null;
+  title_en: string | null; title_ru: string | null; about_en: string | null; about_ru: string | null; level: string | null;
+};
+type ClubSignup = {
+  id: string; session_id: string; status: 'confirmed' | 'cancelled'; source: string; user_id: string | null; name: string; email: string;
+  level: string | null; note: string | null; lang: 'en' | 'ru'; time_zone: string | null; cta: string | null; utm: Record<string, string> | null;
+  cancelled_by: string | null; created_at: string;
+};
+type Reply = (status: number, body: unknown) => Response;
+
+async function clubSettings(): Promise<ClubSettings> {
+  const { data, error } = await admin.from('club_settings').select('*').eq('id', true).single();
+  if (error || !data) throw new Error('club settings: ' + error?.message);
+  return data as ClubSettings;
+}
+
+/** The next weeks_ahead club dates (start times in ms), from the weekday, time and time zone in the settings. */
+function clubDates(c: ClubSettings, now = Date.now()): number[] {
+  const today = parts(now, c.time_zone), [h, m] = c.start_time.split(':').map(Number), out: number[] = [];
+  for (let i = 0; out.length < c.weeks_ahead && i < 7 * (c.weeks_ahead + 1); i++) {
+    const day = new Date(Date.UTC(today.y, today.m - 1, today.d + i));
+    if ((day.getUTCDay() || 7) !== c.weekday) continue;
+    const st = zonedToUtc(day.getUTCFullYear(), day.getUTCMonth() + 1, day.getUTCDate(), h, m, c.time_zone);
+    if (st > now) out.push(st);
+  }
+  return out;
+}
+const clubOpen = (c: ClubSettings, startMs: number) => Date.now() < startMs - c.close_hours * HOUR;
+
+/** Club evenings count as busy for one-to-one bookings (unless the club is off or that evening is cancelled). */
+async function clubBusy(): Promise<[number, number][]> {
+  try {
+    const c = await clubSettings();
+    if (!c.active) return [];
+    const dates = clubDates({ ...c, weeks_ahead: 10 });
+    const { data } = await admin.from('club_sessions').select('starts_at').eq('status', 'cancelled')
+      .in('starts_at', dates.map((t) => new Date(t).toISOString()));
+    const off = new Set((data ?? []).map((r) => Date.parse(r.starts_at)));
+    return dates.filter((t) => !off.has(t)).map((t) => [t, t + c.duration_min * MIN]);
+  } catch (_) {
+    return [];   // the club tables aren't set up yet (008 not run): nothing to block
+  }
+}
+
+const clubCode = (id: string) => sign('club:' + id);
+const clubLink = async (x: ClubSignup) => `${SITE}/speaking-club/?s=${x.id}&t=${await clubCode(x.id)}&lang=${x.lang}`;
+
+/** Puts the session in Daniel's Google Calendar once (with the Jitsi link), the first time someone signs up. */
+async function ensureClubEvent(sessionId: string) {
+  const { data: ses } = await admin.from('club_sessions').update({ google_event_id: 'pending' })
+    .eq('id', sessionId).eq('status', 'scheduled').is('google_event_id', null).select().maybeSingle();
+  if (!ses) return;   // already there, being made, or cancelled
+  try {
+    const s = await settings();
+    const ev = await createEvent(await accessToken(admin), s.event_calendar || 'primary', {
+      requestId: ses.id, bookingId: 'club:' + ses.id, startMs: Date.parse(ses.starts_at), endMs: Date.parse(ses.ends_at),
+      summary: 'Speaking club (Jitsi)', location: ses.meet_url,
+      description: `Speaking club on Jitsi Meet: ${ses.meet_url}\nSign in on Jitsi as the host to open breakout rooms.\nWho's coming: ${APP}/admin/#bookings`,
+    });
+    await admin.from('club_sessions').update({ google_event_id: ev.id }).eq('id', ses.id);
+  } catch (err) {
+    console.error('club event', String(err));
+    await admin.from('club_sessions').update({ google_event_id: null }).eq('id', ses.id);   // try again with the next sign-up
+  }
+}
+
+async function club(action: string, req: Request, body: Record<string, unknown>, reply: Reply, fromSite: boolean): Promise<Response> {
+  const c = await clubSettings();
+  const dur = c.duration_min * MIN;
+  const startOf = (v: unknown) => { const t = Date.parse(String(v ?? '')); return clubDates(c).includes(t) ? t : null; };
+
+  if (action === 'club_sessions') {
+    const me = await signedIn(req);
+    const isAdmin = !!me?.isAdmin;
+    const dates = clubDates(c);
+    const iso = dates.map((t) => new Date(t).toISOString());
+    const { data: rows } = await admin.from('club_sessions').select('*').in('starts_at', iso);
+    const sessions = (rows ?? []) as ClubSession[];
+    const ids = sessions.map((x) => x.id);
+    const { data: ups } = ids.length
+      ? await admin.from('club_signups').select('*').in('session_id', ids).eq('status', 'confirmed').order('created_at')
+      : { data: [] };
+    const signups = (ups ?? []) as ClubSignup[];
+    return reply(200, {
+      active: c.active, duration: c.duration_min, capacity: c.capacity, online_limit: c.online_limit, time_zone: c.time_zone,
+      sessions: (c.active || isAdmin ? dates : []).map((t) => {
+        const ses = sessions.find((x) => Date.parse(x.starts_at) === t);
+        const people = ses ? signups.filter((x) => x.session_id === ses.id) : [];
+        const taken = people.length, left = Math.max(0, c.online_limit - taken);
+        const status = ses?.status === 'cancelled' ? 'cancelled' : !clubOpen(c, t) ? 'closed' : left ? 'open' : 'full';
+        return {
+          starts_at: new Date(t).toISOString(), ends_at: new Date(t + dur).toISOString(), status, spots_left: status === 'open' ? left : 0,
+          title_en: ses?.title_en ?? null, title_ru: ses?.title_ru ?? null, about_en: ses?.about_en ?? null, about_ru: ses?.about_ru ?? null,
+          level: ses?.level || c.default_level || null,
+          ...(isAdmin ? {
+            taken, session_id: ses?.id ?? null, meet_url: ses?.meet_url ?? null, cancel_reason: ses?.cancel_reason ?? null, own_level: ses?.level ?? null,
+            people: people.map((x) => ({ id: x.id, name: x.name, email: x.email, level: x.level, note: x.note, lang: x.lang, source: x.source, cta: x.cta, utm: x.utm, created_at: x.created_at })),
+          } : {}),
+        };
+      }),
+    });
+  }
+
+  if (action === 'club_join' || action === 'club_admin_add') {
+    const byDaniel = action === 'club_admin_add';
+    const me = await signedIn(req);
+    if (byDaniel && !me?.isAdmin) return reply(403, { error: 'admin' });
+    if (!byDaniel && !c.active) return reply(409, { error: 'closed' });
+    if (body.website) return reply(400, { error: 'spam' });
+    const start = startOf(body.start);
+    if (start === null) return reply(400, { error: 'start' });
+    if (!byDaniel && !clubOpen(c, start)) return reply(409, { error: 'closed' });
+    // Signed-in students (not Daniel adding someone) can leave out their name and email.
+    const own = !byDaniel && me ? me : null;
+    const name = String(body.name ?? '').replace(/\s+/g, ' ').trim().slice(0, 100) || own?.name || String(own?.user.user_metadata?.full_name ?? '');
+    const email = (String(body.email ?? '').trim() || own?.user.email || '').toLowerCase().slice(0, 200);
+    if (!name) return reply(400, { error: 'name' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { error: 'email' });
+    const utm: Record<string, string> = {};
+    if (body.utm && typeof body.utm === 'object') {
+      for (const [k, v] of Object.entries(body.utm as Record<string, unknown>)) if (/^utm_\w{1,20}$/.test(k) && typeof v === 'string') utm[k] = v.slice(0, 100);
+    }
+    const { data, error } = await admin.rpc('join_club', {
+      p_start: new Date(start).toISOString(), p_end: new Date(start + dur).toISOString(), p_source: byDaniel ? 'daniel' : 'online',
+      p_user: own && own.user.email?.toLowerCase() === email ? own.user.id : null,
+      p_name: name, p_email: email, p_level: typeof body.level === 'string' ? body.level.toUpperCase() : null,
+      p_note: String(body.note ?? '').trim(), p_lang: body.lang === 'ru' ? 'ru' : 'en', p_tz: validTz(body.tz) ?? c.time_zone,
+      p_cta: typeof body.cta === 'string' ? body.cta : byDaniel ? 'editor' : null, p_utm: Object.keys(utm).length ? utm : null,
+    });
+    if (error) throw new Error(error.message);
+    const row = (data as { signup_id: string; session_id: string; taken: number }[])[0];
+    await ensureClubEvent(row.session_id);
+    const [{ data: x }, { data: ses }] = await Promise.all([
+      admin.from('club_signups').select('*').eq('id', row.signup_id).single(),
+      admin.from('club_sessions').select('*').eq('id', row.session_id).single(),
+    ]);
+    await tellClub('joined', x as ClubSignup, ses as ClubSession, c, { taken: row.taken, byDaniel });
+    return reply(200, {
+      signup: { id: x.id, name: x.name, starts_at: ses.starts_at, ends_at: ses.ends_at, meet_url: ses.meet_url },
+      spots_left: Math.max(0, c.online_limit - row.taken),
+    });
+  }
+
+  if (action === 'club_get' || action === 'club_cancel' || action === 'club_admin_remove') {
+    const id = String(body.id ?? '');
+    if (!/^[0-9a-f-]{36}$/i.test(id)) return reply(404, { error: 'not_found' });
+    let by: 'student' | 'daniel' | null = null;
+    if (action !== 'club_admin_remove' && typeof body.token === 'string' && same(body.token, await clubCode(id))) by = 'student';
+    else { const me = await signedIn(req); if (me?.isAdmin) by = 'daniel'; }
+    if (!by || (action === 'club_admin_remove' && by !== 'daniel')) return reply(404, { error: 'not_found' });
+    const { data: x } = await admin.from('club_signups').select('*').eq('id', id).maybeSingle();
+    if (!x) return reply(404, { error: 'not_found' });
+    const { data: ses } = await admin.from('club_sessions').select('*').eq('id', x.session_id).single();
+    const viewOf = (y: ClubSignup) => ({ id: y.id, name: y.name, status: ses.status === 'cancelled' ? 'cancelled' : y.status, starts_at: ses.starts_at, ends_at: ses.ends_at,
+      meet_url: y.status === 'confirmed' && ses.status === 'scheduled' ? ses.meet_url : null, cancel_reason: ses.cancel_reason });
+    if (action === 'club_get') return reply(200, { signup: viewOf(x) });
+    if (x.status !== 'confirmed') return reply(409, { error: 'cancelled' });
+    if (by === 'student' && Date.parse(ses.starts_at) <= Date.now()) return reply(409, { error: 'past' });
+    const { data: y, error } = await admin.rpc('leave_club', { p_signup: id, p_by: by });
+    if (error) throw new Error(error.message);
+    await tellClub(by === 'daniel' ? 'removed' : 'left', y as ClubSignup, ses as ClubSession, c, {});
+    return reply(200, { signup: viewOf(y as ClubSignup) });
+  }
+
+  if (action === 'club_admin_topic') {
+    const me = await signedIn(req);
+    if (!me?.isAdmin) return reply(403, { error: 'admin' });
+    const start = startOf(body.start);
+    if (start === null) return reply(400, { error: 'start' });
+    const txt = (k: string) => String(body[k] ?? '').replace(/\s+/g, ' ').trim();
+    const { error } = await admin.rpc('set_club_topic', {
+      p_start: new Date(start).toISOString(), p_end: new Date(start + dur).toISOString(),
+      p_title_en: txt('title_en'), p_title_ru: txt('title_ru'), p_about_en: txt('about_en'), p_about_ru: txt('about_ru'), p_level: txt('level'),
+    });
+    if (error) throw new Error(error.message);
+    return reply(200, { ok: true });
+  }
+
+  if (action === 'club_admin_cancel_session' || action === 'club_admin_reopen') {
+    const me = await signedIn(req);
+    if (!me?.isAdmin) return reply(403, { error: 'admin' });
+    const start = startOf(body.start);
+    if (start === null) return reply(400, { error: 'start' });
+    const at = new Date(start).toISOString();
+    if (action === 'club_admin_reopen') {
+      const { error } = await admin.rpc('reopen_club_session', { p_start: at });
+      if (error) throw new Error(error.message);
+      const { data: ses } = await admin.from('club_sessions').select('id').eq('starts_at', at).maybeSingle();
+      if (ses) await ensureClubEvent(ses.id);
+      return reply(200, { ok: true });
+    }
+    const reason = String(body.reason ?? '').trim().slice(0, 300);
+    const { data: people, error } = await admin.rpc('cancel_club_session', { p_start: at, p_end: new Date(start + dur).toISOString(), p_reason: reason || null });
+    if (error) throw new Error(error.message);
+    const { data: ses } = await admin.from('club_sessions').select('*').eq('starts_at', at).single();
+    if (ses.google_event_id && ses.google_event_id !== 'pending') {
+      try {
+        const s = await settings();
+        await deleteEvent(await accessToken(admin), s.event_calendar || 'primary', ses.google_event_id);
+      } catch (err) { console.error('club delete event', String(err)); }
+      await admin.from('club_sessions').update({ google_event_id: null }).eq('id', ses.id);
+    }
+    for (const x of (people ?? []) as ClubSignup[]) await tellClub('session_cancelled', x, ses as ClubSession, c, {});
+    return reply(200, { told: (people ?? []).length });
+  }
+
+  return reply(400, { error: 'action' });
+}
+
+async function remindClub() {
+  try {
+    const now = Date.now();
+    const { data: sessions } = await admin.from('club_sessions').select('*').eq('status', 'scheduled')
+      .gte('starts_at', new Date(now + 30 * MIN).toISOString()).lte('starts_at', new Date(now + REMIND_BEFORE).toISOString());
+    if (!sessions?.length) return 0;
+    const { data: due } = await admin.from('club_signups').update({ reminder_sent_at: new Date().toISOString() })
+      .in('session_id', sessions.map((x) => x.id)).eq('status', 'confirmed').is('reminder_sent_at', null).select();
+    if (!due?.length) return 0;
+    const c = await clubSettings();
+    let sent = 0;
+    for (const x of due as ClubSignup[]) {
+      const ses = sessions.find((y) => y.id === x.session_id) as ClubSession;
+      if (Date.parse(x.created_at) > Date.parse(ses.starts_at) - REMIND_BEFORE) continue;   // just signed up: the confirmation was enough
+      await tellClub('reminder', x, ses, c, {});
+      sent++;
+    }
+    return sent;
+  } catch (err) {
+    console.error('club reminders', String(err));
+    return 0;
+  }
+}
+
+type ClubWhat = 'joined' | 'reminder' | 'left' | 'removed' | 'session_cancelled';
+async function tellClub(what: ClubWhat, x: ClubSignup, ses: ClubSession, c: ClubSettings, extra: { taken?: number; byDaniel?: boolean }) {
+  try {
+    const ru = x.lang === 'ru', T = (en: string, r: string) => (ru ? r : en);
+    const tz = validTz(x.time_zone) ?? c.time_zone, start = Date.parse(ses.starts_at);
+    const first = esc(x.name.split(' ')[0]), title = T('Speaking club', 'Разговорный клуб');
+    const topic = (ru ? ses.title_ru || ses.title_en : ses.title_en || ses.title_ru) ?? '';
+    const link = await clubLink(x);
+    const details = box(`<b>${esc(when(start, tz, ru))}</b><br>${topic ? `${esc(topic)}<br>` : ''}${T(`${title} · ${c.duration_min} min · Jitsi Meet video call`, `${title} · ${c.duration_min} мин · видеозвонок в Jitsi Meet`)}${what !== 'left' && what !== 'removed' && what !== 'session_cancelled' ? `: <a href="${esc(ses.meet_url)}" style="color:#2F55D4">${esc(ses.meet_url.replace('https://', ''))}</a>` : ''}`);
+    const join = button(ses.meet_url, T('Join the club on Jitsi', 'Войти в клуб в Jitsi')) +
+      `<p style="color:#5C5E66;font-size:14px">${T('On a computer the link opens in your browser, nothing to install or sign up for. On a phone, install the free Jitsi Meet app first. We’ll practise in small groups, so have your camera and microphone ready.', 'На компьютере ссылка откроется в браузере — ничего устанавливать и регистрироваться не нужно. На телефоне сначала установи бесплатное приложение Jitsi Meet. Будем говорить в небольших группах, так что приготовь камеру и микрофон.')}</p>`;
+    const change = `<p style="font-size:14px;color:#5C5E66">${T('Can’t make it?', 'Не получается прийти?')} <a href="${esc(link)}" style="color:#2F55D4">${T('Cancel your place', 'Отменить запись')}</a> ${T('so someone else can join.', '— тогда место достанется кому-то ещё.')}</p>`;
+    const signoff = `<p>${T('See you there!', 'До встречи!')}<br>Daniel</p>`;
+    const file = { name: 'speaking-club.ics', text: icsFile({ uid: 'club-' + x.id, sequence: 0, start: ses.starts_at, end: ses.ends_at,
+      method: what === 'joined' || what === 'reminder' ? 'PUBLISH' : 'CANCEL', title: `Español con Daniel: ${title}`, url: ses.meet_url, where: 'Jitsi Meet' }) };
+    const again = `${SITE}/speaking-club/?lang=${x.lang}`;
+    const date = shortDate(start, tz, ru);
+
+    const mail: Record<ClubWhat, [string, string]> = {
+      joined: [T(`You’re in: speaking club, ${date}`, `Ты записан(а): разговорный клуб, ${date}`),
+        `<p>${T(`Hi ${first}! Your place at the speaking club is saved.`, `Привет, ${first}! Место в разговорном клубе за тобой.`)}</p>${details}${join}${change}${signoff}`],
+      reminder: [T(`Starting soon: speaking club at ${date}`, `Скоро начало: разговорный клуб, ${date}`),
+        `<p>${T(`Hi ${first}! A quick reminder: the speaking club starts soon.`, `Привет, ${first}! Напоминаю: скоро начнётся разговорный клуб.`)}</p>${details}${join}${change}${signoff}`],
+      left: [T(`Cancelled: speaking club, ${date}`, `Отменено: разговорный клуб, ${date}`),
+        `<p>${T(`Hi ${first}! Your place at the speaking club on ${esc(when(start, tz, ru))} is cancelled.`, `Привет, ${first}! Запись в разговорный клуб на ${esc(when(start, tz, ru))} отменена.`)}</p>${button(again, T('Pick another date', 'Выбрать другую дату'))}${signoff}`],
+      removed: [T(`Speaking club, ${date}: your place is cancelled`, `Разговорный клуб, ${date}: запись отменена`),
+        `<p>${T(`Hi ${first}! Daniel has cancelled your place at the speaking club on ${esc(when(start, tz, ru))}. If you think that’s a mistake, just reply to this email.`, `Привет, ${first}! Даниэль отменил твою запись в разговорный клуб на ${esc(when(start, tz, ru))}. Если это ошибка, просто ответь на это письмо.`)}</p>${button(again, T('Pick another date', 'Выбрать другую дату'))}${signoff}`],
+      session_cancelled: [T(`No speaking club on ${date}`, `Разговорного клуба ${date} не будет`),
+        `<p>${T(`Hi ${first}! Sorry: the speaking club on ${esc(when(start, tz, ru))} is cancelled.`, `Привет, ${first}! Извини: разговорный клуб ${esc(when(start, tz, ru))} отменяется.`)}${ses.cancel_reason ? ' ' + esc(ses.cancel_reason) : ''}</p>${button(again, T('Sign up for another week', 'Записаться на другую неделю'))}${signoff}`],
+    };
+    const [subject, inner] = mail[what];
+    await send({ email: x.email, name: x.name }, subject, page(inner), file);
+
+    // Daniel: people joining (unless he added them) and leaving on their own.
+    if (!((what === 'joined' && !extra.byDaniel) || what === 'left')) return;
+    const to = await danielEmail(await settings());
+    if (!to) return;
+    const dz = c.time_zone;
+    const { count } = await admin.from('club_signups').select('id', { count: 'exact', head: true }).eq('session_id', ses.id).eq('status', 'confirmed');
+    const head = what === 'joined' ? 'Joined the speaking club' : 'Left the speaking club';
+    const rows = [
+      `<b>${esc(when(start, dz, false))}</b> · now <b>${count ?? extra.taken ?? '?'} of ${c.capacity}</b> (the page closes at ${c.online_limit})`,
+      `${esc(x.name)} · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> · ${x.lang.toUpperCase()}${x.level ? ' · level ' + esc(x.level) : ''}`,
+      x.note ? `Note: ${esc(x.note)}` : '',
+      x.cta || x.utm ? `From: ${esc(x.cta ?? '')} ${esc(x.utm ? Object.entries(x.utm).map(([k, v]) => `${k}=${v}`).join(' ') : '')}` : '',
+      `Jitsi: <a href="${esc(ses.meet_url)}">${esc(ses.meet_url)}</a>`,
+    ].filter(Boolean).join('<br>');
+    await send({ email: to, name: 'Daniel' }, `${head}: ${x.name} · ${shortDate(start, dz, false)}`,
+      page(`<p>${head}.</p>${box(rows)}<p style="font-size:14px"><a href="${APP}/admin/#bookings">See who’s coming</a></p>`));
+  } catch (err) {
+    console.error('club email', String(err));
   }
 }

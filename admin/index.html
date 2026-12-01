@@ -588,6 +588,7 @@ async function bookings(){
       <p class="help" style="font-size:13.5px;margin-bottom:12px">${s.google_connected_at?`Connected: <b>${esc(s.google_email||'your Google account')}</b> since ${esc(new Date(s.google_connected_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}. Free times = your hours below minus anything busy in that calendar.`:'Not connected yet. Do the Google Cloud steps in SETUP.md (“Bookings”) first, then press Connect.'}</p>
       <div class="row-actions"><button class="btn ${s.google_connected_at?'line':'primary'}" id="g_connect">${s.google_connected_at?'Connect again':'Connect Google Calendar'}</button>
         ${s.google_connected_at?'<button class="btn line" id="g_test">Test</button>':''}<span class="saved" id="g_msg"></span></div></section>
+    <section class="card" id="club"><div class="spin" style="margin:20px auto"></div></section>
     <section class="card"><h3 style="margin-bottom:12px">Upcoming (${upcoming.length})</h3>${table(upcoming,'Nothing booked yet.')}
       ${past.length?`<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Past 30 days and cancelled (${past.length})</summary><div style="margin-top:10px">${table(past,'')}</div></details>`:''}
       <p class="err" id="b_err" style="margin-top:10px"></p></section>
@@ -628,6 +629,7 @@ async function bookings(){
     b.disabled=true;
     try{await fn('booking',{action:'cancel',id:x.id});bookings()}catch(err){b.disabled=false;document.getElementById('b_err').textContent=fnError(err)}});
 
+  clubCard();
   document.getElementById('bs').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('bs_msg');
     const v=id=>document.getElementById(id).value.trim();
     try{
@@ -644,6 +646,85 @@ async function bookings(){
       const {error}=await sb.from('booking_settings').update(row).eq('id',true);
       msg('bs_msg',error);
     }catch(err){m.className='saved err';m.textContent=err.message}};
+}
+/* ---------- speaking club: weekly group call on Jitsi (dates, who's coming, rules) ----------
+   Dates and people come from the booking function (it works out the coming Thursdays);
+   the rules are saved straight to club_settings. */
+async function clubCard(){
+  const el=document.getElementById('club');if(!el)return;
+  const [st,list]=await Promise.all([sb.from('club_settings').select('*').eq('id',true).maybeSingle(),fn('booking',{action:'club_sessions'}).catch(e=>({error:e}))]);
+  if(st.error||!st.data){el.innerHTML=`<h3>Speaking club</h3><p class="help" style="font-size:13.5px;margin-top:6px">Not set up yet. Run <b>supabase/012_speaking_club.sql</b> in Supabase’s SQL Editor.</p>`;return}
+  const c=st.data,tz=c.time_zone;
+  const when=d=>new Date(d).toLocaleString('en-GB',{timeZone:tz,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const LBL={open:['Open','#0F766E','#E1F4EF'],full:['Full online','#9A3412','#FDEBDD'],closed:['Sign-ups closed','#5C5E66','#F6F6F3'],cancelled:['Cancelled','#B42318','#FDECEA']};
+  const sess=list.error?null:list.sessions;
+  const person=p=>`<div class="buy" style="font-size:13px"><b>${esc(p.name)}</b><span class="src">${esc(p.email)} · ${esc((p.lang||'').toUpperCase())}${p.level?' · '+esc(p.level):''}${p.source==='daniel'?' · added by you':''}</span>${p.note?`<span class="src">“${esc(p.note)}”</span>`:''}<button data-cremove="${p.id}" title="Remove from this date">Remove</button></div>`;
+  const topicBox=x=>`<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)">${x.title_en||x.title_ru?'Edit topic & level':'+ Topic & level'}</summary>
+    <div data-ctopic="${x.starts_at}" style="display:grid;gap:6px;margin-top:6px;max-width:320px">
+      <input type="text" data-f="title_en" placeholder="Topic in English, e.g. Work" value="${esc(x.title_en||'')}" style="padding:6px 8px;font-size:13px">
+      <input type="text" data-f="title_ru" placeholder="Тема по-русски, напр. Работа" value="${esc(x.title_ru||'')}" style="padding:6px 8px;font-size:13px">
+      <input type="text" data-f="about_en" placeholder="One line in English: what we’ll talk about" value="${esc(x.about_en||'')}" style="padding:6px 8px;font-size:13px">
+      <input type="text" data-f="about_ru" placeholder="Одна строка по-русски: о чём поговорим" value="${esc(x.about_ru||'')}" style="padding:6px 8px;font-size:13px">
+      <input type="text" data-f="level" placeholder="Level, e.g. B1+ (empty = ${esc(c.default_level||'none')})" value="${esc(x.own_level||'')}" style="padding:6px 8px;font-size:13px">
+      <div><button class="btn line" data-ctopicgo style="min-height:30px;font-size:13px">Save topic</button></div></div></details>`;
+  const dateRow=x=>{const [l,fg,bg]=LBL[x.status];return `<tr><td><b>${esc(when(x.starts_at))}</b><br><span class="badge" style="color:${fg};background:${bg}">${l}</span>${x.level?` <span class="badge">${esc(x.level)}</span>`:''}${x.cancel_reason?`<br><span class="help">${esc(x.cancel_reason)}</span>`:''}
+      ${x.title_en||x.title_ru?`<br><span style="font-size:13px">${esc(x.title_en||'')}${x.title_en&&x.title_ru?' / ':''}${esc(x.title_ru||'')}</span>`:'<br><span class="help">No topic yet</span>'}${topicBox(x)}</td>
+    <td><b>${x.taken} / ${c.capacity}</b><br><span class="help">page closes at ${c.online_limit}</span></td>
+    <td>${(x.people||[]).map(person).join('')||'<span class="help">Nobody yet.</span>'}
+      ${x.status!=='cancelled'&&x.taken<c.capacity?`<details style="margin-top:6px"><summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--accent)">+ Add someone</summary>
+        <div class="addenr" style="margin-top:6px" data-cadd="${x.starts_at}"><input type="text" placeholder="Name" data-f="name" style="width:140px;padding:6px 8px;font-size:13px"><input type="text" placeholder="Email" data-f="email" style="width:180px;padding:6px 8px;font-size:13px">
+          <select data-f="lang"><option value="ru">RU</option><option value="en">EN</option></select><select data-f="level"><option value="">Level?</option>${['A1','A2','B1','B2','C1'].map(v=>`<option>${v}</option>`).join('')}</select><button class="btn line" data-caddgo>Add</button></div>
+        <p class="help">They get the confirmation email with the Jitsi link. You can go up to ${c.capacity}.</p></details>`:''}</td>
+    <td>${x.meet_url&&x.status!=='cancelled'?`<a href="${esc(x.meet_url)}" target="_blank" rel="noopener">Jitsi room</a>`:''}</td>
+    <td>${x.status==='cancelled'?`<button class="btn line" data-creopen="${x.starts_at}" style="min-height:30px;font-size:13px">Reopen</button>`:`<button class="btn danger" data-ccancel="${x.starts_at}" style="min-height:30px;font-size:13px">Cancel date</button>`}</td></tr>`};
+  const n=(k,label,min,max,help)=>`<div class="field"><label for="cs_${k}">${label}</label><input type="number" id="cs_${k}" min="${min}" max="${max}" value="${esc(c[k])}">${help?`<p class="help">${help}</p>`:''}</div>`;
+  el.innerHTML=`<h3 style="margin-bottom:6px">Speaking club</h3>
+    <p class="help" style="font-size:13.5px;margin-bottom:12px">A group call on Jitsi Meet every ${WD[c.weekday-1]} at ${esc(c.start_time)} (${esc(tz)}), ${c.duration_min} min. People sign up on <a href="https://learnspanishwithdaniel.xyz/speaking-club/" target="_blank" rel="noopener">the website’s club page</a>; it stops taking sign-ups at <b>${c.online_limit}</b>, and you can add people here up to <b>${c.capacity}</b>. Each date is in your Google Calendar from the first sign-up, and one-to-one bookings can’t take that time. <b>On the night:</b> open the Jitsi room and sign in there (Google is fine) so you’re the host and can open breakout rooms.</p>
+    ${sess?(sess.length?`<table><thead><tr><th>When (${esc(tz)})</th><th>Places</th><th>Who’s coming</th><th></th><th></th></tr></thead><tbody>${sess.map(dateRow).join('')}</tbody></table>`:'<p class="help">The club is switched off, so no dates are open.</p>'):`<p class="err">${esc(fnError(list.error))}</p>`}
+    <p class="err" id="c_err" style="margin-top:8px"></p>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Club rules</summary><form id="cs" style="margin-top:12px">
+      <label class="check" style="margin-bottom:12px"><input type="checkbox" id="cs_active"${c.active?' checked':''}> Club is on (the page shows the coming dates)</label>
+      <div class="grid2">
+        <div class="field"><label for="cs_weekday">Day</label><select id="cs_weekday">${WD.map((d,i)=>`<option value="${i+1}"${c.weekday===i+1?' selected':''}>${d}</option>`).join('')}</select></div>
+        <div class="field"><label for="cs_start_time">Start time (your time zone)</label><input type="text" id="cs_start_time" value="${esc(c.start_time)}" placeholder="19:00"></div>
+        <div class="field"><label for="cs_time_zone">Time zone</label><input type="text" id="cs_time_zone" value="${esc(c.time_zone)}" list="tzs"></div>
+        ${n('duration_min','Length (minutes)',15,240,'')}
+        ${n('online_limit','Sign-ups on the page stop at',0,100,'')}
+        ${n('capacity','Most people in total (with the ones you add)',1,100,'')}
+        ${n('weeks_ahead','How many weeks are open',1,12,'')}
+        ${n('close_hours','Sign-ups close … hours before',0,72,'')}
+      </div>
+      <div class="field"><label for="cs_default_level">Level shown on dates without their own (optional)</label><input type="text" id="cs_default_level" value="${esc(c.default_level||'')}" placeholder="e.g. A2–B1. Empty = no level shown"></div>
+      <div class="field"><label for="cs_fixed_meet_url">The same video link every week (optional)</label><input type="text" id="cs_fixed_meet_url" value="${esc(c.fixed_meet_url||'')}" placeholder="Empty = a new private Jitsi room for each date"><p class="help">Only affects dates that nobody has signed up for yet.</p></div>
+      <div class="row-actions"><button class="btn primary">Save club rules</button><span class="saved" id="cs_msg"></span></div></form></details>`;
+  const err=t=>{document.getElementById('c_err').textContent=t};
+  el.querySelectorAll('[data-cremove]').forEach(b=>b.onclick=async()=>{
+    if(!await ask('Remove this person from that date? They get an email saying their place is cancelled.','Remove','Keep'))return;
+    b.disabled=true;try{await fn('booking',{action:'club_admin_remove',id:b.dataset.cremove});clubCard()}catch(e){b.disabled=false;err(fnError(e))}});
+  el.querySelectorAll('[data-caddgo]').forEach(b=>b.onclick=async()=>{const box=b.closest('[data-cadd]'),f=k=>box.querySelector(`[data-f="${k}"]`).value.trim();
+    b.disabled=true;try{await fn('booking',{action:'club_admin_add',start:box.dataset.cadd,name:f('name'),email:f('email'),lang:f('lang'),level:f('level')});clubCard()}
+    catch(e){b.disabled=false;err({already_joined:'That email is already on this date.',full:`This date already has ${c.capacity} people.`,name:'Write their name.',email:'Check the email address.',start:'That date isn’t open any more.'}[e.message]||fnError(e))}});
+  el.querySelectorAll('[data-ctopicgo]').forEach(b=>b.onclick=async()=>{const box=b.closest('[data-ctopic]'),f=k=>box.querySelector(`[data-f="${k}"]`).value.trim();
+    b.disabled=true;try{await fn('booking',{action:'club_admin_topic',start:box.dataset.ctopic,title_en:f('title_en'),title_ru:f('title_ru'),about_en:f('about_en'),about_ru:f('about_ru'),level:f('level')});clubCard()}
+    catch(e){b.disabled=false;err(fnError(e))}});
+  el.querySelectorAll('[data-ccancel]').forEach(b=>b.onclick=async()=>{const x=sess.find(y=>y.starts_at===b.dataset.ccancel);
+    if(!await ask(`Cancel the speaking club on ${when(x.starts_at)}? ${x.taken?`All ${x.taken} people get an email saying it’s cancelled.`:'Nobody has signed up yet.'} The page won’t offer this date.`,'Cancel the date','Keep it'))return;
+    b.disabled=true;try{await fn('booking',{action:'club_admin_cancel_session',start:x.starts_at});clubCard()}catch(e){b.disabled=false;err(fnError(e))}});
+  el.querySelectorAll('[data-creopen]').forEach(b=>b.onclick=async()=>{
+    if(!await ask('Open this date again? People who were told it’s cancelled need to sign up again.','Reopen','Cancel'))return;
+    b.disabled=true;try{await fn('booking',{action:'club_admin_reopen',start:b.dataset.creopen});clubCard()}catch(e){b.disabled=false;err(fnError(e))}});
+  document.getElementById('cs').onsubmit=async e=>{e.preventDefault();const m=document.getElementById('cs_msg'),v=id=>document.getElementById(id).value.trim();
+    try{
+      const zone=v('cs_time_zone');try{new Intl.DateTimeFormat('en',{timeZone:zone})}catch(_){throw new Error(`“${zone}” isn’t a time zone, e.g. Europe/Madrid.`)}
+      const t=v('cs_start_time').replace('.',':').replace(/^(\d):/,'0$1:');if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t))throw new Error('Start time should look like 19:00.');
+      const row={active:document.getElementById('cs_active').checked,weekday:+v('cs_weekday'),start_time:t,time_zone:zone,duration_min:+v('cs_duration_min'),
+        online_limit:+v('cs_online_limit'),capacity:+v('cs_capacity'),weeks_ahead:+v('cs_weeks_ahead'),close_hours:+v('cs_close_hours'),
+        fixed_meet_url:v('cs_fixed_meet_url')||null,default_level:v('cs_default_level')||null,updated_at:new Date().toISOString()};
+      if(row.online_limit>row.capacity)throw new Error('“Sign-ups on the page stop at” can’t be more than the total.');
+      if(row.fixed_meet_url&&!/^https:\/\//.test(row.fixed_meet_url))throw new Error('The link should start with https://');
+      const {error}=await sb.from('club_settings').update(row).eq('id',true);
+      if(error)throw error;msg('cs_msg',null);setTimeout(clubCard,800);
+    }catch(err2){m.className='saved err';m.textContent=err2.message}};
 }
 </script>
 </body></html>
