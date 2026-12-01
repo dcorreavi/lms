@@ -675,7 +675,7 @@ async function clubCard(){
         <div class="addenr" style="margin-top:6px" data-cadd="${x.starts_at}"><input type="text" placeholder="Name" data-f="name" style="width:140px;padding:6px 8px;font-size:13px"><input type="text" placeholder="Email" data-f="email" style="width:180px;padding:6px 8px;font-size:13px">
           <select data-f="lang"><option value="ru">RU</option><option value="en">EN</option></select><select data-f="level"><option value="">Level?</option>${['A1','A2','B1','B2','C1'].map(v=>`<option>${v}</option>`).join('')}</select><button class="btn line" data-caddgo>Add</button></div>
         <p class="help">They get the confirmation email with the Jitsi link. You can go up to ${c.capacity}.</p></details>`:''}</td>
-    <td>${x.meet_url&&x.status!=='cancelled'?`<a href="${esc(x.meet_url)}" target="_blank" rel="noopener">Jitsi room</a>`:''}</td>
+    <td>${x.status==='cancelled'?'':x.meet_url?`<a href="${esc(x.meet_url)}" target="_blank" rel="noopener">Jitsi room</a>`:'<span class="help">The room link is made at the first sign-up (or when you set the topic).</span>'}</td>
     <td>${x.status==='cancelled'?`<button class="btn line" data-creopen="${x.starts_at}" style="min-height:30px;font-size:13px">Reopen</button>`:`<button class="btn danger" data-ccancel="${x.starts_at}" style="min-height:30px;font-size:13px">Cancel date</button>`}</td></tr>`};
   const n=(k,label,min,max,help)=>`<div class="field"><label for="cs_${k}">${label}</label><input type="number" id="cs_${k}" min="${min}" max="${max}" value="${esc(c[k])}">${help?`<p class="help">${help}</p>`:''}</div>`;
   el.innerHTML=`<h3 style="margin-bottom:6px">Speaking club</h3>
