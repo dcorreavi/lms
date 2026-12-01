@@ -163,11 +163,10 @@ $$;
 create or replace function public.cancel_club_session(p_start timestamptz, p_end timestamptz, p_reason text)
 returns setof public.club_signups
 language plpgsql security definer set search_path = '' as $$
-declare s public.club_settings; sid uuid;
+declare sid uuid;
 begin
-  select * into s from public.club_settings where id;
   insert into public.club_sessions (starts_at, ends_at, meet_url, status, cancel_reason)
-  values (p_start, p_end, coalesce(nullif(s.fixed_meet_url, ''), 'https://meet.jit.si/'), 'cancelled', left(p_reason, 300))
+  values (p_start, p_end, public.club_room_url(p_start), 'cancelled', left(p_reason, 300))
   on conflict (starts_at) do update set status = 'cancelled', cancel_reason = left(p_reason, 300);
   select id into sid from public.club_sessions where starts_at = p_start;
   return query
@@ -193,7 +192,11 @@ $$;
 create or replace function public.reopen_club_session(p_start timestamptz)
 returns void
 language sql security definer set search_path = '' as $$
-  update public.club_sessions set status = 'scheduled', cancel_reason = null where starts_at = p_start;
+  -- A date cancelled before anyone signed up may still carry an empty room link (from before 2 Dec 2026): give it a real room.
+  update public.club_sessions
+     set status = 'scheduled', cancel_reason = null,
+         meet_url = case when meet_url ~ '^https://meet\.jit\.si/?$' then public.club_room_url(starts_at) else meet_url end
+   where starts_at = p_start;
 $$;
 
 revoke all on function public.join_club(timestamptz, timestamptz, text, uuid, text, text, text, text, text, text, text, jsonb) from public, anon, authenticated;
