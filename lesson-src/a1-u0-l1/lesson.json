@@ -1,0 +1,577 @@
+{
+  "lesson": {
+    "slug": "a1-u0-l1",
+    "lesson_id": "00000000-0000-4000-8000-000000001011",
+    "unit_id": "00000000-0000-4000-8000-000000000101",
+    "level": "A1",
+    "title": "Hola, buenos días",
+    "title_en": "Hello, good morning",
+    "title_ru": "Привет, доброе утро",
+    "goal": "Greet people at the right time of day, choose tú or usted, and say goodbye.",
+    "goal_en": "Greet people at the right time of day, choose tú or usted, and say goodbye.",
+    "goal_ru": "Здороваться в нужное время дня, выбирать tú или usted и прощаться.",
+    "target": "Greetings by time of day (buenos días / buenas tardes / buenas noches), tú vs usted, and goodbyes (hasta luego / hasta mañana / adiós) + the chunks hola, ¿qué tal?, ¿cómo estás?, ¿cómo está usted?, muy bien, gracias.",
+    "variety": "Spain (Madrid). Peninsular voices; LatAm notes on the rule card.",
+    "is_free": true,
+    "replaces": []
+  },
+  "characters": {
+    "Elena": {
+      "voice": "RgXx32WYOGrd7gFNifSf",
+      "look": "Elena, a Spanish woman of 29, olive skin, dark brown hair in a low ponytail, small silver hoop earrings, a rust-red wool coat over a cream turtleneck, dark trousers and a black leather shoulder bag"
+    },
+    "Javier": {
+      "voice": "ZmOvXLYy49UISWCUznMW",
+      "look": "Javier, a Spanish man of 34, light olive skin, short dark hair, light stubble, a white shirt with the sleeves rolled up and a dark green canvas apron"
+    },
+    "Carmen": {
+      "voice": "RgXx32WYOGrd7gFNifSf",
+      "look": "Carmen, a Spanish baker of 62, grey hair in a low bun, warm lined face, a white apron over a blue cardigan"
+    },
+    "Pablo": {
+      "voice": "ZmOvXLYy49UISWCUznMW",
+      "look": "Pablo, a Spanish colleague of 31, short curly dark hair, thin round glasses, a navy blue jumper over a white shirt"
+    }
+  },
+  "activities": [
+    {
+      "id": "00000000-0000-4000-8000-000000010111",
+      "position": 1,
+      "stage": "present",
+      "type": "pictures",
+      "title": "Un día en Madrid",
+      "minutes": 6,
+      "_voice": "Elena",
+      "_reference": 1,
+      "content": {
+        "instructions": {
+          "en": "Elena is spending a day in Madrid. Tap each picture to hear how she greets people. Notice when she is formal and when she is informal.",
+          "ru": "Елена проводит день в Мадриде. Нажми на каждую картинку и послушай, как она здоровается. Обрати внимание, когда она говорит формально, а когда неформально."
+        },
+        "cards": [
+          {
+            "es": "Buenos días. [¿Qué tal?]",
+            "en": "Good morning. How are you?",
+            "ru": "Доброе утро. Как дела?",
+            "img": "/media/lessons/a1-u0-l1/pic-1.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-1.mp3",
+            "_prompt": "Elena greeting Javier at a Madrid café counter in the morning"
+          },
+          {
+            "es": "Buenos días. [¿Cómo está usted?]",
+            "en": "Good morning. How are you? (formal)",
+            "ru": "Доброе утро. Как вы поживаете?",
+            "img": "/media/lessons/a1-u0-l1/pic-2.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-2.mp3",
+            "_prompt": "Elena greeting Carmen, an older baker, in a Madrid panadería"
+          },
+          {
+            "es": "[Buenas tardes]. ¿Qué tal?",
+            "en": "Good afternoon. How are you?",
+            "ru": "Добрый день. Как дела?",
+            "img": "/media/lessons/a1-u0-l1/pic-3.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-3.mp3",
+            "_prompt": "Elena greeting Pablo in a Madrid office in the afternoon"
+          },
+          {
+            "es": "Hola. [¿Cómo estás?]",
+            "en": "Hi. How are you?",
+            "ru": "Привет. Как дела?",
+            "img": "/media/lessons/a1-u0-l1/pic-4.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-4.mp3",
+            "_prompt": "Elena meeting Marta on a Madrid metro platform in the early evening"
+          },
+          {
+            "es": "[Buenas noches.] [Hasta luego.]",
+            "en": "Good evening. See you later.",
+            "ru": "Добрый вечер. До скорого.",
+            "img": "/media/lessons/a1-u0-l1/pic-5.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-5.mp3",
+            "_prompt": "Elena and Marta saying goodbye in El Retiro park at night"
+          },
+          {
+            "es": "[Buenas noches.] [Hasta mañana.]",
+            "en": "Good evening. See you tomorrow.",
+            "ru": "Добрый вечер. До завтра.",
+            "img": "/media/lessons/a1-u0-l1/pic-6.webp",
+            "audio": "/media/lessons/a1-u0-l1/pic-6.mp3",
+            "_prompt": "Elena saying goodbye to Señora Ana at a Spanish supermarket checkout at night"
+          }
+        ],
+        "notes": "Live: cover the captions. Show the six pictures in order and ask only two things: ¿Es por la mañana, por la tarde o por la noche? ¿Es formal o informal? Then play. Café and metro are informal; panadería is formal (Carmen is older); park is a goodbye between friends; supermarket is a formal goodbye to a neighbour. Drill the silent h: /ˈola/, /ˈasta/. Contrast buenos días (masculine) with buenas tardes/noches (feminine). Russian speakers: keep the unstressed vowels clean, buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in tardes."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010112",
+      "position": 2,
+      "stage": "present",
+      "type": "dialogue",
+      "title": "En el café",
+      "minutes": 5,
+      "content": {
+        "instructions": {
+          "en": "It's 8:30 in the morning at a café in Madrid. Elena greets Javier and orders breakfast. Listen once, then read.",
+          "ru": "8:30 утра, кафе в Мадриде. Елена здоровается с Хавьером и заказывает завтрак. Сначала послушай, потом прочитай."
+        },
+        "img": "/media/lessons/a1-u0-l1/scene.webp",
+        "gist_q": {
+          "en": "What does Elena order?",
+          "ru": "Что заказывает Елена?"
+        },
+        "gist_opts": {
+          "en": "A coffee and a croissant | A tea and a cake | Only a coffee",
+          "ru": "Кофе и круассан | Чай и пирожное | Только кофе"
+        },
+        "gist_answer": 0,
+        "lines": [
+          {
+            "who": "Javier",
+            "es": "¡[Buenos días]! [¿Qué tal?]",
+            "en": "Good morning! How are you?",
+            "ru": "Доброе утро! Как дела?",
+            "audio": "/media/lessons/a1-u0-l1/dlg-1.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "[Buenos días]. [Muy bien], gracias. [¿Y usted?]",
+            "en": "Good morning. Very well, thanks. And you? (formal)",
+            "ru": "Доброе утро. Очень хорошо, спасибо. А вы?",
+            "audio": "/media/lessons/a1-u0-l1/dlg-2.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "Bien, gracias. ¿Un café con leche?",
+            "en": "Fine, thanks. A latte?",
+            "ru": "Хорошо, спасибо. Кофе с молоком?",
+            "audio": "/media/lessons/a1-u0-l1/dlg-3.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "Sí, por favor. Y un croissant.",
+            "en": "Yes, please. And a croissant.",
+            "ru": "Да, пожалуйста. И круассан.",
+            "audio": "/media/lessons/a1-u0-l1/dlg-4.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "Marchando.",
+            "en": "Coming right up.",
+            "ru": "Сейчас будет.",
+            "audio": "/media/lessons/a1-u0-l1/dlg-5.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "Gracias. ¡[Hasta luego]!",
+            "en": "Thanks. See you later!",
+            "ru": "Спасибо. До скорого!",
+            "audio": "/media/lessons/a1-u0-l1/dlg-6.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "¡[Adiós]! Buen día.",
+            "en": "Bye! Have a good day.",
+            "ru": "Пока! Хорошего дня.",
+            "audio": "/media/lessons/a1-u0-l1/dlg-7.mp3"
+          }
+        ],
+        "notice": {
+          "en": "Find the 7 greetings and polite chunks. Tap them.",
+          "ru": "Найди 7 слов и фраз, которыми мы здороваемся, спрашиваем о делах и прощаемся. Нажимай на них."
+        },
+        "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out that Javier says ¿Qué tal? (informal) and Elena answers ¿Y usted? (formal): the register is mixed because she is being polite to a stranger. Chunks: marchando = coming right up; buen día is common in Spain. Do not explain the whole paradigm yet; the discover activity does that."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010113",
+      "position": 3,
+      "stage": "present",
+      "type": "discover",
+      "title": "How greetings work",
+      "minutes": 5,
+      "content": {
+        "instructions": {
+          "en": "Look at the greetings from the café and work out the rule: time of day, tú or usted, and how to say goodbye.",
+          "ru": "Посмотри на приветствия из кафе и выведи правило: время дня, tú или usted и как прощаться."
+        },
+        "examples": [
+          "¡[Buenos días]! [¿Qué tal?]",
+          "[Buenos días]. [Muy bien], gracias. [¿Y usted?]",
+          "[Buenas tardes], Pablo. ¿Qué tal?",
+          "[Buenas noches]. [Hasta luego].",
+          "[Adiós]. [Hasta mañana]."
+        ],
+        "questions": [
+          {
+            "q_en": "It's 9:00 in the morning. Which greeting do you use?",
+            "q_ru": "9:00 утра. Какое приветствие ты используешь?",
+            "options": [
+              "Buenos días",
+              "Buenas tardes",
+              "Buenas noches"
+            ],
+            "answer": 0,
+            "why_en": "Buenos días is the morning greeting, roughly until lunch. In Spain it often lasts until 14:00.",
+            "why_ru": "Buenos días — утреннее приветствие, примерно до обеда. В Испании его часто говорят до 14:00."
+          },
+          {
+            "q_en": "It's 21:00. Which greeting do you use?",
+            "q_ru": "21:00. Какое приветствие ты используешь?",
+            "options": [
+              "Buenos días",
+              "Buenas tardes",
+              "Buenas noches"
+            ],
+            "answer": 2,
+            "why_en": "Buenas noches works as both a greeting and a goodbye at night.",
+            "why_ru": "Buenas noches работает и как приветствие, и как прощание вечером и ночью."
+          },
+          {
+            "q_en": "Elena says «¿Y usted?» to Javier. Why?",
+            "q_ru": "Елена говорит Хавьеру «¿Y usted?». Почему?",
+            "options": [
+              "She is informal",
+              "She is formal",
+              "She is saying goodbye"
+            ],
+            "answer": 1,
+            "why_en": "Usted is the formal ‘you’. Use it with strangers, older people, and in formal situations. Tú is for friends, colleagues and people your age.",
+            "why_ru": "Usted — формальное «вы». Используй его с незнакомыми, старшими и в формальных ситуациях. Tú — для друзей, коллег и ровесников."
+          },
+          {
+            "q_en": "Which word is more final?",
+            "q_ru": "Какое слово более окончательное?",
+            "options": [
+              "Hasta luego",
+              "Adiós",
+              "Buenas"
+            ],
+            "answer": 1,
+            "why_en": "Hasta luego = see you later; adiós is a fuller goodbye. Hasta mañana = see you tomorrow.",
+            "why_ru": "Hasta luego — до скорого; adiós — более полное прощание. Hasta mañana — до завтра."
+          },
+          {
+            "q_en": "Why «buenos días» and not «buenas días»?",
+            "q_ru": "Почему «buenos días», а не «buenas días»?",
+            "options": [
+              "Días is masculine plural",
+              "Días is feminine plural",
+              "It is an exception"
+            ],
+            "answer": 0,
+            "why_en": "Días is masculine plural, so buenos. Tardes and noches are feminine plural, so buenas. Russian speakers: this is not the Russian gender system; learn the chunk as a pair.",
+            "why_ru": "Días — мужской род, множественное число, поэтому buenos. Tardes и noches — женский род, поэтому buenas. Не переноси русскую систему родов: учи фразу целиком."
+          }
+        ],
+        "rule": {
+          "en": "Greet by the clock: Buenos días (morning) · Buenas tardes (afternoon) · Buenas noches (evening/night).\n\nChoose your ‘you’: tú for friends, colleagues and people your age; usted for strangers, older people and formal situations.\n\nSay goodbye: Hasta luego · Hasta mañana · Adiós. At night, Buenas noches can do both jobs.",
+          "ru": "Здоровайся по времени: Buenos días (утро) · Buenas tardes (день) · Buenas noches (вечер/ночь).\n\nВыбирай «ты»: tú — для друзей, коллег и ровесников; usted — для незнакомых, старших и формальных ситуаций.\n\nПрощайся: Hasta luego · Hasta mañana · Adiós. Вечером Buenas noches может быть и приветствием, и прощанием."
+        },
+        "table": [
+          " | Mañana | Tarde | Noche",
+          "Saludar | Buenos días | Buenas tardes | Buenas noches",
+          "Despedirse | Hasta luego | Hasta luego | Adiós / Buenas noches"
+        ],
+        "table_note": {
+          "en": "In Spain, «buenas» on its own is very common at any time. In Latin America, «buenas» is also common; usted is used more widely in some countries. The course uses Spain as the core and adds Latin American notes.",
+          "ru": "В Испании очень часто говорят просто «buenas» в любое время. В Латинской Америке «buenas» тоже распространено, а usted в некоторых странах используют шире. В курсе основа — Испания, а региональные варианты даются примечаниями."
+        },
+        "notes": "Ask each question before revealing. Concept-check: ¿A las 15:00, buenos días o buenas tardes? (Buenas tardes.) ¿A un amigo, tú o usted? (Tú.) ¿Y a una señora de 70 años? (Usted.) Point out the gender pair buenos días / buenas tardes·noches. Russian speakers often default to one form; make them choose. English speakers: don't translate ‘good morning’ word for word; the chunk is fixed."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010114",
+      "position": 4,
+      "stage": "present",
+      "type": "explain",
+      "title": "Sound check: la h y las vocales",
+      "minutes": 3,
+      "content": {
+        "body": {
+          "en": "Spanish h is always silent: hola = «ola», hasta = «asta». Keep the five vowels short and pure: a e i o u. In buenos días, say DÍ-as, two clear syllables — not «dyas».\n\nRussian speakers: don't reduce the unstressed o/e; say BUE-nos DÍ-as with clean vowels. English speakers: don't aspirate the t in tardes or the p in por favor; Spanish p/t/k have no puff of air. Listen to the café audio again and copy the melody.",
+          "ru": "Испанская h всегда немая: hola = «ола», hasta = «аста». Гласные a e i o u произносятся коротко и чисто. В buenos días два слога: DÍ-as, не «дьяс».\n\nРусскоговорящим: не редуцируй безударные o/e; говори BUE-nos DÍ-as чисто. Англоговорящим: не придыхай t в tardes и p в por favor; у испанских p/t/k нет придыхания. Послушай аудио из кафе ещё раз и повтори мелодию."
+        },
+        "examples": [
+          {
+            "es": "hola",
+            "en": "hello",
+            "ru": "привет"
+          },
+          {
+            "es": "hasta luego",
+            "en": "see you later",
+            "ru": "до скорого"
+          },
+          {
+            "es": "buenos días",
+            "en": "good morning",
+            "ru": "доброе утро"
+          },
+          {
+            "es": "buenas tardes",
+            "en": "good afternoon",
+            "ru": "добрый день"
+          }
+        ],
+        "notes": "Live: this is a 2–3 minute sound clinic, not a grammar explanation. Say hola with and without the h; make them hear the difference. Clap the syllables of buenos días (BUE-nos DÍ-as). Drill hasta luego with a silent h. English speakers: hold a sheet of paper in front of your mouth for p/t/k; it should not move. Russian speakers: keep the o in hola round, not reduced to «а»."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010115",
+      "position": 5,
+      "stage": "practice",
+      "type": "choice",
+      "title": "Choose the right greeting",
+      "minutes": 3,
+      "content": {
+        "instructions": {
+          "en": "Choose the best option for each situation.",
+          "ru": "Выбери лучший вариант для каждой ситуации."
+        },
+        "questions": [
+          {
+            "q": "Son las 9:00. Entras en el café. Dices:",
+            "options": [
+              "Buenos días",
+              "Buenas noches",
+              "Hasta luego"
+            ],
+            "answer": 0
+          },
+          {
+            "q": "Son las 20:00. Llegas al hotel. Dices:",
+            "options": [
+              "Buenos días",
+              "Buenas tardes",
+              "Buenas noches"
+            ],
+            "answer": 2
+          },
+          {
+            "q": "Hablas con la profesora. Es una situación formal. Dices:",
+            "options": [
+              "¿Qué tal?",
+              "¿Cómo está usted?",
+              "¿Y tú?"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "La h de «hola» es…",
+            "options": [
+              "como la h inglesa",
+              "muda",
+              "como la j española"
+            ],
+            "answer": 1
+          },
+          {
+            "q": "«Buenos días» es…",
+            "options": [
+              "masculino plural",
+              "femenino plural",
+              "singular"
+            ],
+            "answer": 0
+          }
+        ],
+        "notes": "If they miss 4 or 5, go back to the gender pair; if they miss 3, drill tú/usted with two people from the class. English speakers often pick the English h; make them say hola without it."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010116",
+      "position": 6,
+      "stage": "practice",
+      "type": "gap",
+      "title": "Complete the greetings",
+      "minutes": 4,
+      "content": {
+        "instructions": {
+          "en": "Write the missing word. Use the context to choose the time of day and the register.",
+          "ru": "Впиши пропущенное слово. По контексту выбери время дня и регистр."
+        },
+        "items": [
+          {
+            "text": "— [Buenos] días, señora García. ¿Cómo está?",
+            "hint": "saludo de la mañana"
+          },
+          {
+            "text": "— Muy bien, [gracias]. ¿Y usted?",
+            "hint": "dar las gracias"
+          },
+          {
+            "text": "— [Buenas] tardes, Pablo. ¿Qué tal?",
+            "hint": "saludo de la tarde"
+          },
+          {
+            "text": "— [Hasta] luego, Javier.",
+            "hint": "despedida"
+          },
+          {
+            "text": "— [Adiós], hasta mañana.",
+            "hint": "despedida formal"
+          }
+        ],
+        "notes": "Do the first one together. Point out that señora García triggers usted in the next line. If they write «buenas días», mark it and ask which word is masculine."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010117",
+      "position": 7,
+      "stage": "practice",
+      "type": "match",
+      "title": "When do you say it?",
+      "minutes": 3,
+      "content": {
+        "instructions": {
+          "en": "Match each phrase with its time or situation.",
+          "ru": "Соедини фразу со временем или ситуацией."
+        },
+        "pairs": [
+          {
+            "left": "Buenos días",
+            "right": "9:00 · morning"
+          },
+          {
+            "left": "Buenas tardes",
+            "right": "17:00 · afternoon"
+          },
+          {
+            "left": "Buenas noches",
+            "right": "22:00 · night"
+          },
+          {
+            "left": "¿Qué tal?",
+            "right": "informal"
+          },
+          {
+            "left": "¿Cómo está usted?",
+            "right": "formal"
+          },
+          {
+            "left": "Hasta luego",
+            "right": "goodbye"
+          }
+        ],
+        "notes": "Fast round; then ask them to produce one phrase for each column without looking. English speakers: don't translate ‘how are you?’ literally; both chunks are fixed."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010118",
+      "position": 8,
+      "stage": "rehearse",
+      "type": "say",
+      "title": "Say it: at the café",
+      "minutes": 8,
+      "content": {
+        "instructions": {
+          "en": "You are Elena at the café. Listen to Javier, then tap the microphone and say your lines out loud. Keep the h silent and the vowels clean.",
+          "ru": "Ты Елена в кафе. Послушай Хавьера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, гласные — чисто."
+        },
+        "student": "Elena",
+        "lines": [
+          {
+            "who": "Javier",
+            "es": "¡Buenos días! ¿Qué tal?",
+            "en": "Good morning! How are you?",
+            "ru": "Доброе утро! Как дела?",
+            "audio": "/media/lessons/a1-u0-l1/say-1.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "[Buenos días.] Muy bien, gracias. [¿Y usted?]",
+            "en": "Good morning. Very well, thanks. And you? (formal)",
+            "ru": "Доброе утро. Очень хорошо, спасибо. А вы?",
+            "audio": "/media/lessons/a1-u0-l1/say-2.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "Bien, gracias. ¿Un café con leche?",
+            "en": "Fine, thanks. A latte?",
+            "ru": "Хорошо, спасибо. Кофе с молоком?",
+            "audio": "/media/lessons/a1-u0-l1/say-3.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "Sí, por favor. Y un croissant.",
+            "en": "Yes, please. And a croissant.",
+            "ru": "Да, пожалуйста. И круассан.",
+            "audio": "/media/lessons/a1-u0-l1/say-4.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "Marchando.",
+            "en": "Coming right up.",
+            "ru": "Сейчас будет.",
+            "audio": "/media/lessons/a1-u0-l1/say-5.mp3"
+          },
+          {
+            "who": "Elena",
+            "es": "Gracias. [¡Hasta luego!]",
+            "en": "Thanks. See you later!",
+            "ru": "Спасибо. До скорого!",
+            "audio": "/media/lessons/a1-u0-l1/say-6.mp3"
+          },
+          {
+            "who": "Javier",
+            "es": "¡Adiós! Buen día.",
+            "en": "Bye! Have a good day.",
+            "ru": "Пока! Хорошего дня.",
+            "audio": "/media/lessons/a1-u0-l1/say-7.mp3"
+          }
+        ],
+        "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill ¿Y usted? with a falling, polite melody; don't let it sound like a question to a friend. h in hasta is silent. English speakers: no aspiration on the t in hasta or the p in por favor. Russian speakers: keep the o in por round, not reduced."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010119",
+      "position": 9,
+      "stage": "produce",
+      "type": "speak",
+      "title": "Your turn: at the café",
+      "minutes": 6,
+      "content": {
+        "prompt": "Estás en un café en Madrid. Saluda al camarero, pregunta cómo está, pide un café y despídete.",
+        "tips": {
+          "en": "Use one greeting for the time of day, one question, one order and one goodbye. Aim for 4–5 sentences.",
+          "ru": "Используй одно приветствие по времени, один вопрос, один заказ и одно прощание. Скажи 4–5 предложений."
+        },
+        "useful": [
+          "Buenos días / Buenas tardes",
+          "¿Qué tal? / ¿Cómo está usted?",
+          "Un café con leche, por favor",
+          "Gracias. ¡Hasta luego!"
+        ],
+        "notes": "Live: play the barista. Answer in role, then push one follow-up: ¿Algo más? ¿Para tomar aquí o para llevar? Keep it warm, not an exam."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-000000010120",
+      "position": 10,
+      "stage": "produce",
+      "type": "roleplay",
+      "title": "First day in Madrid",
+      "minutes": 7,
+      "content": {
+        "situation": {
+          "en": "It's your first day at a language school in Madrid. You meet the receptionist (formal), a classmate (informal) and the teacher (formal).",
+          "ru": "Твой первый день в языковой школе в Мадриде. Ты знакомишься с администратором (формально), одногруппником (неформально) и преподавателем (формально)."
+        },
+        "student_role": {
+          "en": "Greet each person, ask how they are, and say goodbye. Choose tú or usted each time.",
+          "ru": "Поздоровайся с каждым, спроси, как дела, и попрощайся. Каждый раз выбирай tú или usted."
+        },
+        "teacher_role": {
+          "en": "Play the three people. Change your register: formal with the receptionist and teacher, informal with the classmate. React naturally and correct only the register or the greeting.",
+          "ru": "Сыграй трёх человек. Меняй регистр: формально с администратором и преподавателем, неформально с одногруппником. Реагируй естественно и исправляй только регистр или приветствие."
+        },
+        "useful": [
+          "Buenos días, ¿cómo está usted?",
+          "¡Hola! ¿Qué tal?",
+          "Mucho gusto",
+          "Hasta luego / Hasta mañana"
+        ],
+        "notes": "Live: set up three quick stations around the room or on screen. The target is the tú/usted choice, not perfect grammar. If the student uses tú with the teacher, respond a little more formally so they hear the mismatch; then ask them to try again."
+      }
+    }
+  ]
+}
