@@ -18,7 +18,7 @@ import { accessToken, busyTimes, createEvent, deleteEvent, moveEvent, NotConnect
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const BREVO_KEY = Deno.env.get('BREVO_API_KEY') ?? '';
-const FROM = { name: 'Español con Daniel', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@espanolsimple.online' };
+const FROM = { name: 'Español Simple', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@espanolsimple.online' };
 const SITE = 'https://espanolsimple.online';
 const APP = 'https://app.espanolsimple.online';
 // localhost ports: previewing the site on Daniel's Mac (8775 when 8765 is already in use).
@@ -348,12 +348,12 @@ const gcal = (ms: number) => new Date(ms).toISOString().replace(/[-:]/g, '').rep
 
 function ics(b: Booking, method: 'PUBLISH' | 'CANCEL') {
   return icsFile({ uid: b.id, sequence: b.sequence, start: b.starts_at, end: b.ends_at, method,
-    title: `Español con Daniel: ${kindName(b.kind, b.lang === 'ru')}`, url: b.meet_url, where: 'Google Meet' });
+    title: `Español Simple: ${kindName(b.kind, b.lang === 'ru')}`, url: b.meet_url, where: 'Google Meet' });
 }
 function icsFile(e: { uid: string; sequence: number; start: string; end: string; method: 'PUBLISH' | 'CANCEL'; title: string; url: string | null; where: string }) {
   const t = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   return [
-    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Espanol con Daniel//Booking//EN', `METHOD:${e.method}`, 'BEGIN:VEVENT',
+    'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Espanol Simple//Booking//EN', `METHOD:${e.method}`, 'BEGIN:VEVENT',
     `UID:${e.uid}@espanolsimple.online`, `SEQUENCE:${e.sequence + (e.method === 'CANCEL' ? 1 : 0)}`, `DTSTAMP:${gcal(Date.now())}`,
     `DTSTART:${gcal(Date.parse(e.start))}`, `DTEND:${gcal(Date.parse(e.end))}`, `SUMMARY:${t(e.title)}`,
     ...(e.url ? [`LOCATION:${t(e.url)}`, `URL:${e.url}`, `DESCRIPTION:${t(e.where + ': ' + e.url)}`] : []),
@@ -380,7 +380,7 @@ async function manageLink(b: Booking) {
 
 function page(inner: string) {
   return `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#17181C;max-width:520px">
-<p style="margin:0 0 18px"><b>Español con Daniel</b></p>${inner}</div>`;
+<p style="margin:0 0 18px"><b>Español Simple</b></p>${inner}</div>`;
 }
 const button = (href: string, label: string) =>
   `<p><a href="${esc(href)}" style="display:inline-block;padding:12px 22px;background:#2F55D4;color:#ffffff;border-radius:8px;text-decoration:none;font-weight:bold">${esc(label)}</a></p>`;
@@ -416,7 +416,7 @@ async function tell(what: What, b: Booking, s: Settings, extra: { eventLink?: st
     const paid = b.kind !== 'consultation';
     const manage = await manageLink(b);
     const addLink = 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
-      action: 'TEMPLATE', text: `Español con Daniel: ${name}`, dates: `${gcal(start)}/${gcal(end)}`, details: b.meet_url ?? '', location: b.meet_url ?? '',
+      action: 'TEMPLATE', text: `Español Simple: ${name}`, dates: `${gcal(start)}/${gcal(end)}`, details: b.meet_url ?? '', location: b.meet_url ?? '',
     });
     const details = box(`<b>${esc(when(start, tz, ru))}</b><br>${T('Google Meet video call', 'Видеозвонок в Google Meet')}${b.meet_url ? `: <a href="${esc(b.meet_url)}" style="color:#2F55D4">${esc(b.meet_url.replace('https://', ''))}</a>` : ''}`);
     const join = b.meet_url ? button(b.meet_url, T('Join on Google Meet', 'Войти в Google Meet')) +
@@ -739,7 +739,7 @@ async function tellClub(what: ClubWhat, x: ClubSignup, ses: ClubSession, c: Club
     const change = `<p style="font-size:14px;color:#5C5E66">${T('Can’t make it?', 'Не получается прийти?')} <a href="${esc(link)}" style="color:#2F55D4">${T('Cancel your place', 'Отменить запись')}</a> ${T('so someone else can join.', '— тогда место достанется кому-то ещё.')}</p>`;
     const signoff = `<p>${T('See you there!', 'До встречи!')}<br>Daniel</p>`;
     const file = { name: 'speaking-club.ics', text: icsFile({ uid: 'club-' + x.id, sequence: 0, start: ses.starts_at, end: ses.ends_at,
-      method: what === 'joined' || what === 'reminder' ? 'PUBLISH' : 'CANCEL', title: `Español con Daniel: ${title}`, url: ses.meet_url, where: 'Jitsi Meet' }) };
+      method: what === 'joined' || what === 'reminder' ? 'PUBLISH' : 'CANCEL', title: `Español Simple: ${title}`, url: ses.meet_url, where: 'Jitsi Meet' }) };
     const again = `${SITE}/speaking-club/?lang=${x.lang}`;
     const date = shortDate(start, tz, ru);
 

@@ -46,11 +46,11 @@ Out of the box, Supabase only sends emails to your own address and only a few pe
 
 **In Brevo:**
 1. **Senders, Domains & Dedicated IPs → Domains**: check that `espanolsimple.online` is verified. If it isn't, Brevo shows you the DNS records to add.
-2. **Senders**: add `hola@espanolsimple.online` (or whatever address you'd like) with the name **Español con Daniel**.
+2. **Senders**: add `hola@espanolsimple.online` (or whatever address you'd like) with the name **Español Simple**.
 3. **SMTP & API → SMTP** tab: note the **SMTP server** (`smtp-relay.brevo.com`), **port** (`587`) and **login**. Click **Generate a new SMTP key** and copy it.
 
 **In Supabase:** go to **Authentication → Emails → SMTP Settings** and switch on **Enable custom SMTP**.
-- Sender email: `hola@espanolsimple.online` · Sender name: `Español con Daniel`
+- Sender email: `hola@espanolsimple.online` · Sender name: `Español Simple`
 - Host: `smtp-relay.brevo.com` · Port: `587`
 - Username: your Brevo SMTP login · Password: the SMTP key
 - Save.
@@ -65,13 +65,13 @@ Go to **Authentication → Emails → Templates**. Edit **both** "Confirm signup
 
 **Subject:**
 ```
-Your sign-in to Español con Daniel · Вход в Español con Daniel
+Your sign-in to Español Simple · Вход в Español Simple
 ```
 
 **Body** (switch the editor to **Source** first if it has that option):
 ```html
 <div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#17181C;max-width:480px">
-  <p><b>Español con Daniel</b></p>
+  <p><b>Español Simple</b></p>
   <p>Tap the button to sign in to your student area, or type this code on the sign-in page:</p>
   <p>Нажми на кнопку, чтобы войти в кабинет ученика, или введи этот код на странице входа:</p>
   <p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p>
@@ -86,9 +86,9 @@ Your sign-in to Español con Daniel · Вход в Español con Daniel
 **In Supabase first:** go to **Authentication → Sign In / Providers → Google** and copy the **Callback URL** it shows (`https://….supabase.co/auth/v1/callback`). Leave this tab open.
 
 **In Google Cloud** (console.cloud.google.com, signed in with your Google account):
-1. At the top, click the project picker → **New project** → name it `Español con Daniel` → **Create**, then select it.
+1. At the top, click the project picker → **New project** → name it `Español Simple` → **Create**, then select it.
 2. Search for **Google Auth Platform** and open it → **Get started**.
-   - App name: `Español con Daniel` · Support email: yours
+   - App name: `Español Simple` · Support email: yours
    - Audience: **External**
    - Contact email: yours → agree → **Create**
 3. **Branding**: add your logo if you like. Under **Authorized domains**, add `espanolsimple.online` and `supabase.co`. Save.
@@ -167,7 +167,7 @@ Use a **new, separate project**, so the students' "Continue with Google" screen 
 2. Project picker at the top → **New project** → name it `Calendar connector` → **Create**, then select it.
 3. Search for **Google Calendar API** → **Enable**.
 4. Search for **Google Auth Platform** → **Get started**:
-   - App name: `Español con Daniel bookings` · Support email: yours
+   - App name: `Español Simple bookings` · Support email: yours
    - Audience: **External**
    - Contact email: yours → agree → **Create**
 5. **Audience** → **Publish app** → Confirm. (If it stays in "Testing", Google disconnects it every 7 days.)
@@ -201,7 +201,7 @@ Claude deploys `booking` and `google-connect` (the same way as the Stripe ones).
 ## 5. Connect your calendar
 
 1. Open the editor → **Bookings** tab → **Connect Google Calendar**.
-2. Choose your Google account. Google says **"Google hasn't verified this app"**: that's expected for your own private app. Click **Advanced** → **Go to Español con Daniel bookings (unsafe)**.
+2. Choose your Google account. Google says **"Google hasn't verified this app"**: that's expected for your own private app. Click **Advanced** → **Go to Español Simple bookings (unsafe)**.
 3. Tick **both** boxes (free/busy and events) → **Continue**. You come back to the editor with "Google Calendar connected ✓".
 4. Press **Test**. It makes a test event in your calendar with a Meet link and deletes it straight away. You should see "Works ✓".
 

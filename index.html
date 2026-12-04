@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>/* Language: ?lang= in the link wins and is saved; then a saved choice; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */var EN=(function(){var l,q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}try{if(q==='en'||q==='ru')localStorage.setItem('lang',q);l=localStorage.getItem('lang')}catch(e){l=q}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F6F3"><meta name="robots" content="noindex">
-<title>Log in · Español con Daniel</title>
+<title>Log in · Español Simple</title>
 <link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="https://espanolsimple.online/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -45,7 +45,7 @@ footer{padding:0 20px 24px;text-align:center;font-size:13px;color:var(--soft)}
 </style>
 </head><body>
 <header class="top">
-  <a class="brand" id="brand" href="https://espanolsimple.online"><span class="mark" aria-hidden="true">ñ</span><span><b>Español con Daniel</b><small id="area">Student area</small></span></a>
+  <a class="brand" id="brand" href="https://espanolsimple.online"><span class="mark" aria-hidden="true">ñ</span><span><b>Español Simple</b><small id="area">Student area</small></span></a>
   <div class="lang-switch" role="group" aria-label="Язык / Language"><button type="button" data-setlang="en" lang="en">EN</button><button type="button" data-setlang="ru" lang="ru">RU</button></div>
 </header>
 <main><div class="card" id="card"><div class="spin" aria-label="Loading"></div></div></main>
@@ -70,7 +70,7 @@ const SIGNUP=new URLSearchParams(location.search).has('signup');
 (()=>{const t=new URLSearchParams(location.search).get('track');if(t==='self_study'||t==='teacher_led'){try{localStorage.setItem('lms-track',t)}catch(e){}}})();
 try{email=sessionStorage.getItem('lms-email')||''}catch(e){}
 
-document.title=SIGNUP?T('Sign up · Español con Daniel','Регистрация · Español con Daniel'):T('Log in · Español con Daniel','Вход · Español con Daniel');
+document.title=SIGNUP?T('Sign up · Español Simple','Регистрация · Español Simple'):T('Log in · Español Simple','Вход · Español Simple');
 $('#area').textContent=T('Student area','Кабинет ученика');
 $('#foot').innerHTML=T('Questions? Write to Daniel at <a href="https://espanolsimple.online">espanolsimple.online</a>','Вопросы? Напиши Даниэлю на <a href="https://espanolsimple.online">espanolsimple.online</a>');
 document.querySelectorAll('[data-setlang]').forEach(b=>b.onclick=()=>{if((b.dataset.setlang==='en')===EN)return;try{localStorage.setItem('lang',b.dataset.setlang)}catch(e){}const u=new URL(location.href);u.searchParams.delete('lang');location.replace(u.href)});

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>/* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */var EN=(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F6F3"><meta name="robots" content="noindex">
-<title>Lesson · Español con Daniel</title>
+<title>Lesson · Español Simple</title>
 <link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="https://espanolsimple.online/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -198,7 +198,7 @@ if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add
   const [p,l]=await Promise.all([sb.from('profiles').select('is_admin').eq('id',me.id).single(),sb.from('lessons').select('*, units(level_id, position, title_en, title_ru)').eq('id',id).maybeSingle()]);
   isAdmin=!!(p.data&&p.data.is_admin);lesson=l.data;
   if(!lesson)return lockedView(T('This lesson isn’t available.','Этот урок недоступен.'),T('It may not be published yet, or it belongs to another level.','Возможно, он ещё не опубликован или относится к другому уровню.'));
-  document.title=L(lesson,'title')+' · Español con Daniel';
+  document.title=L(lesson,'title')+' · Español Simple';
   const {data:enr}=await sb.from('enrollments').select('*').eq('user_id',me.id).eq('level_id',lesson.units.level_id).maybeSingle();
   if(enr){track=enr.track;trial=enr.status==='trial'}
   if(isAdmin){const as=Q.get('as');track=as==='teacher_led'?'teacher_led':(as==='self_study'?'self_study':(enr?enr.track:'self_study'))}

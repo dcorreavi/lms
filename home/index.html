@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><script>/* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */var EN=(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F6F3"><meta name="robots" content="noindex">
-<title>Español con Daniel · Student area</title>
+<title>Español Simple · Student area</title>
 <link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="https://espanolsimple.online/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -303,7 +303,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const firstName=()=>{const m=user.user_metadata||{};return ((m.full_name||m.name||profile.full_name||'').trim().split(/\s+/)[0]||'').replace(/^(\p{L})/u,c=>c.toUpperCase())};
 const withName=(sep)=>{const n=firstName();return n?sep+esc(n):''};
 
-document.title=T('Español con Daniel · Student area','Español con Daniel · Кабинет ученика');
+document.title=T('Español Simple · Student area','Español Simple · Кабинет ученика');
 
 (async()=>{
   const linkError=/error=/.test(location.hash);
@@ -373,7 +373,7 @@ function frame(inner,{nav=true}={}){
   const hasCourse=enrolls.length>0,onTrial=enrolls.some(x=>x.status==='trial'),pricingOn=view==='pricing',liveOn=view==='live',homeOn=!pricingOn&&!liveOn;
   app.className='shell';
   app.innerHTML=`<aside>
-      <a class="brand" href="${esc(C.siteUrl||'/')}"><span class="mark" aria-hidden="true">ñ</span><b>Español con Daniel</b></a>
+      <a class="brand" href="${esc(C.siteUrl||'/')}"><span class="mark" aria-hidden="true">ñ</span><b>Español Simple</b></a>
       ${nav?`<nav aria-label="${T('Main','Главное')}">
         <a class="nav${homeOn?' on':''}" href="./"${homeOn?' aria-current="page"':''}>${icon(I.home)}${T('Home','Главная')}</a>
         <a class="nav${liveOn?' on':''}" href="./?view=live"${liveOn?' aria-current="page"':''}>${icon(I.cam)}${T('Live classes','Живые уроки')}${myBookings.length?`<small>${myBookings.length}</small>`:''}</a>
@@ -832,7 +832,7 @@ function pricing(){
 
   /* --- Opening: what they get, for their level --- */
   const head=courseOn?[T(`Learn all of ${lv} at your own pace`,`Пройди весь ${lv} в своём темпе`),T('Every lesson unlocked: explanations, videos and exercises that check themselves. Speak with Daniel whenever you’re ready.','Все уроки открыты: объяснения, видео и упражнения с проверкой. А говорить с Даниэлем — когда будешь готов(а).')]
-    :selfStudy?[T('Speak Spanish with Daniel','Говори по-испански с Даниэлем'),T('Short, focused speaking sessions built on what you practised in your lessons.','Короткие разговорные сессии на материале твоих уроков.')]
+    :selfStudy?[T('Speak Español Simple','Говори по-испански с Даниэлем'),T('Short, focused speaking sessions built on what you practised in your lessons.','Короткие разговорные сессии на материале твоих уроков.')]
     :[T('Live lessons with Daniel','Живые уроки с Даниэлем'),T('One-to-one lessons at times that suit you. The bigger the pack, the less each lesson costs.','Индивидуальные уроки в удобное время. Чем больше пакет, тем дешевле каждый урок.')];
   const trust=[T('One-time payment, no subscription','Разовая оплата, без подписки'),T('Secure checkout by Stripe','Безопасная оплата через Stripe'),
     ...(courseOn&&P.selfStudyEarlyAccess?[T('Early-access price: it goes up when the level is complete','Цена раннего доступа: вырастет, когда уровень будет готов')]:[])];
