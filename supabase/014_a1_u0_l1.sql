@@ -17,7 +17,7 @@ on conflict (id) do update set
 insert into public.lessons (id, unit_id, position, title_en, title_ru, goal_en, goal_ru, published, is_free) values
   ('00000000-0000-4000-8000-000000001011', '00000000-0000-4000-8000-000000000101', 1,
    'Hello, good morning', 'Привет, доброе утро',
-   'Greet people at the right time of day, choose tú or usted, and say goodbye.', 'Здороваться в нужное время дня, выбирать tú или usted и прощаться.',
+   'Greet the baker, order coffee and a croissant, and say goodbye — choosing tú or usted.', 'Поздороваться с пекарем, заказать кофе и круассан и попрощаться — выбирая tú или usted.',
    true, true)
 on conflict (id) do update set
   unit_id = excluded.unit_id,
@@ -33,63 +33,57 @@ on conflict (id) do update set
 -- ---------- Activities ----------
 insert into public.activities (id, lesson_id, position, stage, type, title, minutes, content) values
 ('00000000-0000-4000-8000-000000010111', '00000000-0000-4000-8000-000000001011', 1, 'present', 'pictures',
- 'Un día en Madrid', 6,
+ 'La panadería de Javier', 6,
  $json${
   "instructions": {
-    "en": "Elena is spending a day in Madrid. Tap each picture to hear how she greets people. Notice when she is formal and when she is informal.",
-    "ru": "Елена проводит день в Мадриде. Нажми на каждую картинку и послушай, как она здоровается. Обрати внимание, когда она говорит формально, а когда неформально."
+    "en": "Elena is going to the bakery to buy coffee and a croissant. Follow her from the door to the counter. At each moment, choose how to greet or what to say.",
+    "ru": "Елена идёт в пекарню за кофе и круассаном. Проследи её путь от двери до прилавка. В каждый момент выбирай, как поздороваться или что сказать."
   },
   "cards": [
     {
-      "es": "Buenos días. [¿Qué tal?]",
-      "en": "Good morning. How are you?",
-      "ru": "Доброе утро. Как дела?",
-      "img": "/media/lessons/a1-u0-l1/pic-1.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-1.mp3"
+      "es": "[Buenos días].",
+      "en": "Good morning.",
+      "ru": "Доброе утро.",
+      "img": "/media/lessons/a1-u0-l1/bakery-1.webp",
+      "audio": "/media/lessons/a1-u0-l1/bakery-1.mp3",
+      "context_en": "Elena arrives at the bakery at 8:30. The door is open. What does she say as she goes in?",
+      "context_ru": "Елена приходит в пекарню в 8:30. Дверь открыта. Что она говорит, входя?"
     },
     {
       "es": "Buenos días. [¿Cómo está usted?]",
       "en": "Good morning. How are you? (formal)",
       "ru": "Доброе утро. Как вы поживаете?",
-      "img": "/media/lessons/a1-u0-l1/pic-2.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-2.mp3"
+      "img": "/media/lessons/a1-u0-l1/bakery-2.webp",
+      "audio": "/media/lessons/a1-u0-l1/bakery-2.mp3",
+      "context_en": "Javier is behind the counter. Elena does not know him. How does she greet him?",
+      "context_ru": "Хавьер за прилавком. Елена его не знает. Как она с ним здоровается?"
     },
     {
-      "es": "[Buenas tardes]. ¿Qué tal?",
-      "en": "Good afternoon. How are you?",
-      "ru": "Добрый день. Как дела?",
-      "img": "/media/lessons/a1-u0-l1/pic-3.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-3.mp3"
+      "es": "[Un croissant y un café con leche], por favor.",
+      "en": "A croissant and a latte, please.",
+      "ru": "Круассан и кофе с молоком, пожалуйста.",
+      "img": "/media/lessons/a1-u0-l1/bakery-3.webp",
+      "audio": "/media/lessons/a1-u0-l1/bakery-3.mp3",
+      "context_en": "Elena sees the croissants and the coffee. What does she order?",
+      "context_ru": "Елена видит круассаны и кофе. Что она заказывает?"
     },
     {
-      "es": "Hola. [¿Cómo estás?]",
-      "en": "Hi. How are you?",
-      "ru": "Привет. Как дела?",
-      "img": "/media/lessons/a1-u0-l1/pic-4.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-4.mp3"
-    },
-    {
-      "es": "[Buenas noches.] [Hasta luego.]",
-      "en": "Good evening. See you later.",
-      "ru": "Добрый вечер. До скорого.",
-      "img": "/media/lessons/a1-u0-l1/pic-5.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-5.mp3"
-    },
-    {
-      "es": "[Buenas noches.] [Hasta mañana.]",
-      "en": "Good evening. See you tomorrow.",
-      "ru": "Добрый вечер. До завтра.",
-      "img": "/media/lessons/a1-u0-l1/pic-6.webp",
-      "audio": "/media/lessons/a1-u0-l1/pic-6.mp3"
+      "es": "Gracias. [¡Hasta luego!]",
+      "en": "Thank you. See you later!",
+      "ru": "Спасибо. До скорого!",
+      "img": "/media/lessons/a1-u0-l1/bakery-4.webp",
+      "audio": "/media/lessons/a1-u0-l1/bakery-4.mp3",
+      "context_en": "Javier gives Elena her order. She says goodbye. What does she say?",
+      "context_ru": "Хавьер отдаёт Елене заказ. Она прощается. Что она говорит?"
     }
   ],
-  "notes": "Live: cover the captions. Show the six pictures in order and ask only two things: ¿Es por la mañana, por la tarde o por la noche? ¿Es formal o informal? Then play. Café and metro are informal; panadería is formal (Carmen is older); park is a goodbye between friends; supermarket is a formal goodbye to a neighbour. Drill the silent h: /ˈola/, /ˈasta/. Contrast buenos días (masculine) with buenas tardes/noches (feminine). Russian speakers: keep the unstressed vowels clean, buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in tardes."
+  "notes": "Live: one mission, one place. Cover the captions. At the door ask ¿Dónde está Elena? ¿Es por la mañana? At the counter ask ¿Javier es un amigo o un desconocido? (Desconocido → usted.) At the order, mime coffee and croissant. At the goodbye, contrast hasta luego and adiós. Drill the silent h and the clean vowels. Russian speakers: keep buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in hasta."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010112', '00000000-0000-4000-8000-000000001011', 2, 'present', 'dialogue',
- 'En el café', 5,
+ 'En el mostrador', 5,
  $json${
   "instructions": {
-    "en": "It's 8:30 in the morning at a café in Madrid. Elena greets Javier and orders breakfast. Listen once, then read.",
-    "ru": "8:30 утра, кафе в Мадриде. Елена здоровается с Хавьером и заказывает завтрак. Сначала послушай, потом прочитай."
+    "en": "Inside the bakery, Elena greets Javier and orders breakfast. Listen once, then read.",
+    "ru": "В пекарне Елена здоровается с Хавьером и заказывает завтрак. Сначала послушай, потом прочитай."
   },
   "img": "/media/lessons/a1-u0-l1/scene.webp",
   "gist_q": {
@@ -156,127 +150,95 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "en": "Find the 7 greetings and polite chunks. Tap them.",
     "ru": "Найди 7 слов и фраз, которыми мы здороваемся, спрашиваем о делах и прощаемся. Нажимай на них."
   },
-  "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out that Javier says ¿Qué tal? (informal) and Elena answers ¿Y usted? (formal): the register is mixed because she is being polite to a stranger. Chunks: marchando = coming right up; buen día is common in Spain. Do not explain the whole paradigm yet; the discover activity does that."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010113', '00000000-0000-4000-8000-000000001011', 3, 'present', 'discover',
- 'How greetings work', 5,
+  "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out that Javier says ¿Qué tal? (informal) and Elena answers ¿Y usted? (formal): the register is mixed because she is being polite to a stranger. Chunks: marchando = coming right up; buen día is common in Spain. Do not explain the whole paradigm yet; the rule card that follows does that."
+}$json$::jsonb),('00000000-0000-4000-8000-000000010113', '00000000-0000-4000-8000-000000001011', 3, 'present', 'explain',
+ 'La regla: la hora y el registro', 4,
  $json${
-  "instructions": {
-    "en": "Look at the greetings from the café and work out the rule: time of day, tú or usted, and how to say goodbye.",
-    "ru": "Посмотри на приветствия из кафе и выведи правило: время дня, tú или usted и как прощаться."
+  "body": {
+    "en": "Greetings follow the clock: Buenos días (morning), Buenas tardes (afternoon/early evening), Buenas noches (night).\n\nChoose the right ‘you’: tú for friends, colleagues and people your age; usted for strangers, older people and formal situations.\n\nSay goodbye with Hasta luego, Hasta mañana or Adiós. At night, Buenas noches can be both hello and goodbye.",
+    "ru": "Приветствия зависят от времени: Buenos días (утро), Buenas tardes (день/ранний вечер), Buenas noches (вечер/ночь).\n\nВыбирай «ты»: tú — для друзей, коллег и ровесников; usted — для незнакомых, старших и формальных ситуаций.\n\nПрощайся: Hasta luego, Hasta mañana или Adiós. Вечером Buenas noches может быть и приветствием, и прощанием."
   },
   "examples": [
     "¡[Buenos días]! [¿Qué tal?]",
-    "[Buenos días]. [Muy bien], gracias. [¿Y usted?]",
-    "[Buenas tardes], Pablo. ¿Qué tal?",
-    "[Buenas noches]. [Hasta luego].",
-    "[Adiós]. [Hasta mañana]."
+    "[Buenos días]. [¿Cómo está usted?]",
+    "Gracias. [Hasta luego]."
   ],
-  "questions": [
-    {
-      "q_en": "It's 9:00 in the morning. Which greeting do you use?",
-      "q_ru": "9:00 утра. Какое приветствие ты используешь?",
-      "options": [
-        "Buenos días",
-        "Buenas tardes",
-        "Buenas noches"
-      ],
-      "answer": 0,
-      "why_en": "Buenos días is the morning greeting, roughly until lunch. In Spain it often lasts until 14:00.",
-      "why_ru": "Buenos días — утреннее приветствие, примерно до обеда. В Испании его часто говорят до 14:00."
-    },
-    {
-      "q_en": "It's 21:00. Which greeting do you use?",
-      "q_ru": "21:00. Какое приветствие ты используешь?",
-      "options": [
-        "Buenos días",
-        "Buenas tardes",
-        "Buenas noches"
-      ],
-      "answer": 2,
-      "why_en": "Buenas noches works as both a greeting and a goodbye at night.",
-      "why_ru": "Buenas noches работает и как приветствие, и как прощание вечером и ночью."
-    },
-    {
-      "q_en": "Elena says «¿Y usted?» to Javier. Why?",
-      "q_ru": "Елена говорит Хавьеру «¿Y usted?». Почему?",
-      "options": [
-        "She is informal",
-        "She is formal",
-        "She is saying goodbye"
-      ],
-      "answer": 1,
-      "why_en": "Usted is the formal ‘you’. Use it with strangers, older people, and in formal situations. Tú is for friends, colleagues and people your age.",
-      "why_ru": "Usted — формальное «вы». Используй его с незнакомыми, старшими и в формальных ситуациях. Tú — для друзей, коллег и ровесников."
-    },
-    {
-      "q_en": "Which word is more final?",
-      "q_ru": "Какое слово более окончательное?",
-      "options": [
-        "Hasta luego",
-        "Adiós",
-        "Buenas"
-      ],
-      "answer": 1,
-      "why_en": "Hasta luego = see you later; adiós is a fuller goodbye. Hasta mañana = see you tomorrow.",
-      "why_ru": "Hasta luego — до скорого; adiós — более полное прощание. Hasta mañana — до завтра."
-    },
-    {
-      "q_en": "Why «buenos días» and not «buenas días»?",
-      "q_ru": "Почему «buenos días», а не «buenas días»?",
-      "options": [
-        "Días is masculine plural",
-        "Días is feminine plural",
-        "It is an exception"
-      ],
-      "answer": 0,
-      "why_en": "Días is masculine plural, so buenos. Tardes and noches are feminine plural, so buenas. Russian speakers: this is not the Russian gender system; learn the chunk as a pair.",
-      "why_ru": "Días — мужской род, множественное число, поэтому buenos. Tardes и noches — женский род, поэтому buenas. Не переноси русскую систему родов: учи фразу целиком."
-    }
-  ],
-  "rule": {
-    "en": "Greet by the clock: Buenos días (morning) · Buenas tardes (afternoon) · Buenas noches (evening/night).\n\nChoose your ‘you’: tú for friends, colleagues and people your age; usted for strangers, older people and formal situations.\n\nSay goodbye: Hasta luego · Hasta mañana · Adiós. At night, Buenas noches can do both jobs.",
-    "ru": "Здоровайся по времени: Buenos días (утро) · Buenas tardes (день) · Buenas noches (вечер/ночь).\n\nВыбирай «ты»: tú — для друзей, коллег и ровесников; usted — для незнакомых, старших и формальных ситуаций.\n\nПрощайся: Hasta luego · Hasta mañana · Adiós. Вечером Buenas noches может быть и приветствием, и прощанием."
-  },
   "table": [
     " | Mañana | Tarde | Noche",
     "Saludar | Buenos días | Buenas tardes | Buenas noches",
-    "Despedirse | Hasta luego | Hasta luego | Adiós / Buenas noches"
+    "Despedirse | Hasta luego | Hasta mañana | Adiós / Buenas noches"
   ],
   "table_note": {
-    "en": "In Spain, «buenas» on its own is very common at any time. In Latin America, «buenas» is also common; usted is used more widely in some countries. The course uses Spain as the core and adds Latin American notes.",
-    "ru": "В Испании очень часто говорят просто «buenas» в любое время. В Латинской Америке «buenas» тоже распространено, а usted в некоторых странах используют шире. В курсе основа — Испания, а региональные варианты даются примечаниями."
+    "en": "In Spain, «buenas» on its own is very common at any time. In Latin America, «buenas» is also common; usted is used more widely in some countries.",
+    "ru": "В Испании очень часто говорят просто «buenas» в любое время. В Латинской Америке «buenas» тоже распространено, а usted в некоторых странах используют шире."
   },
-  "notes": "Ask each question before revealing. Concept-check: ¿A las 15:00, buenos días o buenas tardes? (Buenas tardes.) ¿A un amigo, tú o usted? (Tú.) ¿Y a una señora de 70 años? (Usted.) Point out the gender pair buenos días / buenas tardes·noches. Russian speakers often default to one form; make them choose. English speakers: don't translate ‘good morning’ word for word; the chunk is fixed."
+  "notes": "Present the table, then ask two or three oral concept-check questions; do not quiz here. The exercises come next. Point out that buenos días is masculine plural, buenas tardes/noches feminine plural, and that the tú/usted choice depends on the person, not the time of day."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010114', '00000000-0000-4000-8000-000000001011', 4, 'present', 'explain',
- 'Sound check: la h y las vocales', 3,
+ 'Sound check: la h, las vocales y los pares', 4,
  $json${
   "body": {
-    "en": "Spanish h is always silent: hola = «ola», hasta = «asta». Keep the five vowels short and pure: a e i o u. In buenos días, say DÍ-as, two clear syllables — not «dyas».\n\nRussian speakers: don't reduce the unstressed o/e; say BUE-nos DÍ-as with clean vowels. English speakers: don't aspirate the t in tardes or the p in por favor; Spanish p/t/k have no puff of air. Listen to the café audio again and copy the melody.",
-    "ru": "Испанская h всегда немая: hola = «ола», hasta = «аста». Гласные a e i o u произносятся коротко и чисто. В buenos días два слога: DÍ-as, не «дьяс».\n\nРусскоговорящим: не редуцируй безударные o/e; говори BUE-nos DÍ-as чисто. Англоговорящим: не придыхай t в tardes и p в por favor; у испанских p/t/k нет придыхания. Послушай аудио из кафе ещё раз и повтори мелодию."
+    "en": "Tap each word and listen. Spanish h is silent: hola sounds like ola. Keep the five vowels short and pure, and make the stressed syllable clear: DÍ-a, DÍ-as.\n\nRussian speakers: don't reduce the unstressed o/e. English speakers: don't aspirate p/t/k and don't turn DÍ-as into “dyas”. The pairs below differ by one sound — listen for it.",
+    "ru": "Нажми на каждое слово и послушай. Испанская h немая: hola звучит как ola. Гласные a e i o u — короткие и чистые, ударный слог — ясный: DÍ-a, DÍ-as.\n\nРусскоговорящим: не редуцируй безударные o/e. Англоговорящим: не придыхай p/t/k и не превращай DÍ-as в «дьяс». В парах ниже разница — в одном звуке; услышь её."
   },
   "examples": [
     {
       "es": "hola",
       "en": "hello",
-      "ru": "привет"
+      "ru": "привет",
+      "audio": "/media/lessons/a1-u0-l1/sound-hola.mp3",
+      "note": "h is silent"
     },
     {
-      "es": "hasta luego",
-      "en": "see you later",
-      "ru": "до скорого"
+      "es": "ola",
+      "en": "wave",
+      "ru": "волна",
+      "audio": "/media/lessons/a1-u0-l1/sound-ola.mp3",
+      "note": "no h: a different word"
     },
     {
-      "es": "buenos días",
-      "en": "good morning",
-      "ru": "доброе утро"
+      "es": "hasta",
+      "en": "until",
+      "ru": "до",
+      "audio": "/media/lessons/a1-u0-l1/sound-hasta.mp3",
+      "note": "h is silent"
     },
     {
-      "es": "buenas tardes",
-      "en": "good afternoon",
-      "ru": "добрый день"
+      "es": "asta",
+      "en": "horn / flagpole",
+      "ru": "рог / древко",
+      "audio": "/media/lessons/a1-u0-l1/sound-asta.mp3",
+      "note": "no h: a different word"
+    },
+    {
+      "es": "buenos",
+      "en": "good (masc. pl.)",
+      "ru": "хорошие (м. р.)",
+      "audio": "/media/lessons/a1-u0-l1/sound-buenos.mp3",
+      "note": "BUE-nos; masculine"
+    },
+    {
+      "es": "buenas",
+      "en": "good (fem. pl.)",
+      "ru": "хорошие (ж. р.)",
+      "audio": "/media/lessons/a1-u0-l1/sound-buenas.mp3",
+      "note": "BUE-nas; feminine"
+    },
+    {
+      "es": "día",
+      "en": "day",
+      "ru": "день",
+      "audio": "/media/lessons/a1-u0-l1/sound-dia.mp3",
+      "note": "DÍ-a, one clear stress"
+    },
+    {
+      "es": "días",
+      "en": "days",
+      "ru": "дни",
+      "audio": "/media/lessons/a1-u0-l1/sound-dias.mp3",
+      "note": "DÍ-as, two clear syllables"
     }
   ],
-  "notes": "Live: this is a 2–3 minute sound clinic, not a grammar explanation. Say hola with and without the h; make them hear the difference. Clap the syllables of buenos días (BUE-nos DÍ-as). Drill hasta luego with a silent h. English speakers: hold a sheet of paper in front of your mouth for p/t/k; it should not move. Russian speakers: keep the o in hola round, not reduced to «а»."
+  "notes": "Live: play hola/ola and hasta/asta; ask which word has the h. Clap BUE-nos DÍ-as. English speakers: paper test for p/t/k. Russian speakers: keep the o round in hola. Then move straight into the practice exercises."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010115', '00000000-0000-4000-8000-000000001011', 5, 'practice', 'choice',
  'Choose the right greeting', 3,
  $json${
@@ -286,7 +248,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
   },
   "questions": [
     {
-      "q": "Son las 9:00. Entras en el café. Dices:",
+      "q": "Son las 9:00. Entras en la panadería. Dices:",
       "options": [
         "Buenos días",
         "Buenas noches",
@@ -295,7 +257,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "answer": 0
     },
     {
-      "q": "Son las 20:00. Llegas al hotel. Dices:",
+      "q": "Son las 20:00. Vuelves a casa. Dices:",
       "options": [
         "Buenos días",
         "Buenas tardes",
@@ -304,7 +266,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "answer": 2
     },
     {
-      "q": "Hablas con la profesora. Es una situación formal. Dices:",
+      "q": "Hablas con Javier por primera vez. Dices:",
       "options": [
         "¿Qué tal?",
         "¿Cómo está usted?",
@@ -341,7 +303,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
   },
   "items": [
     {
-      "text": "— [Buenos] días, señora García. ¿Cómo está?",
+      "text": "— [Buenos] días, Javier. ¿Cómo está?",
       "hint": "saludo de la mañana"
     },
     {
@@ -349,7 +311,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "hint": "dar las gracias"
     },
     {
-      "text": "— [Buenas] tardes, Pablo. ¿Qué tal?",
+      "text": "— [Buenas] tardes, señora García. ¿Qué tal?",
       "hint": "saludo de la tarde"
     },
     {
@@ -397,11 +359,11 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
   ],
   "notes": "Fast round; then ask them to produce one phrase for each column without looking. English speakers: don't translate ‘how are you?’ literally; both chunks are fixed."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010118', '00000000-0000-4000-8000-000000001011', 8, 'rehearse', 'say',
- 'Say it: at the café', 8,
+ 'Say it: en la panadería', 8,
  $json${
   "instructions": {
-    "en": "You are Elena at the café. Listen to Javier, then tap the microphone and say your lines out loud. Keep the h silent and the vowels clean.",
-    "ru": "Ты Елена в кафе. Послушай Хавьера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, гласные — чисто."
+    "en": "You are Elena at the bakery. Listen to Javier, then tap the microphone and say your lines out loud. Keep the h silent and the vowels clean.",
+    "ru": "Ты Елена в пекарне. Послушай Хавьера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, гласные — чисто."
   },
   "student": "Elena",
   "lines": [
@@ -457,42 +419,42 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
   ],
   "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill ¿Y usted? with a falling, polite melody; don't let it sound like a question to a friend. h in hasta is silent. English speakers: no aspiration on the t in hasta or the p in por favor. Russian speakers: keep the o in por round, not reduced."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010119', '00000000-0000-4000-8000-000000001011', 9, 'produce', 'speak',
- 'Your turn: at the café', 6,
+ 'Your turn: at the bakery', 6,
  $json${
-  "prompt": "Estás en un café en Madrid. Saluda al camarero, pregunta cómo está, pide un café y despídete.",
+  "prompt": "Estás en la panadería de Javier. Saluda, pregunta cómo está, pide un café y un croissant y despídete.",
   "tips": {
     "en": "Use one greeting for the time of day, one question, one order and one goodbye. Aim for 4–5 sentences.",
     "ru": "Используй одно приветствие по времени, один вопрос, один заказ и одно прощание. Скажи 4–5 предложений."
   },
   "useful": [
-    "Buenos días / Buenas tardes",
-    "¿Qué tal? / ¿Cómo está usted?",
-    "Un café con leche, por favor",
+    "Buenos días",
+    "¿Cómo está usted?",
+    "Un croissant y un café con leche, por favor",
     "Gracias. ¡Hasta luego!"
   ],
-  "notes": "Live: play the barista. Answer in role, then push one follow-up: ¿Algo más? ¿Para tomar aquí o para llevar? Keep it warm, not an exam."
+  "notes": "Live: play Javier. Answer in role, then push one follow-up: ¿Algo más? ¿Para tomar aquí o para llevar? Keep it warm, not an exam."
 }$json$::jsonb),('00000000-0000-4000-8000-000000010120', '00000000-0000-4000-8000-000000001011', 10, 'produce', 'roleplay',
- 'First day in Madrid', 7,
+ 'La panadería', 7,
  $json${
   "situation": {
-    "en": "It's your first day at a language school in Madrid. You meet the receptionist (formal), a classmate (informal) and the teacher (formal).",
-    "ru": "Твой первый день в языковой школе в Мадриде. Ты знакомишься с администратором (формально), одногруппником (неформально) и преподавателем (формально)."
+    "en": "It is 8:30 at the bakery. You are at the counter and you want coffee and a croissant.",
+    "ru": "8:30 утра, пекарня. Ты у прилавка и хочешь кофе и круассан."
   },
   "student_role": {
-    "en": "Greet each person, ask how they are, and say goodbye. Choose tú or usted each time.",
-    "ru": "Поздоровайся с каждым, спроси, как дела, и попрощайся. Каждый раз выбирай tú или usted."
+    "en": "Greet the baker, ask how he is, order coffee and a croissant, and say goodbye. Choose tú or usted.",
+    "ru": "Поздоровайся с пекарем, спроси, как дела, закажи кофе и круассан и попрощайся. Выбери tú или usted."
   },
   "teacher_role": {
-    "en": "Play the three people. Change your register: formal with the receptionist and teacher, informal with the classmate. React naturally and correct only the register or the greeting.",
-    "ru": "Сыграй трёх человек. Меняй регистр: формально с администратором и преподавателем, неформально с одногруппником. Реагируй естественно и исправляй только регистр или приветствие."
+    "en": "Play Javier, the baker. Greet the customer, ask ¿algo más?, give the order and say goodbye. React naturally.",
+    "ru": "Сыграй Хавьера, пекаря. Поздоровайся, спроси «¿Algo más?», отдай заказ и попрощайся. Реагируй естественно."
   },
   "useful": [
     "Buenos días, ¿cómo está usted?",
-    "¡Hola! ¿Qué tal?",
-    "Mucho gusto",
-    "Hasta luego / Hasta mañana"
+    "Un croissant y un café con leche, por favor",
+    "¿Algo más?",
+    "Gracias. ¡Hasta luego!"
   ],
-  "notes": "Live: set up three quick stations around the room or on screen. The target is the tú/usted choice, not perfect grammar. If the student uses tú with the teacher, respond a little more formally so they hear the mismatch; then ask them to try again."
+  "notes": "Live: one place, one mission. The target is the greeting/order/goodbye sequence and the tú/usted choice. If the student uses tú with Javier, answer a little more formally so they hear the mismatch; then try again."
 }$json$::jsonb)
 on conflict (id) do update set
   position = excluded.position,
