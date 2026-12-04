@@ -31,12 +31,12 @@
       lesson: 2,
     },
     panaderia: {
-      name: 'La Mallorquina',
-      realName: 'La Mallorquina',
-      address: 'Puerta del Sol, 8',
-      x: 1058.1,
-      y: 568.1,
-      node: 4562,
+      name: 'Tiketiko',
+      realName: 'Tiketiko',
+      address: 'C. de Segovia, 1',
+      x: 570.0,
+      y: 995.0,
+      node: 891,
       lesson: 1,
     },
   };
@@ -44,19 +44,18 @@
 
   const PLACE_STORIES = {
     1: {
-      rating: '4.1',
-      reviews: '13,728',
-      category: { en: 'Historic bakery', ru: 'Историческая пекарня' },
+      category: { en: 'Independent bakery', ru: 'Независимая пекарня' },
       quote: {
-        en: 'Everything we tried was delicious, especially the napolitana de chocolate. The queue is long, but worth it.',
-        ru: 'Всё, что мы попробовали, было очень вкусно, особенно наполитана с шоколадом. Очередь длинная, но оно того стоит.',
+        en: 'The caramelised pork shiopan is, in our opinion, the best we have tried.',
+        ru: 'Шиопан с карамелизированной свининой, по нашему мнению, лучший из тех, что мы пробовали.',
       },
-      attribution: { en: 'Miguel · TripAdvisor review', ru: 'Miguel · отзыв TripAdvisor' },
+      attribution: { en: 'Madrid Diferente · local review', ru: 'Madrid Diferente · местный обзор' },
       signature: {
-        en: 'Chocolate napolitana + café con leche',
-        ru: 'Наполитана с шоколадом + кофе с молоком',
+        en: 'Caramel pork shiopan + ube matcha',
+        ru: 'Шиопан с карамелизированной свининой + убэ-матча',
       },
-      maps: 'https://www.google.com/maps/search/?api=1&query=La%20Mallorquina%20Puerta%20del%20Sol%208%20Madrid',
+      maps: 'https://tiketiko.com/',
+      linkLabel: { en: 'Visit Tiketiko', ru: 'Сайт Tiketiko' },
     },
     2: {
       rating: '4.8',
@@ -202,7 +201,7 @@
         ru: 'Послушай фразу из урока',
       },
       img: '../media/lessons/a1-u0-l1/bakery-1.webp',
-      placeEyebrow: { en: 'Bakery · La Mallorquina', ru: 'Пекарня · La Mallorquina' },
+      placeEyebrow: { en: 'Bakery · Tiketiko', ru: 'Пекарня · Tiketiko' },
       kind: 'bakery',
       duration: { en: '5–8 min', ru: '5–8 мин' },
       reward: 50,
@@ -1169,7 +1168,8 @@
     doodleAwning(parent, 982, 586, '#b4552d', 1.25);
     doodleCafeTable(parent, 982, 606, 1.4);
     doodlePerson(parent, 1032, 620, '#6f9b75', { bag: true, scale: 1.2 });
-    doodleBakeryShop(parent, 1010, 535, 1.15, 'LA MALLORQUINA');
+    doodleBakeryShop(parent, 550, 975, 1.15, 'TIKETIKO');
+    doodleBakeryBasket(parent, 600, 982, 1.2);
     doodlePerson(parent, 560, 606, '#315edb', { scale: 1.2 });
 
     // Puerta del Sol
@@ -1919,13 +1919,22 @@
     $('#sheetGemBadgeLabel').textContent = done
       ? T('Local tip unlocked', 'Локальный совет открыт')
       : T('Featured local', 'Место из подборки');
-    $('#sheetGemRating').textContent = place.rating;
-    $('#sheetGemCount').textContent = `· ${place.reviews} ${T('Google reviews', 'отзывов Google')}`;
+    const hasRating = !!place.rating;
+    $('#sheetGemRatingWrap').hidden = !hasRating;
+    $('#sheetGemCategory').hidden = hasRating;
+    if (hasRating) {
+      $('#sheetGemRating').textContent = place.rating;
+      $('#sheetGemCount').textContent = `· ${place.reviews} ${T('Google reviews', 'отзывов Google')}`;
+    } else {
+      $('#sheetGemCategory').textContent = place.category[state.lang];
+    }
     $('#sheetGemQuote').textContent = `“${place.quote[state.lang]}”`;
     $('#sheetGemSource').textContent = place.attribution[state.lang];
     $('#sheetGemSignature').textContent = `${T('Try', 'Попробуй')}: ${place.signature[state.lang]}`;
     $('#sheetGemMaps').href = place.maps;
-    $('#sheetGemMapsLabel').textContent = T('Open in Google Maps', 'Открыть в Google Maps');
+    $('#sheetGemMapsLabel').textContent = place.linkLabel
+      ? place.linkLabel[state.lang]
+      : T('Open in Google Maps', 'Открыть в Google Maps');
   }
 
   function fillLiveMission(target) {

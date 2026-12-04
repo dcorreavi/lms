@@ -604,6 +604,8 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
    so it does not cover the clock tower. */
 .poi[data-id="cafe"] .tag { left: -30px; top: 8px; transform: translateX(-100%); }
 .poi[data-id="cafe"] .tag::before { display: none; }
+.poi[data-id="panaderia"] .tag { top: auto; bottom: 68px; }
+.poi[data-id="panaderia"] .tag::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
 
 .pin .num {
   position: absolute;
@@ -1096,6 +1098,7 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
   color: #6B4A00;
 }
 .lg-badge svg { width: 11px; height: 11px; color: var(--gold); }
+.lg-category { font-size: 10px; color: var(--muted); }
 .lg-rating { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
 .lg-rating svg { width: 12px; height: 12px; color: var(--gold); }
 .lg-rating b { font: 700 12px/1 'Onest', sans-serif; color: #555A66; }
@@ -1391,6 +1394,8 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
 
   .poi[data-id="cafe"] .tag { left: -32px; transform: translateX(-100%); }
   .poi[data-id="cafe"] .tag::before { display: none; }
+.poi[data-id="panaderia"] .tag { top: auto; bottom: 68px; }
+.poi[data-id="panaderia"] .tag::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
   .poi.discovery .tag { display: none; }
 }
 

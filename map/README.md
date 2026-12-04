@@ -83,7 +83,7 @@ real OSM positions rather than invented scenery:
 - **Casa de Correos** and its clock tower at Puerta del Sol
 - **El Oso y el Madroño**
 - **San Ginés** churros cart
-- The **La Mallorquina** bakery and **Hey My Coffee** café shopfronts
+- The **Tiketiko** bakery and **Hey My Coffee** café shopfronts
 
 Each one has a hand-lettered label in the same Caveat/ink language as the rest
 of the map. The drawings are illustrations, not new geography: the streets,
@@ -127,22 +127,22 @@ Sol / Austrias area:
 
 | Mission | Real place | Google | Signature order |
 |---|---|---|---|
-| 1 · panadería | **La Mallorquina**, Puerta del Sol, 8 | **4.1★** · 13,728 reviews | Chocolate napolitana + café con leche |
+| 1 · panadería | **Tiketiko**, C. de Segovia, 1 | Not listed yet | Caramel pork shiopan + ube matcha |
 | 2 · café | **Hey My Coffee - Sol**, C. de Tetuán, 22 | **4.8★** · 858 reviews | Flat white + blueberry banana cake |
 
 Sources checked for the demo:
 
 - [Hey My Coffee - Sol rating and reviews](https://www.top-rated.online/cities/Madrid/place/p/13812421/Hey+My+Coffee+-+Sol?scope=general&facet=education#1)
 - [Hey My Coffee on Roaster Route](https://roasterroute.com/spain/hey-my-coffee-sol/)
-- [La Mallorquina Google rating](https://wanderlog.com/sv/place/details/48739/la-mallorquina#2)
-- [La Mallorquina reviews](https://carta.menu/restaurants/madrid-2/la-mallorquina-1/reviews)
+- [Tiketiko official site](https://tiketiko.com/)
+- [Tiketiko editorial review](https://verydiferente.com/comer-y-beber/tiketiko-una-pasteleria-asiatica-en-el-madrid-de-los-austrias/)
 
-The mission card now carries a **Featured local** block: the Google rating, a
-real review quote, the signature order and a link to Google Maps. The coffee
-quote is from **Sam L. on Google**. The La Mallorquina quote is from **Miguel
-on TripAdvisor**, clearly attributed; its Google rating is shown separately.
-Ratings were checked on 4 December 2026 — verify them with the venue before
-publishing.
+The mission card now carries a **Featured local** block: for Google-listed
+places it shows the Google rating and review count; for Tiketiko it shows
+**Independent bakery** and links to the bakery's own site, because Tiketiko has
+no Google Maps listing yet. The coffee quote is from **Sam L. on Google**; the
+Tiketiko quote is from **Madrid Diferente**, clearly attributed. Ratings were
+checked on 4 December 2026 — verify them with the venue before publishing.
 
 This is the pitch slot: the card is a native recommendation the venue can own,
 with a direct Google Maps link. The student gets a real place to visit; the
@@ -224,7 +224,7 @@ smooth continuous zoom, vector tile hosting or much larger city coverage.
   The discovery pins show how a second location type behaves without changing
   the lesson path.
 - The café lesson has six Madrid scenes; the bakery lesson has four. This map
-  starts with the two production stops, La Mallorquina and Hey My Coffee; the same map
+  starts with the two production stops, Tiketiko and Hey My Coffee; the same map
   can grow east when the next unit opens.
 - The map's location mapping currently lives in `data/lesson-locations.js`. The
   next step for production is the same fields in a Supabase `lesson_locations`
