@@ -10,7 +10,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { CLIENT_ID, CLIENT_SECRET, REDIRECT_URI, SCOPES, sign, same } from '../_shared/google.ts';
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-const ORIGINS = ['https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
+const ORIGINS = ['https://app.espanolsimple.online', 'https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 
 const cors = (origin: string) => ({
   'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],

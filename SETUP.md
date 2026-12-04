@@ -35,22 +35,22 @@ These are the steps only you can do, because they happen in your own accounts. E
 
 Go to **Authentication → URL Configuration**.
 
-- **Site URL:** `https://app.learnspanishwithdaniel.xyz`
+- **Site URL:** `https://app.espanolsimple.online`
 - **Redirect URLs**: add both:
   - `http://localhost:8766/**` (for previewing on your Mac)
-  - `https://app.learnspanishwithdaniel.xyz/**`
+  - `https://app.espanolsimple.online/**`
 
 ## 5. Send the sign-in emails through Brevo
 
 Out of the box, Supabase only sends emails to your own address and only a few per hour. Your Brevo account fixes that, and its free plan sends 300 emails a day.
 
 **In Brevo:**
-1. **Senders, Domains & Dedicated IPs → Domains**: check that `learnspanishwithdaniel.xyz` is verified. If it isn't, Brevo shows you the DNS records to add.
-2. **Senders**: add `hola@learnspanishwithdaniel.xyz` (or whatever address you'd like) with the name **Español con Daniel**.
+1. **Senders, Domains & Dedicated IPs → Domains**: check that `espanolsimple.online` is verified. If it isn't, Brevo shows you the DNS records to add.
+2. **Senders**: add `hola@espanolsimple.online` (or whatever address you'd like) with the name **Español con Daniel**.
 3. **SMTP & API → SMTP** tab: note the **SMTP server** (`smtp-relay.brevo.com`), **port** (`587`) and **login**. Click **Generate a new SMTP key** and copy it.
 
 **In Supabase:** go to **Authentication → Emails → SMTP Settings** and switch on **Enable custom SMTP**.
-- Sender email: `hola@learnspanishwithdaniel.xyz` · Sender name: `Español con Daniel`
+- Sender email: `hola@espanolsimple.online` · Sender name: `Español con Daniel`
 - Host: `smtp-relay.brevo.com` · Port: `587`
 - Username: your Brevo SMTP login · Password: the SMTP key
 - Save.
@@ -91,11 +91,11 @@ Your sign-in to Español con Daniel · Вход в Español con Daniel
    - App name: `Español con Daniel` · Support email: yours
    - Audience: **External**
    - Contact email: yours → agree → **Create**
-3. **Branding**: add your logo if you like. Under **Authorized domains**, add `learnspanishwithdaniel.xyz` and `supabase.co`. Save.
+3. **Branding**: add your logo if you like. Under **Authorized domains**, add `espanolsimple.online` and `supabase.co`. Save.
 4. **Audience**: click **Publish app**. Otherwise only test users you list can sign in.
 5. **Clients** → **Create client**:
    - Application type: **Web application** · Name: `Student area`
-   - **Authorized JavaScript origins**: `https://app.learnspanishwithdaniel.xyz` and `http://localhost:8766`
+   - **Authorized JavaScript origins**: `https://app.espanolsimple.online` and `http://localhost:8766`
    - **Authorized redirect URIs**: the Callback URL you copied from Supabase
    - **Create**. Copy the **Client ID** and **Client secret**.
 
@@ -155,7 +155,7 @@ No code needed. In Stripe: **Invoices → Create invoice**, add the customer and
 
 # Bookings: Google Calendar + Google Meet (replaces Calendly)
 
-Students book straight into your Google Calendar: free consultations on the website (`learnspanishwithdaniel.xyz/book/`), paid sessions in the student area (**Live classes**). Each booking gets a Google Meet link, and both of you get an email (through Brevo). Everything here is free: the Calendar API, Meet (one-to-one calls up to 24 hours), Supabase and Brevo's free plan.
+Students book straight into your Google Calendar: free consultations on the website (`espanolsimple.online/book/`), paid sessions in the student area (**Live classes**). Each booking gets a Google Meet link, and both of you get an email (through Brevo). Everything here is free: the Calendar API, Meet (one-to-one calls up to 24 hours), Supabase and Brevo's free plan.
 
 **Keep secret:** the Google *client secret* and the Brevo *API key*. Paste them only into Supabase's Secrets page.
 
@@ -187,7 +187,7 @@ Use a **new, separate project**, so the students' "Continue with Google" screen 
 1. Brevo → **SMTP & API** → **API keys** tab → **Generate a new API key** → name it `Booking emails` → copy it.
 2. Supabase → **Edge Functions → Secrets** → add `BREVO_API_KEY` with that value → **Save**.
 
-Emails go out from `hola@learnspanishwithdaniel.xyz` (the sender you already set up for sign-in emails). If you'd like another verified sender, add a secret `BOOKING_FROM_EMAIL` with it.
+Emails go out from `hola@espanolsimple.online` (the sender you already set up for sign-in emails). If you'd like another verified sender, add a secret `BOOKING_FROM_EMAIL` with it.
 
 ## 3. The bookings table
 
@@ -215,7 +215,7 @@ In the same tab, under **Rules**: your time zone, working hours for each day, bu
 
 ## How it works for students
 
-- **Free consultation:** every booking button on the website, the placement game and the speaking check opens `learnspanishwithdaniel.xyz/book/`. The email has a link to reschedule or cancel.
+- **Free consultation:** every booking button on the website, the placement game and the speaking check opens `espanolsimple.online/book/`. The email has a link to reschedule or cancel.
 - **Paid sessions:** in the student area, **Live classes** shows the free times for the packs they have. Booking uses one credit; cancelling in time (by default 24 hours before) gives it back. After that, moving isn't possible and a cancellation counts as used.
 - **Reminders:** about 3 hours before each session, by email.
 - **Tracking (VK Ads / Google Analytics):** website `consultation_booked` (plus `consultation_moved`, `consultation_cancelled`); student area `lms_session_booked`, `lms_session_moved`, `lms_session_cancelled`, `lms_session_join`. Create the ones you want as goals in VK Ads.

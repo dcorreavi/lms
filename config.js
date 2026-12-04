@@ -5,8 +5,8 @@
 window.LMS_CONFIG = {
   supabaseUrl: 'https://nsmbeynoqtmtbfwowzyp.supabase.co',
   supabaseKey: 'sb_publishable_-mhA6q_UKcN6reJ6gzNVZg_BcTGU1j8',
-  siteUrl: 'https://learnspanishwithdaniel.xyz',
-  bookingUrl: 'https://learnspanishwithdaniel.xyz/book/',   // free 20-min consultation: the booking page on the main site
+  siteUrl: 'https://espanolsimple.online',
+  bookingUrl: 'https://espanolsimple.online/book/',   // free 20-min consultation: the booking page on the main site
   whatsapp: '34632274353',     // +34 632 274 353 — international format, digits only (no +)
   vkPixel: '3812030',          // same VK Ads pixel as the main site
 

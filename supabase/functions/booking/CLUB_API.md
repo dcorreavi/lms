@@ -1,10 +1,10 @@
 # Speaking club: what the club page sends and gets back
 
-The page is `learnspanishwithdaniel.xyz/speaking-club/` (site repo, `speaking-club/index.html`, built from Daniel's design). This is everything it needs from the backend.
+The page is `espanolsimple.online/speaking-club/` (site repo, `speaking-club/index.html`, built from Daniel's design). This is everything it needs from the backend.
 
 **Where:** `POST https://nsmbeynoqtmtbfwowzyp.supabase.co/functions/v1/booking`
 **Headers:** `Content-Type: application/json`, `apikey: <the public sb_publishable_… key>`
-The page must be served from `https://learnspanishwithdaniel.xyz` (or `http://localhost:8765` while previewing). Other sites are refused.
+The page must be served from `https://espanolsimple.online` (or `http://localhost:8765` while previewing). Other sites are refused.
 
 Errors come back as a non-200 status with `{ "error": "<code>" }`.
 
@@ -60,7 +60,7 @@ Errors come back as a non-200 status with `{ "error": "<code>" }`.
 
 ## 3. Cancel a place (link in the emails)
 
-The emails link to `https://learnspanishwithdaniel.xyz/speaking-club/?s=<id>&t=<code>&lang=ru|en`, so the page must handle those parameters.
+The emails link to `https://espanolsimple.online/speaking-club/?s=<id>&t=<code>&lang=ru|en`, so the page must handle those parameters.
 
 ```json
 { "action": "club_get", "id": "<s>", "token": "<t>" }

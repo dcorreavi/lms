@@ -18,12 +18,14 @@ import { accessToken, busyTimes, createEvent, deleteEvent, moveEvent, NotConnect
 
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 const BREVO_KEY = Deno.env.get('BREVO_API_KEY') ?? '';
-const FROM = { name: 'Español con Daniel', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@learnspanishwithdaniel.xyz' };
-const SITE = 'https://learnspanishwithdaniel.xyz';
-const APP = 'https://app.learnspanishwithdaniel.xyz';
+const FROM = { name: 'Español con Daniel', email: Deno.env.get('BOOKING_FROM_EMAIL') || 'hola@espanolsimple.online' };
+const SITE = 'https://espanolsimple.online';
+const APP = 'https://app.espanolsimple.online';
 // localhost ports: previewing the site on Daniel's Mac (8775 when 8765 is already in use).
-const SITE_ORIGINS = ['https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz', 'http://localhost:8765', 'http://localhost:8775'];
-const APP_ORIGINS = ['https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
+const SITE_ORIGINS = ['https://espanolsimple.online', 'https://www.espanolsimple.online',
+  'https://learnspanishwithdaniel.xyz', 'https://www.learnspanishwithdaniel.xyz',
+  'http://localhost:8765', 'http://localhost:8775'];
+const APP_ORIGINS = ['https://app.espanolsimple.online', 'https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 const ORIGINS = [...SITE_ORIGINS, ...APP_ORIGINS];
 
 const DURATION = { consultation: 20, speaking: 25, one_to_one: 50 } as const;   // minutes
@@ -352,7 +354,7 @@ function icsFile(e: { uid: string; sequence: number; start: string; end: string;
   const t = (v: string) => v.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
   return [
     'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Espanol con Daniel//Booking//EN', `METHOD:${e.method}`, 'BEGIN:VEVENT',
-    `UID:${e.uid}@learnspanishwithdaniel.xyz`, `SEQUENCE:${e.sequence + (e.method === 'CANCEL' ? 1 : 0)}`, `DTSTAMP:${gcal(Date.now())}`,
+    `UID:${e.uid}@espanolsimple.online`, `SEQUENCE:${e.sequence + (e.method === 'CANCEL' ? 1 : 0)}`, `DTSTAMP:${gcal(Date.now())}`,
     `DTSTART:${gcal(Date.parse(e.start))}`, `DTEND:${gcal(Date.parse(e.end))}`, `SUMMARY:${t(e.title)}`,
     ...(e.url ? [`LOCATION:${t(e.url)}`, `URL:${e.url}`, `DESCRIPTION:${t(e.where + ': ' + e.url)}`] : []),
     `STATUS:${e.method === 'CANCEL' ? 'CANCELLED' : 'CONFIRMED'}`, 'END:VEVENT', 'END:VCALENDAR', '',

@@ -1,6 +1,6 @@
 # Student area (LMS) for Español con Daniel
 
-The logged-in part of the business: leads and students sign in, then (later) do self-study lessons, book live classes and read feedback. It will be served at https://app.learnspanishwithdaniel.xyz. The public site lives in `~/dev/learnspanishwithdaniel`.
+The logged-in part of the business: leads and students sign in, then (later) do self-study lessons, book live classes and read feedback. It will be served at https://app.espanolsimple.online. The public site lives in `~/dev/learnspanishwithdaniel`.
 
 ## About me (the owner)
 

@@ -12,7 +12,7 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY') ?? '', { httpClient:
 const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
 
 // Pages allowed to start a payment and to be sent back to afterwards.
-const ORIGINS = ['https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
+const ORIGINS = ['https://app.espanolsimple.online', 'https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 const ITEMS = ['self_study_1', 'self_study_2', 'self_study_3', 'speaking_4', 'speaking_8', 'speaking_16', 'one_to_one_4', 'one_to_one_8', 'one_to_one_16'];
 const SELF_STUDY_LEVELS = ['A2', 'B1', 'B2'];
 

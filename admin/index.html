@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Editor · Español con Daniel</title>
-<link rel="icon" type="image/png" sizes="512x512" href="https://learnspanishwithdaniel.xyz/favicon.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -679,7 +679,7 @@ async function clubCard(){
     <td>${x.status==='cancelled'?`<button class="btn line" data-creopen="${x.starts_at}" style="min-height:30px;font-size:13px">Reopen</button>`:`<button class="btn danger" data-ccancel="${x.starts_at}" style="min-height:30px;font-size:13px">Cancel date</button>`}</td></tr>`};
   const n=(k,label,min,max,help)=>`<div class="field"><label for="cs_${k}">${label}</label><input type="number" id="cs_${k}" min="${min}" max="${max}" value="${esc(c[k])}">${help?`<p class="help">${help}</p>`:''}</div>`;
   el.innerHTML=`<h3 style="margin-bottom:6px">Speaking club</h3>
-    <p class="help" style="font-size:13.5px;margin-bottom:12px">A group call on Jitsi Meet every ${WD[c.weekday-1]} at ${esc(c.start_time)} (${esc(tz)}), ${c.duration_min} min. People sign up on <a href="https://learnspanishwithdaniel.xyz/speaking-club/" target="_blank" rel="noopener">the website’s club page</a>; it stops taking sign-ups at <b>${c.online_limit}</b>, and you can add people here up to <b>${c.capacity}</b>. Each date is in your Google Calendar from the first sign-up, and one-to-one bookings can’t take that time. <b>On the night:</b> open the Jitsi room and sign in there (Google is fine) so you’re the host and can open breakout rooms.</p>
+    <p class="help" style="font-size:13.5px;margin-bottom:12px">A group call on Jitsi Meet every ${WD[c.weekday-1]} at ${esc(c.start_time)} (${esc(tz)}), ${c.duration_min} min. People sign up on <a href="https://espanolsimple.online/speaking-club/" target="_blank" rel="noopener">the website’s club page</a>; it stops taking sign-ups at <b>${c.online_limit}</b>, and you can add people here up to <b>${c.capacity}</b>. Each date is in your Google Calendar from the first sign-up, and one-to-one bookings can’t take that time. <b>On the night:</b> open the Jitsi room and sign in there (Google is fine) so you’re the host and can open breakout rooms.</p>
     ${sess?(sess.length?`<table><thead><tr><th>When (${esc(tz)})</th><th>Places</th><th>Who’s coming</th><th></th><th></th></tr></thead><tbody>${sess.map(dateRow).join('')}</tbody></table>`:'<p class="help">The club is switched off, so no dates are open.</p>'):`<p class="err">${esc(fnError(list.error))}</p>`}
     <p class="err" id="c_err" style="margin-top:8px"></p>
     <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600">Club rules</summary><form id="cs" style="margin-top:12px">
