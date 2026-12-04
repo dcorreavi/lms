@@ -382,12 +382,12 @@ function presentBody(a,c,instr){
     <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
   if(a.type==='dialogue'){const lines=c.lines||[],names=[...new Set(lines.map(l=>l.who))],g=opts(c.gist_opts),audio=lines.some(l=>l.audio);
     return `${instr}${c.img?`<img class="scene" src="${esc(c.img)}" alt="" loading="lazy">`:''}
-    ${B(c.gist_q)&&g.length>1?`<div class="box" data-gist><div class="lbl" style="margin-top:0">${audio?T('Listen and answer','Послушай и ответь'):T('Read and answer','Прочитай и ответь')}</div>
-      <div class="q-t">${esc(B(c.gist_q))}</div><div class="opts">${g.map((o,j)=>`<button class="o" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`:''}
     ${audio?`<div class="row" style="margin:0 0 14px"><button class="btn line play" data-playall>${spk} <span>${T('Play the conversation','Включить диалог')}</span></button></div>`:''}
     <div class="chat" data-chat>${lines.map((l,i)=>`<div class="bub ${names.indexOf(l.who)%2?'r':''}" data-line="${i}"><div class="who">${esc(l.who)}</div>
       <div class="tx" lang="es">${toks(l.es)}</div><div class="tr" hidden>${esc(EN?l.en:(l.ru||l.en))}</div>
       <div class="tools">${l.audio?`<button class="mini" data-say="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}${(EN?l.en:(l.ru||l.en))?`<button class="mini" data-tr="${i}" hidden>${T('Translation','Перевод')}</button>`:''}</div></div>`).join('')}</div>
+    ${B(c.gist_q)&&g.length>1?`<div class="box" data-gist><div class="lbl" style="margin-top:0">${audio?T('Listen and answer','Послушай и ответь'):T('Read and answer','Прочитай и ответь')}</div>
+      <div class="q-t">${esc(B(c.gist_q))}</div><div class="opts">${g.map((o,j)=>`<button class="o" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`:''}
     <div class="box" data-notice hidden style="margin:16px 0 0"></div>
     <div class="row" data-end hidden><button class="btn line" data-dlgdone>${T('Got it','Понятно')} ✓</button><span class="score" data-score></span></div>${notesHTML(c)}`}
   if(a.type==='discover'){const rows=(c.table||[]).map(r=>String(r).split('|').map(x=>x.trim()));
