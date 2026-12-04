@@ -93,6 +93,8 @@ mark,.chat.hl .w[data-t]{background:#FFE7A3;color:inherit;font-weight:700;border
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .pgrid button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:#fff}
 .pgrid button.right{border-color:var(--ok)}.pgrid button.no{border-color:var(--bad);animation:sh .3s}
+.pgrid .pcap{display:block;padding:7px 9px 9px;background:#fff;font-size:12.5px;line-height:1.25;color:var(--soft);text-align:center}
+.pgrid button.right .pcap{background:var(--ok-bg);color:#14532D}.pgrid button.no .pcap{background:var(--bad-bg);color:var(--bad)}
 /* dialogue */
 .scene{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%;border-radius:12px;margin-bottom:14px;background:#F2E3C6}
 .chat{display:grid;gap:10px}
@@ -375,7 +377,7 @@ function playUrl(url,el,then){stopAudio();if(!url){if(then)then();return}const t
   player.play().catch(()=>{if(tok!==playTok)return;if(el)el.classList.remove('playing');if(then)setTimeout(then,1200)})}   // blocked or missing audio: carry on
 
 function presentBody(a,c,instr){
-  if(a.type==='pictures')return `${instr}<div class="pc">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
+  if(a.type==='pictures')return `${instr}<div class="pc" style="grid-template-columns:repeat(${(c.cards||[]).length===4?2:3},1fr)">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
       ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<div class="cap">${x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:''}<span class="tap">${x.audio?spk+' '+T('Tap to listen','Нажми и послушай'):T('Tap to read','Нажми и прочитай')}</span></div></button>`).join('')}</div>
     <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
   if(a.type==='dialogue'){const lines=c.lines||[],names=[...new Set(lines.map(l=>l.who))],g=opts(c.gist_opts),audio=lines.some(l=>l.audio);
@@ -414,7 +416,7 @@ function bindPictures(a,el,c){
     const draw=()=>{const x=cards[rounds[r]];missed=false;
       box.innerHTML=`<div class="pcheck"><h4>${T(`Picture ${r+1} of ${rounds.length}`,`Картинка ${r+1} из ${rounds.length}`)}</h4>
         <div class="say">${x.audio?`<button class="btn line play" data-again>${spk} ${T('Listen again','Ещё раз')}</button>`:`<span lang="es">${esc(plainEs(x.es))}</span>`}</div>
-        <div class="pgrid">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}</button>`).join('')}</div></div>`;
+        <div class="pgrid" style="grid-template-columns:repeat(${Math.min(cards.length,2)},1fr)">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}<span class="pcap">${esc(EN?cards[i].en:(cards[i].ru||cards[i].en))}</span></button>`).join('')}</div></div>`;
       if(x.audio){playUrl(x.audio);box.querySelector('[data-again]').onclick=()=>playUrl(x.audio)}
       box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(+b.dataset.pick===rounds[r]){b.classList.add('right');if(!missed)first++;
           box.querySelectorAll('[data-pick]').forEach(z=>z.disabled=true);setTimeout(()=>{r++;r<rounds.length?draw():finish()},650)}
