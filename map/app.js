@@ -31,12 +31,12 @@
       lesson: 2,
     },
     panaderia: {
-      name: 'Tiketiko',
-      realName: 'Tiketiko',
-      address: 'C. de Segovia, 1',
-      x: 570.0,
-      y: 995.0,
-      node: 891,
+      name: 'La Mallorquina',
+      realName: 'La Mallorquina',
+      address: 'Puerta del Sol, 8',
+      x: 1058.1,
+      y: 568.1,
+      node: 4562,
       lesson: 1,
     },
   };
@@ -44,19 +44,19 @@
 
   const PLACE_STORIES = {
     1: {
-      rating: '5.0',
-      reviews: '222',
-      category: { en: 'Top-rated bakery', ru: 'Пекарня' },
+      rating: '4.1',
+      reviews: '13,728',
+      category: { en: 'Historic bakery', ru: 'Историческая пекарня' },
       quote: {
-        en: 'The caramelised pork shiopan is, in our opinion, the best we have tried.',
-        ru: 'Шиопан с карамелизированной свининой, по нашему мнению, лучший из тех, что мы пробовали.',
+        en: 'Everything we tried was delicious, especially the napolitana de chocolate. The queue is long, but worth it.',
+        ru: 'Всё, что мы попробовали, было очень вкусно, особенно наполитана с шоколадом. Очередь длинная, но оно того стоит.',
       },
-      attribution: { en: 'Madrid Diferente · local review', ru: 'Madrid Diferente · местный обзор' },
+      attribution: { en: 'Miguel · TripAdvisor review', ru: 'Miguel · отзыв TripAdvisor' },
       signature: {
-        en: 'Caramel pork shiopan + ube matcha',
-        ru: 'Шиопан с карамелизированной свининой + убэ-матча',
+        en: 'Chocolate napolitana + café con leche',
+        ru: 'Наполитана с шоколадом + кофе с молоком',
       },
-      maps: 'https://www.google.com/maps/search/?api=1&query=Tiketiko%20C.%20de%20Segovia%201%20Madrid',
+      maps: 'https://www.google.com/maps/search/?api=1&query=La%20Mallorquina%20Puerta%20del%20Sol%208%20Madrid',
     },
     2: {
       rating: '4.8',
@@ -202,7 +202,7 @@
         ru: 'Послушай фразу из урока',
       },
       img: '../media/lessons/a1-u0-l1/bakery-1.webp',
-      placeEyebrow: { en: 'Bakery · Tiketiko', ru: 'Пекарня · Tiketiko' },
+      placeEyebrow: { en: 'Bakery · La Mallorquina', ru: 'Пекарня · La Mallorquina' },
       kind: 'bakery',
       duration: { en: '5–8 min', ru: '5–8 мин' },
       reward: 50,
@@ -1169,10 +1169,7 @@
     doodleAwning(parent, 982, 586, '#b4552d', 1.25);
     doodleCafeTable(parent, 982, 606, 1.4);
     doodlePerson(parent, 1032, 620, '#6f9b75', { bag: true, scale: 1.2 });
-    doodleBakeryShop(parent, 550, 975, 1.15, 'TIKETIKO');
-    doodleBakeryBasket(parent, 600, 982, 1.2);
-    doodleAwning(parent, 588, 570, '#a7771e', 1.25);
-    doodleBakeryBasket(parent, 588, 592, 1.45);
+    doodleBakeryShop(parent, 1010, 535, 1.15, 'LA MALLORQUINA');
     doodlePerson(parent, 560, 606, '#315edb', { scale: 1.2 });
 
     // Puerta del Sol

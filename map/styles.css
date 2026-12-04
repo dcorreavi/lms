@@ -604,9 +604,6 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
    so it does not cover the clock tower. */
 .poi[data-id="cafe"] .tag { left: -30px; top: 8px; transform: translateX(-100%); }
 .poi[data-id="cafe"] .tag::before { display: none; }
-/* Tiketiko is near the bottom edge; put its label above the pin. */
-.poi[data-id="panaderia"] .tag { top: auto; bottom: 68px; }
-.poi[data-id="panaderia"] .tag::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
 
 .pin .num {
   position: absolute;
@@ -1394,11 +1391,6 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
 
   .poi[data-id="cafe"] .tag { left: -32px; transform: translateX(-100%); }
   .poi[data-id="cafe"] .tag::before { display: none; }
-/* Tiketiko is near the bottom edge; put its label above the pin. */
-.poi[data-id="panaderia"] .tag { top: auto; bottom: 68px; }
-.poi[data-id="panaderia"] .tag::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
-  .poi[data-id="panaderia"] .tag { top: auto; bottom: 68px; }
-  .poi[data-id="panaderia"] .tag::before { top: auto; bottom: -5px; transform: translateX(-50%) rotate(225deg); }
   .poi.discovery .tag { display: none; }
 }
 
