@@ -780,22 +780,31 @@ function pricing(){
   /* --- The whole self-study course --- */
   let course='';
   if(courseOn){
-    const code=codeOf(trialE.level_id),i=CODES.indexOf(code),ss=P.selfStudy||{},later=P.selfStudyLater||{},max=Math.min(3,4-i);
-    const ns=[1,2,3].filter(n=>n<=max&&ss[n]),one=ss[1];
-    const live=(P.oneToOne||[]).map(p=>p.each),liveLo=Math.min(...live),liveHi=Math.max(...live),perLo=ss[max]/(60*max);
-    course=`<div class="plans n${ns.length}">${ns.map(n=>card({
-        title:CODES.slice(i,i+n).join(' + '),
-        sub:n===1?T('1 level · 60 lessons','1 уровень · 60 уроков'):T(`${n} levels · ${60*n} lessons`,`${n} уровня · ${60*n} уроков`),
-        price:ss[n],was:P.selfStudyEarlyAccess&&later[n]>ss[n]?later[n]:0,
-        unit:T(`$${per2(ss[n]/(60*n))} per lesson`,`$${per2(ss[n]/(60*n))} за урок`),
-        save:n>1&&one*n>ss[n]?T(`Save $${one*n-ss[n]} vs one level at a time`,`Экономия $${one*n-ss[n]}`):'',
-        top:n>1&&n===max,flag:n>1&&n===max?T('Best value','Выгоднее всего'):'',
-        cta:T(`Unlock ${CODES.slice(i,i+n).join(' + ')}`,`Открыть ${CODES.slice(i,i+n).join(' + ')}`),item:`self_study_${n}`,from:code,
-        incl:[T(`Every lesson of ${CODES.slice(i,i+n).join(', ')}`,`Все уроки: ${CODES.slice(i,i+n).join(', ')}`),
-              T('Explanations, videos and exercises that check themselves','Объяснения, видео и упражнения с проверкой'),
-              T('Study at your own pace, on any device','В своём темпе, с любого устройства'),
-              ...(P.selfStudyEarlyAccess?[T('New lessons every week, at this price','Новые уроки каждую неделю — по этой цене')]:[])]
-      })).join('')}</div>
+    const code=codeOf(trialE.level_id),i=CODES.indexOf(code),ss=P.selfStudy||{},later=P.selfStudyLater||{},one=ss[1];
+    /* Packs: 1 level, 2 levels, and "all the way to B2".
+       The third pack means every level left from the student's level, so from A1 it is all four. */
+    const packs=[1,2,3].filter(n=>ss[n]).map(n=>{
+        const codes=n===3?CODES.slice(i):CODES.slice(i,i+n);
+        return {n,codes,count:codes.length};
+      }).filter(p=>p.n===3?p.count>=3:p.count===p.n);
+    const live=(P.oneToOne||[]).map(p=>p.each),liveLo=Math.min(...live),liveHi=Math.max(...live);
+    const perLo=Math.min(...packs.map(p=>ss[p.n]/(60*p.count)));
+    course=`<div class="plans n${packs.length}">${packs.map(p=>{
+        const {n,codes,count}=p,title=codes.join(' + '),top=packs.length>1&&p===packs[packs.length-1];
+        return card({
+          title,
+          sub:count===1?T('1 level · 60 lessons','1 уровень · 60 уроков'):T(`${count} levels · ${60*count} lessons`,`${count} уровня · ${60*count} уроков`),
+          price:ss[n],was:P.selfStudyEarlyAccess&&later[n]>ss[n]?later[n]:0,
+          unit:T(`$${per2(ss[n]/(60*count))} per lesson`,`$${per2(ss[n]/(60*count))} за урок`),
+          save:count>1&&one*count>ss[n]?T(`Save $${one*count-ss[n]} vs one level at a time`,`Экономия $${one*count-ss[n]}`):'',
+          top,flag:top?T('Best value','Выгоднее всего'):'',
+          cta:T(`Unlock ${title}`,`Открыть ${title}`),item:`self_study_${n}`,from:code,
+          incl:[T(`Every lesson of ${codes.join(', ')}`,`Все уроки: ${codes.join(', ')}`),
+                T('Explanations, videos and exercises that check themselves','Объяснения, видео и упражнения с проверкой'),
+                T('Study at your own pace, on any device','В своём темпе, с любого устройства'),
+                ...(P.selfStudyEarlyAccess?[T('New lessons every week, at this price','Новые уроки каждую неделю — по этой цене')]:[])]
+        });
+      }).join('')}</div>
       <p class="anchor">${icon(I.cam)}<span>${T(`A live 50-minute lesson costs $${liveLo}–${liveHi}. Self-study works out at <b>$${per2(perLo)}–${per2(one/60)} a lesson</b>, and you add speaking sessions with Daniel only when you want them.`,`Живой урок на 50 минут стоит $${liveLo}–${liveHi}. Самостоятельный курс — <b>$${per2(perLo)}–${per2(one/60)} за урок</b>, а разговорные сессии с Даниэлем добавляешь, только когда хочешь.`)}</span></p>`;
   }
 

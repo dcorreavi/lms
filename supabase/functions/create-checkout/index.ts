@@ -42,11 +42,13 @@ Deno.serve(async (req) => {
   if (!ITEMS.includes(item)) return reply(400, { error: 'item' });
 
   // Self-study: which levels. "2 levels" from B1 means B1 + B2; from A1 it means A1 + A2.
+  // Pack 3 is "all the way to B2": every level left, so it is four levels from A1 and three from A2.
   let levels: string[] = [];
   if (item.startsWith('self_study_')) {
     const n = Number(item.slice(-1)), from = SELF_STUDY_LEVELS.indexOf(String(body.start_level ?? ''));
-    levels = from < 0 ? [] : SELF_STUDY_LEVELS.slice(from, from + n);
-    if (levels.length !== n) return reply(400, { error: 'levels' });
+    if (from < 0) return reply(400, { error: 'levels' });
+    levels = n === 3 ? SELF_STUDY_LEVELS.slice(from) : SELF_STUDY_LEVELS.slice(from, from + n);
+    if (n === 3 ? levels.length < 3 : levels.length !== n) return reply(400, { error: 'levels' });
   }
 
   const prices = await stripe.prices.list({ lookup_keys: [item], active: true, limit: 1 });
