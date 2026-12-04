@@ -7,10 +7,10 @@
     "title": "Hola, buenos días",
     "title_en": "Hello, good morning",
     "title_ru": "Привет, доброе утро",
-    "goal": "Greet the baker, order coffee and a croissant, and say goodbye — choosing tú or usted.",
-    "goal_en": "Greet the baker, order coffee and a croissant, and say goodbye — choosing tú or usted.",
-    "goal_ru": "Поздороваться с пекарем, заказать кофе и круассан и попрощаться — выбирая tú или usted.",
-    "target": "At the bakery: buenos días, ¿qué tal?, ¿cómo está usted?, un croissant y un café con leche, por favor, gracias, hasta luego / adiós. Tú vs usted.",
+    "goal": "Greet the baker at Tiketiko, order a shiopan and a coffee, and say goodbye — choosing tú or usted.",
+    "goal_en": "Greet the baker at Tiketiko, order a shiopan and a coffee, and say goodbye — choosing tú or usted.",
+    "goal_ru": "Поздороваться с пекарем в Tiketiko, заказать шёпан и кофе и попрощаться — выбирая tú или usted.",
+    "target": "At Tiketiko: buenos días, ¿qué tal?, ¿cómo está usted?, un shiopan de matcha y pistacho, un café con crema de sal, por favor, gracias, hasta luego / adiós. Tú vs usted.",
     "variety": "Spain (Madrid). Peninsular voices; LatAm notes on the rule card.",
     "is_free": true,
     "replaces": []
@@ -39,58 +39,58 @@
       "position": 1,
       "stage": "present",
       "type": "pictures",
-      "title": "La panadería de Javier",
+      "title": "Tiketiko, calle Segovia",
       "minutes": 6,
       "_voice": "Elena",
       "_reference": 1,
       "content": {
         "instructions": {
-          "en": "Elena is going to the bakery to buy coffee and a croissant. Follow her from the door to the counter. At each moment, choose how to greet or what to say.",
-          "ru": "Елена идёт в пекарню за кофе и круассаном. Проследи её путь от двери до прилавка. В каждый момент выбирай, как поздороваться или что сказать."
+          "en": "Elena is going to Tiketiko, the Asian bake shop on Calle Segovia, to buy a shiopan and a coffee. Follow her from the door to the counter. At each moment, choose how to greet or what to say.",
+          "ru": "Елена идёт в Tiketiko — азиатскую пекарню на улице Сеговия — за шёпаном и кофе. Проследи её путь от двери до прилавка. В каждый момент выбирай, как поздороваться или что сказать."
         },
         "cards": [
           {
             "es": "[Buenos días].",
             "en": "Good morning.",
             "ru": "Доброе утро.",
-            "img": "/media/lessons/a1-u0-l1/bakery-1.webp",
-            "audio": "/media/lessons/a1-u0-l1/bakery-1.mp3",
-            "context_en": "Elena arrives at the bakery at 8:30. The door is open. What does she say as she goes in?",
-            "context_ru": "Елена приходит в пекарню в 8:30. Дверь открыта. Что она говорит, входя?",
-            "_prompt": "Elena arriving at the door of a Madrid bakery"
+            "img": "/media/lessons/a1-u0-l1/tike-1.webp",
+            "audio": "/media/lessons/a1-u0-l1/tike-1.mp3",
+            "context_en": "Elena arrives at Tiketiko at 9:00. The door is open. What does she say as she goes in?",
+            "context_ru": "Елена приходит в Tiketiko в 9:00. Дверь открыта. Что она говорит, входя?",
+            "_prompt": "Elena at the glass door of Tiketiko"
           },
           {
             "es": "Buenos días. [¿Cómo está usted?]",
             "en": "Good morning. How are you? (formal)",
             "ru": "Доброе утро. Как вы поживаете?",
-            "img": "/media/lessons/a1-u0-l1/bakery-2.webp",
-            "audio": "/media/lessons/a1-u0-l1/bakery-2.mp3",
-            "context_en": "Javier is behind the counter. Elena does not know him. How does she greet him?",
-            "context_ru": "Хавьер за прилавком. Елена его не знает. Как она с ним здоровается?",
-            "_prompt": "Elena greeting Javier at the bakery counter"
+            "img": "/media/lessons/a1-u0-l1/tike-2.webp",
+            "audio": "/media/lessons/a1-u0-l1/tike-2.mp3",
+            "context_en": "Javier is behind the counter with the shiopan. Elena does not know him. How does she greet him?",
+            "context_ru": "Хавьер за прилавком, рядом шёпаны. Елена его не знает. Как она с ним здоровается?",
+            "_prompt": "Elena greeting Javier at Tiketiko"
           },
           {
-            "es": "[Un croissant y un café con leche], por favor.",
-            "en": "A croissant and a latte, please.",
-            "ru": "Круассан и кофе с молоком, пожалуйста.",
-            "img": "/media/lessons/a1-u0-l1/bakery-3.webp",
-            "audio": "/media/lessons/a1-u0-l1/bakery-3.mp3",
-            "context_en": "Elena sees the croissants and the coffee. What does she order?",
-            "context_ru": "Елена видит круассаны и кофе. Что она заказывает?",
-            "_prompt": "Elena ordering coffee and a croissant at the bakery"
+            "es": "[Un shiopan de matcha y pistacho y un café con crema de sal], por favor.",
+            "en": "A matcha-pistachio shiopan and a coffee with salt cream, please.",
+            "ru": "Шёпан с матчей и фисташкой и кофе со сливочной солью, пожалуйста.",
+            "img": "/media/lessons/a1-u0-l1/tike-3.webp",
+            "audio": "/media/lessons/a1-u0-l1/tike-3.mp3",
+            "context_en": "Elena sees the shiopan and the coffee. What does she order?",
+            "context_ru": "Елена видит шёпаны и кофе. Что она заказывает?",
+            "_prompt": "Elena ordering a shiopan and a coffee at Tiketiko"
           },
           {
             "es": "Gracias. [¡Hasta luego!]",
             "en": "Thank you. See you later!",
             "ru": "Спасибо. До скорого!",
-            "img": "/media/lessons/a1-u0-l1/bakery-4.webp",
-            "audio": "/media/lessons/a1-u0-l1/bakery-4.mp3",
+            "img": "/media/lessons/a1-u0-l1/tike-4.webp",
+            "audio": "/media/lessons/a1-u0-l1/tike-4.mp3",
             "context_en": "Javier gives Elena her order. She says goodbye. What does she say?",
             "context_ru": "Хавьер отдаёт Елене заказ. Она прощается. Что она говорит?",
-            "_prompt": "Elena leaving the bakery with coffee and a croissant"
+            "_prompt": "Elena leaving Tiketiko with a shiopan and a coffee"
           }
         ],
-        "notes": "Live: one mission, one place. Cover the captions. At the door ask ¿Dónde está Elena? ¿Es por la mañana? At the counter ask ¿Javier es un amigo o un desconocido? (Desconocido → usted.) At the order, mime coffee and croissant. At the goodbye, contrast hasta luego and adiós. Drill the silent h and the clean vowels. Russian speakers: keep buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in hasta."
+        "notes": "Live: one mission, one real place — Tiketiko, Calle Segovia 1. Cover the captions. At the door ask ¿Dónde está Elena? ¿Es por la mañana? At the counter ask ¿Javier es un amigo o un desconocido? (Desconocido → usted.) Point at the display: these are shiopanes, round filled Asian buns — not croissants. At the order, mime the shiopan and the coffee with salt cream. At the goodbye, contrast hasta luego and adiós. Drill the silent h and the clean vowels. Russian speakers: keep buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in hasta."
       }
     },
     {
@@ -98,12 +98,12 @@
       "position": 2,
       "stage": "present",
       "type": "dialogue",
-      "title": "En el mostrador",
+      "title": "En el mostrador de Tiketiko",
       "minutes": 5,
       "content": {
         "instructions": {
-          "en": "Inside the bakery, Elena greets Javier and orders breakfast. Listen once, then read.",
-          "ru": "В пекарне Елена здоровается с Хавьером и заказывает завтрак. Сначала послушай, потом прочитай."
+          "en": "Inside Tiketiko, Elena greets Javier and orders a shiopan and a coffee. Listen once, then read.",
+          "ru": "В Tiketiko Елена здоровается с Хавьером и заказывает шёпан и кофе. Сначала послушай, потом прочитай."
         },
         "img": "/media/lessons/a1-u0-l1/scene.webp",
         "gist_q": {
@@ -111,8 +111,8 @@
           "ru": "Что заказывает Елена?"
         },
         "gist_opts": {
-          "en": "A coffee and a croissant | A tea and a cake | Only a coffee",
-          "ru": "Кофе и круассан | Чай и пирожное | Только кофе"
+          "en": "A shiopan and a coffee | A cake and a tea | Only a coffee",
+          "ru": "Шёпан и кофе | Пирожное и чай | Только кофе"
         },
         "gist_answer": 0,
         "lines": [
@@ -132,16 +132,16 @@
           },
           {
             "who": "Javier",
-            "es": "Bien, gracias. ¿Un café con leche?",
-            "en": "Fine, thanks. A latte?",
-            "ru": "Хорошо, спасибо. Кофе с молоком?",
+            "es": "Bien, gracias. ¿Un shiopan?",
+            "en": "Fine, thanks. A shiopan?",
+            "ru": "Хорошо, спасибо. Шёпан?",
             "audio": "/media/lessons/a1-u0-l1/dlg-3.mp3"
           },
           {
             "who": "Elena",
-            "es": "Sí, por favor. Y un croissant.",
-            "en": "Yes, please. And a croissant.",
-            "ru": "Да, пожалуйста. И круассан.",
+            "es": "Sí, uno de matcha y pistacho. Y un café con crema de sal.",
+            "en": "Yes, a matcha-pistachio one. And a coffee with salt cream.",
+            "ru": "Да, с матчей и фисташкой. И кофе со сливочной солью.",
             "audio": "/media/lessons/a1-u0-l1/dlg-4.mp3"
           },
           {
@@ -170,7 +170,7 @@
           "en": "Find the 7 greetings and polite chunks. Tap them.",
           "ru": "Найди 7 слов и фраз, которыми мы здороваемся, спрашиваем о делах и прощаемся. Нажимай на них."
         },
-        "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out that Javier says ¿Qué tal? (informal) and Elena answers ¿Y usted? (formal): the register is mixed because she is being polite to a stranger. Chunks: marchando = coming right up; buen día is common in Spain. Do not explain the whole paradigm yet; the rule card that follows does that."
+        "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out the real menu items: shiopan (round filled bun), café con crema de sal. Do not say croissant. The rule card that follows explains tú/usted."
       }
     },
     {
@@ -289,7 +289,7 @@
         },
         "questions": [
           {
-            "q": "Son las 9:00. Entras en la panadería. Dices:",
+            "q": "Son las 9:00. Entras en Tiketiko. Dices:",
             "options": [
               "Buenos días",
               "Buenas noches",
@@ -420,12 +420,12 @@
       "position": 8,
       "stage": "rehearse",
       "type": "say",
-      "title": "Say it: en la panadería",
+      "title": "Say it: en Tiketiko",
       "minutes": 8,
       "content": {
         "instructions": {
-          "en": "You are Elena at the bakery. Listen to Javier, then tap the microphone and say your lines out loud. Keep the h silent and the vowels clean.",
-          "ru": "Ты Елена в пекарне. Послушай Хавьера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, гласные — чисто."
+          "en": "You are Elena at Tiketiko. Listen to Javier, then tap the microphone and say your lines out loud. Keep the h silent and the vowels clean.",
+          "ru": "Ты Елена в Tiketiko. Послушай Хавьера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, гласные — чисто."
         },
         "student": "Elena",
         "lines": [
@@ -445,16 +445,16 @@
           },
           {
             "who": "Javier",
-            "es": "Bien, gracias. ¿Un café con leche?",
-            "en": "Fine, thanks. A latte?",
-            "ru": "Хорошо, спасибо. Кофе с молоком?",
+            "es": "Bien, gracias. ¿Un shiopan?",
+            "en": "Fine, thanks. A shiopan?",
+            "ru": "Хорошо, спасибо. Шёпан?",
             "audio": "/media/lessons/a1-u0-l1/say-3.mp3"
           },
           {
             "who": "Elena",
-            "es": "Sí, por favor. Y un croissant.",
-            "en": "Yes, please. And a croissant.",
-            "ru": "Да, пожалуйста. И круассан.",
+            "es": "Sí, uno de matcha y pistacho. Y un café con crema de sal.",
+            "en": "Yes, a matcha-pistachio one. And a coffee with salt cream.",
+            "ru": "Да, с матчей и фисташкой. И кофе со сливочной солью.",
             "audio": "/media/lessons/a1-u0-l1/say-4.mp3"
           },
           {
@@ -479,7 +479,7 @@
             "audio": "/media/lessons/a1-u0-l1/say-7.mp3"
           }
         ],
-        "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill ¿Y usted? with a falling, polite melody; don't let it sound like a question to a friend. h in hasta is silent. English speakers: no aspiration on the t in hasta or the p in por favor. Russian speakers: keep the o in por round, not reduced."
+        "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill ¿Y usted? with a falling, polite melody. h in hasta is silent. English speakers: no aspiration on the t in hasta or the p in por favor. Russian speakers: keep the o in por round, not reduced. Shiopan: /ʃoˈpan/."
       }
     },
     {
@@ -487,10 +487,10 @@
       "position": 9,
       "stage": "produce",
       "type": "speak",
-      "title": "Your turn: at the bakery",
+      "title": "Your turn: at Tiketiko",
       "minutes": 6,
       "content": {
-        "prompt": "Estás en la panadería de Javier. Saluda, pregunta cómo está, pide un café y un croissant y despídete.",
+        "prompt": "Estás en Tiketiko, en la calle Segovia. Saluda a Javier, pregunta cómo está, pide un shiopan y un café con crema de sal y despídete.",
         "tips": {
           "en": "Use one greeting for the time of day, one question, one order and one goodbye. Aim for 4–5 sentences.",
           "ru": "Используй одно приветствие по времени, один вопрос, один заказ и одно прощание. Скажи 4–5 предложений."
@@ -498,7 +498,8 @@
         "useful": [
           "Buenos días",
           "¿Cómo está usted?",
-          "Un croissant y un café con leche, por favor",
+          "Un shiopan de matcha y pistacho, por favor",
+          "Un café con crema de sal",
           "Gracias. ¡Hasta luego!"
         ],
         "notes": "Live: play Javier. Answer in role, then push one follow-up: ¿Algo más? ¿Para tomar aquí o para llevar? Keep it warm, not an exam."
@@ -509,16 +510,16 @@
       "position": 10,
       "stage": "produce",
       "type": "roleplay",
-      "title": "La panadería",
+      "title": "En Tiketiko",
       "minutes": 7,
       "content": {
         "situation": {
-          "en": "It is 8:30 at the bakery. You are at the counter and you want coffee and a croissant.",
-          "ru": "8:30 утра, пекарня. Ты у прилавка и хочешь кофе и круассан."
+          "en": "It is 9:00 at Tiketiko, the Asian bake shop on Calle Segovia. You are at the counter and you want a shiopan and a coffee.",
+          "ru": "9:00 утра, Tiketiko — азиатская пекарня на улице Сеговия. Ты у прилавка и хочешь шёпан и кофе."
         },
         "student_role": {
-          "en": "Greet the baker, ask how he is, order coffee and a croissant, and say goodbye. Choose tú or usted.",
-          "ru": "Поздоровайся с пекарем, спроси, как дела, закажи кофе и круассан и попрощайся. Выбери tú или usted."
+          "en": "Greet the baker, ask how he is, order a shiopan and a coffee, and say goodbye. Choose tú or usted.",
+          "ru": "Поздоровайся с пекарем, спроси, как дела, закажи шёпан и кофе и попрощайся. Выбери tú или usted."
         },
         "teacher_role": {
           "en": "Play Javier, the baker. Greet the customer, ask ¿algo más?, give the order and say goodbye. React naturally.",
@@ -526,11 +527,12 @@
         },
         "useful": [
           "Buenos días, ¿cómo está usted?",
-          "Un croissant y un café con leche, por favor",
+          "Un shiopan de matcha y pistacho, por favor",
+          "Un café con crema de sal",
           "¿Algo más?",
           "Gracias. ¡Hasta luego!"
         ],
-        "notes": "Live: one place, one mission. The target is the greeting/order/goodbye sequence and the tú/usted choice. If the student uses tú with Javier, answer a little more formally so they hear the mismatch; then try again."
+        "notes": "Live: one place, one mission. The target is the greeting/order/goodbye sequence and the tú/usted choice. If the student uses tú with Javier, answer a little more formally so they hear the mismatch; then try again. Correct “croissant” to “shiopan”."
       }
     }
   ]
