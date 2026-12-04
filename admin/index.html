@@ -509,7 +509,7 @@ async function students(){
         <div class="addenr"><select data-pack="${s.id}" aria-label="Pack">${[4,8,16].map(n=>`<option value="speaking|${n}">Speaking × ${n}</option>`).join('')}${[4,8,16].map(n=>`<option value="one_to_one|${n}">One-to-one × ${n}</option>`).join('')}</select>
           <button class="btn line" data-addpack="${s.id}">Add (paid on WhatsApp)</button></div></td></tr>`).join('')}
     </tbody></table><p class="err" id="s_err" style="margin-top:10px"></p>`;
-  /* Level 1 is teacher-led only: the track menu follows the level. */
+  /* The track menu follows the level: a level that isn't offered one way can't be picked. */
   const sync=id=>{const l=levels.find(x=>x.id===+main.querySelector(`[data-lvl="${id}"]`).value),t=main.querySelector(`[data-trk="${id}"]`);
     t.querySelector('[value=self_study]').disabled=!l.self_study;t.querySelector('[value=teacher_led]').disabled=!l.teacher_led;
     if(t.selectedOptions[0].disabled)t.value=l.teacher_led?'teacher_led':'self_study'};

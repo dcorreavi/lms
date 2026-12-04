@@ -244,7 +244,7 @@ a.les:hover{border-color:#B9C4EE}
 'use strict';
 /* The student's home. What it shows depends on where the student is:
    1. New student → "Where are you with Spanish?" (A1–B2, written as "I can…" sentences).
-   2. A1 → teacher-led screen (consultation + prices). A2+ → choose: teacher-led or self-study.
+   2. Every level → choose: teacher-led or self-study.
    3. Self-study trial → the course map with the first lesson free; the rest unlocks after paying.
    4. Paid → the full course map of their level.
    Prices live on their own view (?view=pricing), reached from the top bar, the course map and the end of a lesson.
@@ -345,7 +345,7 @@ async function afterPayment(id){
     :T(`Payment received. ${n} one-to-one lessons added. Book your times in Live classes.`,`Оплата прошла. Добавлено ${n} индивидуальных уроков. Выбери время в разделе «Живые уроки».`)}</p>`;
 }
 
-const lvlByCode=c=>levels.find(l=>(l.code||'')===c)||levels[CODES.indexOf(c)]||{id:CODES.indexOf(c)+1,code:c,self_study:c!=='A1'};
+const lvlByCode=c=>levels.find(l=>(l.code||'')===c)||levels[CODES.indexOf(c)]||{id:CODES.indexOf(c)+1,code:c,self_study:true};
 const codeOf=id=>{const l=levels.find(x=>x.id===id);return l&&l.code||CODES[id-1]};
 
 function route(){
@@ -359,7 +359,7 @@ function route(){
   if(active)return courseMap(active);
   if(trial&&trial.track==='self_study')return courseMap(trial);
   if(trial&&trial.track==='teacher_led')return teacherLed(trial);
-  if(profile.self_level&&profile.self_level!=='A1'&&!profile.chosen_track)return chooseTrack();
+  if(profile.self_level&&!profile.chosen_track)return chooseTrack();
   return chooseLevel();
 }
 
@@ -433,15 +433,15 @@ function chooseLevel(){
     document.querySelectorAll('[data-level]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
   $('#next').onclick=async()=>{
     $('#next').disabled=true;
-    const v={self_level:pick,onboarded_at:new Date().toISOString(),chosen_track:pick==='A1'?'teacher_led':null};
+    const v={self_level:pick,onboarded_at:new Date().toISOString(),chosen_track:null};
     const {error}=await sb.from('profiles').update(v).eq('id',user.id);
     if(error){$('#err').textContent=error.message;$('#next').disabled=false;return}
     Object.assign(profile,v);goal('lms_level_selected',{level:pick});
-    if(pick==='A1'){const ok=await startTrial('A1','teacher_led');if(ok)route()}else chooseTrack();
+    chooseTrack();
   };
 }
 
-/* ---------- 2. How do you want to learn? (A2+, no prices here on purpose) ---------- */
+/* ---------- 2. How do you want to learn? (every level, no prices here on purpose) ---------- */
 function chooseTrack(){
   let pick=profile.chosen_track||profile.intent||null;
   const stage=(live)=>`<div class="stages"><span class="st ${live?'':'alone'}">${T('Explain','Объяснение')}</span><span class="st ${live?'':'alone'}">${T('Practise','Практика')}</span><span class="st">${T('Speak','Разговор')}</span></div>`;
@@ -680,7 +680,7 @@ function teacherLed(trial){
       <a class="btn go" href="${esc(consultUrl('lms-teacher-led'))}" target="_blank" rel="noopener" data-goal="lms_consultation_click" data-item="teacher-led">${T('Book a free consultation','Записаться на консультацию')}${icon(I.arrow)}</a>
     </section>
     ${sessionStrip('one_to_one')}
-    ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why A1 is always taught live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому уровень A1 всегда проходит вживую.')}</p>`:''}
+    ${isA1?`<p class="note">${T('When you’re starting from zero, learning with a teacher works best: you get the sounds and the basics right from day one. That’s why many students start A1 live.','Когда начинаешь с нуля, лучше всего учиться с преподавателем: правильное произношение и основы с первого дня. Поэтому многие начинают A1 на живых уроках.')}</p>`:''}
     <p class="after">${pricesLink('teacher-home',T('See lesson packs and prices','Пакеты уроков и цены'))}</p>
   </div>`);
 }

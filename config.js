@@ -13,7 +13,7 @@ window.LMS_CONFIG = {
   /* Prices in US dollars. Every page shows these. Stripe charges its own copy of them (products with lookup keys
      self_study_1…, speaking_4…, one_to_one_4…), so when a price changes here, Stripe's price must change too. */
   prices: {
-    selfStudy: { 1: 99, 2: 179, 3: 249 },                        // 1 level, 2 levels, all 3 self-study levels (A2–B2)
+    selfStudy: { 1: 99, 2: 179, 3: 249 },                        // 1, 2 or 3 levels, in order from the student's level
     selfStudyLater: { 1: 149, 2: 269, 3: 349 },                  // the price once a level is complete; shown crossed out during early access
     selfStudyEarlyAccess: true,  // shows "Early access: new lessons every week…" next to the self-study prices; set to false once the levels are complete
     speaking:  [ { n: 4, each: 12 }, { n: 8, each: 10 }, { n: 16, each: 9 } ],   // 25-min speaking sessions

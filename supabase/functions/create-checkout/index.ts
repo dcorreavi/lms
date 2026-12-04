@@ -14,7 +14,7 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
 // Pages allowed to start a payment and to be sent back to afterwards.
 const ORIGINS = ['https://app.espanolsimple.online', 'https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
 const ITEMS = ['self_study_1', 'self_study_2', 'self_study_3', 'speaking_4', 'speaking_8', 'speaking_16', 'one_to_one_4', 'one_to_one_8', 'one_to_one_16'];
-const SELF_STUDY_LEVELS = ['A2', 'B1', 'B2'];
+const SELF_STUDY_LEVELS = ['A1', 'A2', 'B1', 'B2'];
 
 const cors = (origin: string) => ({
   'Access-Control-Allow-Origin': ORIGINS.includes(origin) ? origin : ORIGINS[0],
@@ -41,7 +41,7 @@ Deno.serve(async (req) => {
   const item = String(body.item ?? '');
   if (!ITEMS.includes(item)) return reply(400, { error: 'item' });
 
-  // Self-study: which levels. "2 levels" from B1 means B1 + B2.
+  // Self-study: which levels. "2 levels" from B1 means B1 + B2; from A1 it means A1 + A2.
   let levels: string[] = [];
   if (item.startsWith('self_study_')) {
     const n = Number(item.slice(-1)), from = SELF_STUDY_LEVELS.indexOf(String(body.start_level ?? ''));

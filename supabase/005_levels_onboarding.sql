@@ -2,7 +2,7 @@
 -- Run after 002–004 in Supabase: SQL Editor → New query → paste all of this → Run. Running it again is safe.
 --
 -- What changes:
---   • Levels become A1, A2, B1, B2 (60 lessons each). A1 is teacher-led only; self-study from A2.
+--   • Levels become A1, A2, B1, B2 (60 lessons each). Every level can be taken teacher-led or self-study.
 --   • A lesson can be marked "free": anyone who chose self-study at that level can open it (the trial).
 --   • A student's access is either a "trial" (they chose a level and track themselves)
 --     or "active" (Daniel gave it, after payment). Students can only ever create a trial.
@@ -12,7 +12,7 @@
 alter table public.levels add column if not exists code text;
 
 insert into public.levels (id, code, title_en, title_ru, teacher_led, self_study) values
-  (1, 'A1', 'First steps',            'Первые шаги',              true, false),
+  (1, 'A1', 'First steps',            'Первые шаги',              true, true),
   (2, 'A2', 'Everyday conversations', 'Разговор на каждый день',  true, true),
   (3, 'B1', 'Confident conversation', 'Уверенный разговор',       true, true),
   (4, 'B2', 'Fluent Spanish',         'Свободный испанский',      true, true)
