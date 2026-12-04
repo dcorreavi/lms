@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#efe5d0">
+<title>Madrid · Español Simple</title>
+<link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="viewport" aria-label="Madrid map">
+  <div id="world">
+    <svg id="map" viewBox="0 0 1700 1240" role="img" aria-label="Real map of Madrid: Sol, Plaza Mayor and the Austrias"></svg>
+  </div>
+  <div id="markers"></div>
+</div>
+<div id="ambient" aria-hidden="true"></div>
+<div id="vignette" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="../home/" title="Español Simple">
+    <span class="mark">E</span>
+    <span>
+      <b>Español Simple</b>
+      <small id="brandTag">Madrid map</small>
+    </span>
+  </a>
+
+  <section class="journey" aria-label="Unit journey">
+    <div class="journey-head">
+      <div class="journey-title">
+        <span class="eyebrow" id="unitEyebrow">Madrid · Unit 0</span>
+        <h1 id="unitTitle">Primeros pasos</h1>
+        <span class="district">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <span id="unitPlace">Sol &amp; Austrias</span>
+        </span>
+      </div>
+      <div class="journey-stats">
+        <span><b id="missionCount">0 / 2</b><small id="missionLabel">missions</small></span>
+        <span><b id="progressPct">0%</b></span>
+        <span class="xp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.4l6.1-.9L12 2Z"/></svg><b id="xpCount">0</b><small>XP</small></span>
+      </div>
+    </div>
+    <div class="journey-rail" id="journeyRail"></div>
+  </section>
+
+  <div class="top-actions">
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+    </div>
+    <button class="icon-btn" id="resetBtn" type="button" aria-label="Reset demo" title="Reset demo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+    </button>
+    <div class="me" title="Elena">
+      <img src="assets/elena.jpg" alt="Elena">
+      <div><b>Elena</b><small id="meLevel">A1 · Madrid</small></div>
+    </div>
+  </div>
+</header>
+
+<aside class="cartouche" aria-hidden="true">
+  <div class="cartouche-head">
+    <span class="cartouche-city">Madrid <svg class="cartouche-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg></span>
+  </div>
+  <b>Sol &amp; Austrias</b>
+  <div class="cartouche-rule"></div>
+  <div class="cartouche-foot">
+    <div class="scale">
+      <span id="scaleLabel">200 m</span>
+      <div class="scale-line"><i id="scaleBar"></i></div>
+    </div>
+    <svg class="compass" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width=".8" opacity=".45"/>
+      <path d="M32 8 37 30 32 27 27 30Z" fill="currentColor"/>
+      <path d="M32 56 27 34 32 37 37 34Z" fill="currentColor" opacity=".3"/>
+      <text x="32" y="6" text-anchor="middle">N</text>
+      <text x="32" y="62" text-anchor="middle">S</text>
+      <text x="4" y="35" text-anchor="middle">W</text>
+      <text x="60" y="35" text-anchor="middle">E</text>
+    </svg>
+  </div>
+  <div class="cartouche-key">
+    <span><i class="key-mission"></i>Mission</span>
+    <span><i class="key-discovery"></i>Discovery</span>
+  </div>
+  <a class="cartouche-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors</a>
+</aside>
+
+<section class="dock" id="dock" aria-live="polite">
+  <span class="dock-icon" id="dockIcon"></span>
+  <div class="dock-copy">
+    <span class="eyebrow" id="dockEyebrow">Next mission</span>
+    <b id="dockTitle">Hola, buenos días</b>
+    <small id="dockMeta">Hey My Coffee - Sol · 10 min walk · +50 XP</small>
+    <div class="walk-track" id="walkTrack"><i id="walkBar"></i></div>
+  </div>
+  <div class="dock-actions">
+    <button class="btn primary" id="dockGo" type="button">Walk there</button>
+    <button class="btn line" id="dockDetails" type="button">Details</button>
+  </div>
+</section>
+
+<div class="controls" aria-label="Map controls">
+  <button class="ctl" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <button class="ctl" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <button class="ctl" id="fitMap" type="button" aria-label="Fit map" title="Show the whole map">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+  </button>
+  <button class="ctl locate" id="locate" type="button" aria-label="Find Elena" title="Centre on Elena">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3" stroke-linecap="round"/></svg>
+  </button>
+</div>
+
+<a class="attrib" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Map data © OpenStreetMap contributors · ODbL</a>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
+  <div class="sheet-media" id="sheetMedia">
+    <img id="sheetHeroImg" src="../media/lessons/a1-u0-l1/pic-1.webp" alt="">
+    <div class="sheet-fallback" id="sheetFallback">
+      <span id="sheetFallbackIcon"></span>
+      <b id="sheetFallbackName">Plaza Mayor</b>
+      <small id="sheetFallbackLabel">Discovery</small>
+    </div>
+    <a class="sheet-osm" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    <div class="sheet-badges">
+      <span class="badge" id="sheetStatus">Mission 1</span>
+      <span class="badge done" id="sheetDoneBadge" hidden>Completed</span>
+    </div>
+    <button class="sheet-close" id="sheetClose" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body">
+    <div class="sheet-topline">
+      <span class="eyebrow" id="sheetEyebrow">Café · Puerta del Sol, 8</span>
+      <span class="mission-meta" id="sheetMeta">5–8 min · A1 · +50 XP</span>
+    </div>
+    <h2 id="sheetTitle">Hola, buenos días</h2>
+    <p class="subtitle" id="sheetSubtitle">Hello, good morning</p>
+    <p class="goal" id="sheetGoal">Greet people at the right time of day, choose tú or usted, and say goodbye.</p>
+    <div class="sheet-section" id="sheetLearnWrap">
+      <div class="learn-head">
+        <span class="section-label" id="sheetLearnLabel">You'll learn</span>
+        <span class="reward-pill" id="sheetReward"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.4l6.1-.9L12 2Z"/></svg><span>+50 XP</span></span>
+      </div>
+      <div class="chips" id="sheetChips"></div>
+    </div>
+    <div class="mission-box" id="sheetMissionBox">
+      <span class="section-label" id="sheetMissionLabel">Your mission</span>
+      <p id="sheetMission"></p>
+    </div>
+    <div class="place-box">
+      <span class="ic" id="sheetPlaceIcon" data-kind="cafe">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M17 10h2a2 2 0 1 1 0 4h-2"/><path d="M7 3v2M11 3v2M15 3v2"/></svg>
+      </span>
+      <div>
+        <b id="sheetPlaceName">Hey My Coffee - Sol</b>
+        <small id="sheetPlaceMeta">C. de Tetuán, 22</small>
+      </div>
+    </div>
+    <section class="local-gem" id="sheetLocalGem" aria-label="Featured local place" hidden>
+      <div class="lg-head">
+        <span class="lg-badge" id="sheetGemBadge">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.4l6.1-.9L12 2Z"/></svg>
+          <span id="sheetGemBadgeLabel">Featured local</span>
+        </span>
+        <span class="lg-rating">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.4l6.1-.9L12 2Z"/></svg>
+          <b id="sheetGemRating">4.8</b><span id="sheetGemCount">858 Google reviews</span>
+        </span>
+      </div>
+      <blockquote id="sheetGemQuote"></blockquote>
+      <p class="lg-source" id="sheetGemSource"></p>
+      <div class="lg-foot">
+        <span class="lg-signature" id="sheetGemSignature"></span>
+        <a class="lg-maps" id="sheetGemMaps" href="#" target="_blank" rel="noopener"><span id="sheetGemMapsLabel">Open in Google Maps</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </div>
+    </section>
+    <div class="route-note" id="sheetRouteNote"></div>
+    <div class="success-banner" id="sheetSuccess">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="sheetSuccessText">Mission complete.</span>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn primary" id="sheetPrimary" type="button">Walk here</button>
+      <button class="btn line" id="sheetSecondary" type="button">Mark as done (demo)</button>
+    </div>
+    <p class="demo-note" id="sheetDemoNote">Demo: the real lesson would open here.</p>
+  </div>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+  <div class="modal-card">
+    <div class="modal-art">
+      <img id="modalImg" src="../media/lessons/a1-u0-l1/pic-1.webp" alt="">
+      <span class="badge" id="modalBadge">Mission 1</span>
+    </div>
+    <div class="modal-body">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <div class="eyebrow" id="modalEyebrow">Mission preview · demo</div>
+      <h2 id="modalTitle">Hola, buenos días</h2>
+      <p class="subtitle" id="modalSubtitle">Hello, good morning</p>
+      <p class="goal" id="modalGoal">Greet people at the right time of day, choose tú or usted, and say goodbye.</p>
+      <div class="audio-row" id="modalAudioRow">
+        <button id="modalPlay" type="button" aria-label="Play audio">
+          <svg id="modalPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7Z"/></svg>
+        </button>
+        <div>
+          <b id="modalAudioTitle">Buenos días. ¿Qué tal?</b>
+          <small id="modalAudioSub">Hear the line from the lesson</small>
+        </div>
+        <span class="audio-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="chunk-list" id="modalChunks"></div>
+      <div class="modal-actions">
+        <button class="btn primary" id="modalComplete" type="button">Complete mission (demo)</button>
+      </div>
+      <p class="modal-note" id="modalNote">In the real app, this button opens the full lesson. Here it only marks the mission as done.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="data/map-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
