@@ -472,7 +472,7 @@ function chooseLevel(){
   };
 }
 
-/* ---------- 2. Where are you based? ---------- */
+/* ---------- 2. Which city interests you? ---------- */
 function chooseCity(){
   let pick=profile.city||null;
   const paintNote=()=>{
@@ -485,8 +485,8 @@ function chooseCity(){
   };
   frame(`<section class="step">
     <div class="step-n">${T('Step 2 of 3','Шаг 2 из 3')}</div>
-    <h1>${T('Where are you based?','Где ты живёшь?')}</h1>
-    <p>${T('Pick the city you live in. It helps Daniel plan local meet-ups and decide where to open next. You can study online from anywhere.','Выбери город, в котором живёшь. Это поможет Даниэлю планировать встречи и решить, где открываться дальше. Учиться онлайн можно откуда угодно.')}</p>
+    <h1>${T('Which city interests you?','Какой город тебе интересен?')}</h1>
+    <p>${T('It doesn’t have to be where you live — it can be a city you’re planning to visit, or one you’re simply curious about. It helps Daniel plan meet-ups and decide where to open next. You can study online from anywhere.','Не обязательно это город, где ты живёшь — это может быть город, куда ты собираешься поехать, или тот, который тебе просто интересен. Это поможет Даниэлю планировать встречи и решить, где открываться дальше. Учиться онлайн можно откуда угодно.')}</p>
     <div class="opts" role="radiogroup" aria-label="${T('Your city','Твой город')}">
       ${CITIES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c.id}" data-city="${esc(c.id)}">
         <span class="code">${icon(I.pin)}</span>
