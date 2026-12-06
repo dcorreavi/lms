@@ -252,49 +252,54 @@
         },
         "questions": [
           {
-            "q": "Te presentas. Dices:",
+            "q": "You introduce yourself. You say:",
             "options": [
               "Me llamo Elena",
               "Te llamas Elena",
               "Se llama Elena"
             ],
-            "answer": 0
+            "answer": 0,
+            "q_ru": "Ты представляешься. Ты говоришь:"
           },
           {
-            "q": "Preguntas el nombre a un amigo. Dices:",
+            "q": "You ask a friend's name. You say:",
             "options": [
               "¿Cómo te llamas?",
               "¿Cómo se llama?",
               "¿Cómo me llamo?"
             ],
-            "answer": 0
+            "answer": 0,
+            "q_ru": "Ты спрашиваешь имя друга. Ты говоришь:"
           },
           {
-            "q": "Preguntas el nombre a una señora mayor. Dices:",
+            "q": "You ask an elderly lady's name. You say:",
             "options": [
               "¿Cómo se llama?",
               "¿Cómo te llamas?",
               "¿Cómo me llamo?"
             ],
-            "answer": 0
+            "answer": 0,
+            "q_ru": "Ты спрашиваешь имя пожилой женщины. Ты говоришь:"
           },
           {
-            "q": "Presentas a tu amiga Marta. Dices:",
+            "q": "You introduce your friend Marta. You say:",
             "options": [
               "Te presento a Marta",
               "Me llamo Marta",
               "Soy Marta"
             ],
-            "answer": 0
+            "answer": 0,
+            "q_ru": "Ты представляешь свою подругу Марту. Ты говоришь:"
           },
           {
-            "q": "Eres hombre. Respondes a «Mucho gusto»:",
+            "q": "You are a man. You answer «Mucho gusto»:",
             "options": [
               "Encantado",
               "Encantada",
               "Encantados"
             ],
-            "answer": 0
+            "answer": 0,
+            "q_ru": "Ты мужчина. Ты отвечаешь на «Mucho gusto»:"
           }
         ],
         "notes": "Check answers together. For Q2/Q3 ask why te vs se. For Q5 draw two stick figures: man → encantado, woman → encantada."
