@@ -502,7 +502,7 @@ async function students(){
     <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th><th>Purchases</th></tr></thead><tbody>
     ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
-      <td>${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}</div>`:''}
+      <td>${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}${s.city?' · '+esc(s.city):''}</div>`:''}
         ${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr" style="${x.status==='trial'?'background:#FDEBDD;color:#C2410C':''}">${esc(LV(levels.find(l=>l.id===x.level_id)))} · ${trackName(x.track)} · ${x.status==='trial'?'Trial':'Active'}${x.status==='trial'?`<button data-activate="${s.id}|${x.level_id}|${x.track}" aria-label="Activate" title="Activate (paid)" style="width:auto;padding:0 8px;border-radius:12px;font-size:11.5px;font-weight:700;color:#16A34A">Activate</button>`:''}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
         <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">${esc(LV(l))}</option>`).join('')}</select>
           <select data-trk="${s.id}" aria-label="Track"><option value="teacher_led">Teacher-led</option><option value="self_study">Self-study</option></select>
