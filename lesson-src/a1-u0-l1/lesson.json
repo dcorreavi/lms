@@ -13,7 +13,9 @@
     "target": "At Tiketiko: buenos días, ¿qué tal?, ¿cómo está usted?, un shiopan de matcha y pistacho, un café con crema de sal, por favor, gracias, hasta luego / adiós. Tú vs usted.",
     "variety": "Spain (Madrid). Peninsular voices; LatAm notes on the rule card.",
     "is_free": true,
-    "replaces": []
+    "replaces": [
+      "00000000-0000-4000-8000-000000010111"
+    ]
   },
   "characters": {
     "Elena": {
@@ -35,75 +37,16 @@
   },
   "activities": [
     {
-      "id": "00000000-0000-4000-8000-000000010111",
-      "position": 1,
-      "stage": "present",
-      "type": "pictures",
-      "title": "Tiketiko, calle Segovia",
-      "minutes": 6,
-      "_voice": "Elena",
-      "_reference": 1,
-      "content": {
-        "instructions": {
-          "en": "Elena is going to Tiketiko, the Asian bake shop on Calle Segovia, to buy a shiopan and a coffee. Follow her from the door to the counter. At each moment, choose how to greet or what to say.",
-          "ru": "Елена идёт в Tiketiko — азиатскую пекарню на улице Сеговия — за шёпаном и кофе. Проследи её путь от двери до прилавка. В каждый момент выбирай, как поздороваться или что сказать."
-        },
-        "cards": [
-          {
-            "es": "[Buenos días].",
-            "en": "Good morning.",
-            "ru": "Доброе утро.",
-            "img": "/media/lessons/a1-u0-l1/tike-1.webp",
-            "audio": "/media/lessons/a1-u0-l1/tike-1.mp3",
-            "context_en": "Elena arrives at Tiketiko at 9:00. The door is open. What does she say as she goes in?",
-            "context_ru": "Елена приходит в Tiketiko в 9:00. Дверь открыта. Что она говорит, входя?",
-            "_prompt": "Elena at the glass door of Tiketiko"
-          },
-          {
-            "es": "Buenos días. [¿Cómo está usted?]",
-            "en": "Good morning. How are you? (formal)",
-            "ru": "Доброе утро. Как вы поживаете?",
-            "img": "/media/lessons/a1-u0-l1/tike-2.webp",
-            "audio": "/media/lessons/a1-u0-l1/tike-2.mp3",
-            "context_en": "Javier is behind the counter with the shiopan. Elena does not know him. How does she greet him?",
-            "context_ru": "Хавьер за прилавком, рядом шёпаны. Елена его не знает. Как она с ним здоровается?",
-            "_prompt": "Elena greeting Javier at Tiketiko"
-          },
-          {
-            "es": "[Un shiopan de matcha y pistacho y un café con crema de sal], por favor.",
-            "en": "A matcha-pistachio shiopan and a coffee with salt cream, please.",
-            "ru": "Шёпан с матчей и фисташкой и кофе со сливочной солью, пожалуйста.",
-            "img": "/media/lessons/a1-u0-l1/tike-3.webp",
-            "audio": "/media/lessons/a1-u0-l1/tike-3.mp3",
-            "context_en": "Elena sees the shiopan and the coffee. What does she order?",
-            "context_ru": "Елена видит шёпаны и кофе. Что она заказывает?",
-            "_prompt": "Elena ordering a shiopan and a coffee at Tiketiko"
-          },
-          {
-            "es": "Gracias. [¡Hasta luego!]",
-            "en": "Thank you. See you later!",
-            "ru": "Спасибо. До скорого!",
-            "img": "/media/lessons/a1-u0-l1/tike-4.webp",
-            "audio": "/media/lessons/a1-u0-l1/tike-4.mp3",
-            "context_en": "Javier gives Elena her order. She says goodbye. What does she say?",
-            "context_ru": "Хавьер отдаёт Елене заказ. Она прощается. Что она говорит?",
-            "_prompt": "Elena leaving Tiketiko with a shiopan and a coffee"
-          }
-        ],
-        "notes": "Live: one mission, one real place — Tiketiko, Calle Segovia 1. Cover the captions. At the door ask ¿Dónde está Elena? ¿Es por la mañana? At the counter ask ¿Javier es un amigo o un desconocido? (Desconocido → usted.) Point at the display: these are shiopanes, round filled Asian buns — not croissants. At the order, mime the shiopan and the coffee with salt cream. At the goodbye, contrast hasta luego and adiós. Drill the silent h and the clean vowels. Russian speakers: keep buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in hasta."
-      }
-    },
-    {
       "id": "00000000-0000-4000-8000-000000010112",
-      "position": 2,
+      "position": 1,
       "stage": "present",
       "type": "dialogue",
       "title": "En el mostrador de Tiketiko",
-      "minutes": 5,
+      "minutes": 8,
       "content": {
         "instructions": {
-          "en": "Inside Tiketiko, Elena greets Javier and orders a shiopan and a coffee. Listen once, then read.",
-          "ru": "В Tiketiko Елена здоровается с Хавьером и заказывает шёпан и кофе. Сначала послушай, потом прочитай."
+          "en": "Elena goes to Tiketiko, the Asian bake shop on Calle Segovia, to buy a shiopan and a coffee. She greets Javier and orders. Listen once, then read.",
+          "ru": "Елена идёт в Tiketiko — азиатскую пекарню на улице Сеговия — за шёпаном и кофе. Она здоровается с Хавьером и делает заказ. Сначала послушай, потом прочитай."
         },
         "img": "/media/lessons/a1-u0-l1/scene.webp",
         "gist_q": {
@@ -170,12 +113,12 @@
           "en": "Find the 7 greetings and polite chunks. Tap them.",
           "ru": "Найди 7 слов и фраз, которыми мы здороваемся, спрашиваем о делах и прощаемся. Нажимай на них."
         },
-        "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out the real menu items: shiopan (round filled bun), café con crema de sal. Do not say croissant. The rule card that follows explains tú/usted."
+        "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out the real menu items: shiopan (round filled bun), café con crema de sal. Do not say croissant. The rule card that follows explains tú/usted. This is the entry point: no picture cards; the dialogue carries the story and the phrases."
       }
     },
     {
       "id": "00000000-0000-4000-8000-000000010113",
-      "position": 3,
+      "position": 2,
       "stage": "present",
       "type": "explain",
       "title": "La regla: la hora y el registro",
@@ -204,7 +147,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010114",
-      "position": 4,
+      "position": 3,
       "stage": "present",
       "type": "explain",
       "title": "Sound check: la h, las vocales y los pares",
@@ -277,11 +220,11 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010115",
-      "position": 5,
+      "position": 4,
       "stage": "practice",
       "type": "choice",
       "title": "Choose the right greeting",
-      "minutes": 3,
+      "minutes": 4,
       "content": {
         "instructions": {
           "en": "Choose the best option for each situation.",
@@ -339,7 +282,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010116",
-      "position": 6,
+      "position": 5,
       "stage": "practice",
       "type": "gap",
       "title": "Complete the greetings",
@@ -376,11 +319,11 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010117",
-      "position": 7,
+      "position": 6,
       "stage": "practice",
       "type": "match",
       "title": "When do you say it?",
-      "minutes": 3,
+      "minutes": 4,
       "content": {
         "instructions": {
           "en": "Match each phrase with its time or situation.",
@@ -417,7 +360,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010118",
-      "position": 8,
+      "position": 7,
       "stage": "rehearse",
       "type": "say",
       "title": "Say it: en Tiketiko",
@@ -484,7 +427,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010119",
-      "position": 9,
+      "position": 8,
       "stage": "produce",
       "type": "speak",
       "title": "Your turn: at Tiketiko",
@@ -507,11 +450,11 @@
     },
     {
       "id": "00000000-0000-4000-8000-000000010120",
-      "position": 10,
+      "position": 9,
       "stage": "produce",
       "type": "roleplay",
       "title": "En Tiketiko",
-      "minutes": 7,
+      "minutes": 8,
       "content": {
         "situation": {
           "en": "It is 9:00 at Tiketiko, the Asian bake shop on Calle Segovia. You are at the counter and you want a shiopan and a coffee.",

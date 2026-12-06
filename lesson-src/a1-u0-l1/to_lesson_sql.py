@@ -28,8 +28,11 @@ for a in L["activities"]:
         f" {q(a['title'])}, {a.get('minutes') or 'null'},\n $json${body}$json$::jsonb)"
     )
 
+replaces = les.get("replaces") or []
+delete_sql = ("delete from public.activities where id in (" + ", ".join(q(x) for x in replaces) + ");") if replaces else "-- (none)"
+
 sql = f"""-- A1 · Unit 0 · Lesson 1 — {les['title']} / {les['title_en']}
--- Creates the first A1 unit, the lesson row and the ten activities.
+-- Creates the first A1 unit, the lesson row and the {len(rows)} activities.
 -- Run after 008_present_activity_types.sql and 010_speaking_practice.sql.
 -- Safe to run again: it updates this unit, lesson and activities to this version.
 -- Pictures and audio live in media/lessons/{les['slug']}/.
@@ -60,6 +63,8 @@ on conflict (id) do update set
   is_free = excluded.is_free,
   updated_at = now();
 
+-- ---------- Removed activities ----------
+{delete_sql}
 -- ---------- Activities ----------
 insert into public.activities (id, lesson_id, position, stage, type, title, minutes, content) values
 {','.join(rows)}

@@ -2,6 +2,8 @@
 
 **Level:** A1 (first lesson) · **Time:** 50 min live; 30 min self-study (no Produce)
 **Goal:** Greet the baker at Tiketiko, order a shiopan and a coffee, and say goodbye — choosing tú or usted.
+**Entry point:** the dialogue, because this lesson teaches functional chunks (greetings, ordering, goodbye), not concrete objects or actions. Pictures are optional.
+
 **Setting:** one standalone mission — Tiketiko Asian Bake Shop, Calle Segovia 1, Madrid. Elena buys a shiopan and a café con crema de sal.
 
 ## Target language
@@ -23,14 +25,13 @@
 
 | Min | Stage | What happens |
 |---|---|---|
-| 0–6 | Present: pictures | Cover captions. Follow the Tiketiko sequence: door → counter → order → goodbye. Ask who is formal/informal. Play each line. |
-| 6–11 | Present: dialogue | Books closed, play once, gist question. Then read in roles (student = Elena). Notice the 7 chunks. |
-| 11–15 | Present: rule | Show the time/register table; two oral checks; no quiz here. |
-| 15–19 | Present: sound check | Tap hola/ola and hasta/asta; listen to the minimal pairs; clap BUE-nos DÍ-as. |
-| 19–29 | Practice | Choice (5), gap (5), match (6). Check together; revisit tú/usted if needed. |
-| 29–37 | Say it | Student reads Elena's three lines; listen, repeat, then cover and say from memory. |
-| 37–43 | Produce: speak | Tiketiko roleplay: greet, ask, order a shiopan and a coffee, say goodbye. |
-| 43–50 | Produce: roleplay | At the Tiketiko counter: greet Javier, order a shiopan and a coffee, handle ¿algo más?, pay and say goodbye. |
+| 0–8 | Present: dialogue | The entry point. Books closed, play once, gist question. Then read in roles (student = Elena). Notice the 7 chunks. |
+| 8–12 | Present: rule | Show the time/register table; two oral checks; no quiz here. |
+| 12–16 | Present: sound check | Tap hola/ola and hasta/asta; listen to the minimal pairs; clap BUE-nos DÍ-as. |
+| 16–28 | Practice | Choice (5), gap (5), match (6). Check together; revisit tú/usted if needed. |
+| 28–36 | Say it | Student reads Elena's three lines; listen, repeat, then cover and say from memory. |
+| 36–42 | Produce: speak | Tiketiko roleplay: greet, ask, order a shiopan and a coffee, say goodbye. |
+| 42–50 | Produce: roleplay | At the Tiketiko counter: greet Javier, order a shiopan and a coffee, handle ¿algo más?, pay and say goodbye. |
 
 ## Answer keys
 
@@ -45,7 +46,7 @@
 - `A1_U0_L1_lesson.pdf` — printable storyboard of the same lesson.
 - `lesson.json` — source of truth for the activities.
 - `../../supabase/014_a1_u0_l1.sql` — creates Unit 0, Lesson 1 and the ten activities.
-- `../../media/lessons/a1-u0-l1/` — 4 Tiketiko pictures, 1 dialogue scene, 11 core audio clips (7 dialogue + 4 picture) and 8 pronunciation clips. Say it reuses the dialogue audio.
+- `../../media/lessons/a1-u0-l1/` — 1 dialogue scene, 7 dialogue clips and 8 pronunciation clips. Say it reuses the dialogue audio. The four Tiketiko story images are kept for marketing/future missions, not used in the lesson.
 
 ## Run it
 
