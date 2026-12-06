@@ -160,7 +160,7 @@ const TYPES={
     BI('table_note','Note under the table (optional)'),NOTES]},
   video:{label:'Video',stages:['present'],fields:[{k:'url',t:'text',label:'Video link (YouTube, Vimeo or Loom)'},INSTR]},
   choice:{label:'Multiple choice',stages:['practice'],fields:[INSTR,
-    {k:'questions',t:'rows',label:'Questions',cols:[{k:'q',label:'Question (use ___ for the gap)'},{k:'options',label:'Options, separated by |',kind:'pipe'},{k:'answer',label:'Number of the correct option (1, 2, 3…)',kind:'num1'}]}]},
+    {k:'questions',t:'rows',label:'Questions',help:'Write the situation in the student\'s language, not in Spanish. The options are the Spanish answers.',cols:[{k:'q',label:'Situation (English)'},{k:'q_ru',label:'Situation (Russian)'},{k:'options',label:'Options, separated by |',kind:'pipe'},{k:'answer',label:'Number of the correct option (1, 2, 3…)',kind:'num1'}]}]},
   gap:{label:'Fill the gap',stages:['practice'],fields:[INSTR,
     {k:'items',t:'rows',label:'Sentences',help:'Put the answer in [square brackets], e.g. "Ayer [fui] al cine". Several gaps per sentence are fine.',cols:[{k:'text',label:'Sentence'},{k:'hint',label:'Hint (optional)'}]}]},
   match:{label:'Matching pairs',stages:['practice'],fields:[INSTR,
