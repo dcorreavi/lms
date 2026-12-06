@@ -8,9 +8,9 @@
     "title": "Me llamo…",
     "title_en": "My name is…",
     "title_ru": "Меня зовут…",
-    "goal": "Introduce yourself and your friend Marta at Tiketiko — using me llamo, te presento a and este/esta.",
-    "goal_en": "Introduce yourself and your friend Marta at Tiketiko — using me llamo, te presento a and este/esta.",
-    "goal_ru": "Представиться и представить свою подругу Марту в Tiketiko — используя me llamo, te presento a и este/esta.",
+    "goal": "Introduce yourself and your friend Marta at Hey My Coffee - Sol — using me llamo, te presento a and este/esta.",
+    "goal_en": "Introduce yourself and your friend Marta at Hey My Coffee - Sol — using me llamo, te presento a and este/esta.",
+    "goal_ru": "Представиться и представить свою подругу Марту в Hey My Coffee - Sol — используя me llamo, te presento a и este/esta.",
     "target": "Me llamo…, ¿y tú?, ¿cómo te llamas?, yo soy…, te presento a…, este es / esta es…, mucho gusto, encantado/a.",
     "variety": "Spain (Madrid). Peninsular voices; LatAm notes on the rule card.",
     "is_free": true,
@@ -32,10 +32,6 @@
       "voice": "RgXx32WYOGrd7gFNifSf",
       "look": "Elena, a Spanish woman of 29, olive skin, dark brown hair in a low ponytail, small silver hoop earrings, a rust-red wool coat over a cream turtleneck, dark trousers and a black leather shoulder bag"
     },
-    "Javier": {
-      "voice": "ZmOvXLYy49UISWCUznMW",
-      "look": "Javier, a Spanish baker of 34, light olive skin, short dark hair, light stubble, a white shirt with the sleeves rolled up and a black canvas apron"
-    },
     "Marta": {
       "voice": "aKuy0f95jWuGqO5w92vP",
       "look": "Marta, a Spanish woman of 28, long wavy brown hair, small gold hoop earrings, a mustard-yellow scarf and a black wool coat"
@@ -46,7 +42,7 @@
     },
     "Pablo": {
       "voice": "ZmOvXLYy49UISWCUznMW",
-      "look": "Pablo, a Spanish colleague of 31, short curly dark hair, thin round glasses, a navy jumper"
+      "look": "Pablo, a Spanish barista of 31, light olive skin, short curly dark hair, thin round glasses, a black T-shirt and a black canvas apron"
     }
   },
   "activities": [
@@ -55,14 +51,14 @@
       "position": 1,
       "stage": "present",
       "type": "dialogue",
-      "title": "En Tiketiko con Marta",
+      "title": "En Hey My Coffee",
       "minutes": 8,
       "content": {
         "instructions": {
-          "en": "Elena comes to Tiketiko with her friend Marta. She introduces herself and Marta to Javier. Listen once, then read.",
-          "ru": "Елена приходит в Tiketiko с подругой Мартой. Она представляется Хавьеру и представляет ему Марту. Сначала послушай, потом прочитай."
+          "en": "Elena meets her friend Marta at Hey My Coffee - Sol. Elena introduces Marta to Pablo, the barista. Listen once, then read.",
+          "ru": "Елена встречается с подругой Мартой в Hey My Coffee - Sol. Елена представляет Марту Пабло, бариста. Сначала послушай, потом прочитай."
         },
-        "img": "/media/lessons/a1-u0-l2/l2-scene.webp",
+        "img": "/media/lessons/a1-u0-l2/hmc-scene.webp",
         "gist_q": {
           "en": "Who does Elena introduce?",
           "ru": "Кого представляет Елена?"
@@ -74,60 +70,67 @@
         "gist_answer": 0,
         "lines": [
           {
-            "who": "Javier",
-            "es": "¡Buenos días! ¿Qué tal?",
-            "en": "Good morning! How's it going?",
-            "ru": "Доброе утро! Как дела?",
+            "who": "Pablo",
+            "es": "¡Buenos días! ¿Qué tal, Elena?",
+            "en": "Good morning! How are you, Elena?",
+            "ru": "Доброе утро! Как дела, Елена?",
             "audio": "/media/lessons/a1-u0-l2/dlg-1.mp3"
           },
           {
             "who": "Elena",
-            "es": "Buenos días. [Me llamo Elena]. [¿Y tú?]",
-            "en": "Good morning. My name is Elena. And you?",
-            "ru": "Доброе утро. Меня зовут Елена. А ты?",
+            "es": "Buenos días, Pablo. [Te presento a Marta].",
+            "en": "Good morning, Pablo. This is Marta.",
+            "ru": "Доброе утро, Пабло. Это Марта.",
             "audio": "/media/lessons/a1-u0-l2/dlg-2.mp3"
           },
           {
-            "who": "Javier",
-            "es": "[Yo soy Javier]. [Mucho gusto].",
-            "en": "I'm Javier. Nice to meet you.",
-            "ru": "Я Хавьер. Очень приятно.",
+            "who": "Marta",
+            "es": "Hola, Pablo. [Me llamo Marta]. [Encantada].",
+            "en": "Hello, Pablo. My name is Marta. Nice to meet you.",
+            "ru": "Привет, Пабло. Меня зовут Марта. Очень приятно.",
             "audio": "/media/lessons/a1-u0-l2/dlg-3.mp3"
           },
           {
-            "who": "Elena",
-            "es": "Mucho gusto. [Te presento a Marta].",
-            "en": "Nice to meet you. This is Marta.",
-            "ru": "Очень приятно. Это Марта.",
+            "who": "Pablo",
+            "es": "[Encantado]. ¿Qué os pongo?",
+            "en": "Nice to meet you. What can I get you?",
+            "ru": "Очень приятно. Что вам принести?",
             "audio": "/media/lessons/a1-u0-l2/dlg-4.mp3"
           },
           {
-            "who": "Marta",
-            "es": "Hola, Javier. [Encantada].",
-            "en": "Hello, Javier. Nice to meet you.",
-            "ru": "Привет, Хавьер. Очень приятно.",
+            "who": "Elena",
+            "es": "Un café con leche y un New York roll de pistacho, por favor.",
+            "en": "A latte and a pistachio New York roll, please.",
+            "ru": "Кофе с молоком и «Нью-Йорк ролл» с фисташкой, пожалуйста.",
             "audio": "/media/lessons/a1-u0-l2/dlg-5.mp3"
           },
           {
-            "who": "Javier",
-            "es": "[Encantado]. ¿Un café?",
-            "en": "Nice to meet you. A coffee?",
-            "ru": "Очень приятно. Кофе?",
+            "who": "Marta",
+            "es": "Para mí, un flat white y una tarta de zanahoria.",
+            "en": "For me, a flat white and a carrot cake.",
+            "ru": "Мне флэт уайт и морковный торт.",
             "audio": "/media/lessons/a1-u0-l2/dlg-6.mp3"
           },
           {
-            "who": "Elena",
-            "es": "Sí, por favor. Un café con leche y un shiopan.",
-            "en": "Yes, please. A latte and a shiopan.",
-            "ru": "Да, пожалуйста. Кофе с молоком и шёпан.",
+            "who": "Pablo",
+            "es": "Marchando.",
+            "en": "Coming right up.",
+            "ru": "Сейчас будет.",
             "audio": "/media/lessons/a1-u0-l2/dlg-7.mp3"
+          },
+          {
+            "who": "Marta",
+            "es": "Gracias.",
+            "en": "Thank you.",
+            "ru": "Спасибо.",
+            "audio": "/media/lessons/a1-u0-l2/dlg-8.mp3"
           }
         ],
         "notice": {
-          "en": "Find the 7 chunks for introducing yourself and other people.",
-          "ru": "Найди 7 фраз для знакомства и представления других."
+          "en": "Find the 4 chunks for introducing yourself and other people.",
+          "ru": "Найди 4 фразы для знакомства и представления других."
         },
-        "notes": "Entry point: no picture cards; the dialogue carries the introductions. Live: books closed, play once, ask only the gist question. Then read in roles: student = Elena, you = Javier, a third voice = Marta. Noticing: 7 chunks. Board ME LLAMO / TE PRESENTO A / ESTE ES / ESTA ES. Point out that Elena uses tú with Javier because they already know each other from the first visit. Marta says encantada; Javier says encantado. Do not explain the whole rule yet — the next card does that."
+        "notes": "Entry point: no picture cards; the dialogue carries the introductions. Live: books closed, play once, ask only the gist question. Then read in roles: student = Marta, you = Pablo, a third voice = Elena. Noticing: 4 chunks. Board ME LLAMO / TE PRESENTO A / ENCANTADO-A. Point at the real counter: New York roll, carrot cake, flat white. Marta says encantada; Pablo says encantado. Do not explain the whole rule yet — the next card does that."
       }
     },
     {
@@ -139,13 +142,13 @@
       "minutes": 4,
       "content": {
         "body": {
-          "en": "To give your name, use me llamo + your name. To ask a friend, use ¿cómo te llamas?; to ask an older stranger or someone formal, ¿cómo se llama?.\n\nTo introduce a person, use te presento a + name: Te presento a Marta. You can also say este es + man or esta es + woman: Este es Javier. Esta es Marta.\n\nMucho gusto means 'nice to meet you'. The answer is encantado if you are a man and encantada if you are a woman — it agrees with the speaker, not the other person. Soy + name also works: Soy Javier.",
-          "ru": "Чтобы назвать своё имя, используй me llamo + имя. Друга спроси ¿cómo te llamas?; старшего незнакомого человека или официально — ¿cómo se llama?.\n\nЧтобы представить человека, используй te presento a + имя: Te presento a Marta. Можно сказать este es + мужчина или esta es + женщина: Este es Javier. Esta es Marta.\n\nMucho gusto — «очень приятно». Ответ: encantado, если говорит мужчина, и encantada, если женщина: слово согласуется с говорящим, а не с собеседником. Soy + имя тоже работает: Soy Javier."
+          "en": "To give your name, use me llamo + your name. To ask a friend, use ¿cómo te llamas?; to ask an older stranger or someone formal, ¿cómo se llama?.\n\nTo introduce a person, use te presento a + name: Te presento a Marta. You can also say este es + man or esta es + woman: Este es Pablo. Esta es Marta.\n\nMucho gusto means 'nice to meet you'. The answer is encantado if you are a man and encantada if you are a woman — it agrees with the speaker, not the other person. Soy + name also works: Soy Pablo.",
+          "ru": "Чтобы назвать своё имя, используй me llamo + имя. Друга спроси ¿cómo te llamas?; старшего незнакомого человека или официально — ¿cómo se llama?.\n\nЧтобы представить человека, используй te presento a + имя: Te presento a Marta. Можно сказать este es + мужчина или esta es + женщина: Este es Pablo. Esta es Marta.\n\nMucho gusto — «очень приятно». Ответ: encantado, если говорит мужчина, и encantada, если женщина: слово согласуется с говорящим, а не с собеседником. Soy + имя тоже работает: Soy Pablo."
         },
         "examples": [
           "[Me llamo] Elena. [¿Y tú?]",
           "[Te presento a] Marta.",
-          "[Este] es Javier. [Esta] es Marta."
+          "[Este] es Pablo. [Esta] es Marta."
         ],
         "table": [
           " | Singular | Use",
@@ -153,13 +156,13 @@
           "Te llamas | ¿Cómo te llamas? | informal",
           "Se llama | ¿Cómo se llama? | formal",
           "Presentar | Te presento a Marta | introduce a person",
-          "Este / Esta | Este es Javier / Esta es Marta | masculine / feminine"
+          "Este / Esta | Este es Pablo / Esta es Marta | masculine / feminine"
         ],
         "table_note": {
           "en": "In Spain, ¿cómo te llamas? is normal with people your age; use ¿cómo se llama? with an older stranger. Encantado/encantada agrees with the speaker. In Latin America, mucho gusto is also the standard answer; encantado/a is understood everywhere.",
           "ru": "В Испании ¿cómo te llamas? — нормально с ровесниками; с пожилым незнакомцем — ¿cómo se llama? Encantado/encantada согласуется с говорящим. В Латинской Америке тоже говорят mucho gusto; encantado/a понимают везде."
         },
-        "notes": "Present the table, then two oral checks: ¿tú o usted? ¿encantado o encantada? Do not quiz here; the exercises come next. Point out that me llamo is literally 'I call myself', but the natural translation is 'my name is'."
+        "notes": "Present the table, then two oral checks: ¿tú o usted? ¿encantado o encantada? Do not quiz here; the exercises come next. Point out that me llamo is literally \"I call myself\", but the natural translation is \"my name is\"."
       }
     },
     {
@@ -323,15 +326,15 @@
             "hint": "presentar"
           },
           {
-            "text": "[Este] es Javier.",
-            "hint": "Javier es un hombre"
+            "text": "[Este] es Pablo.",
+            "hint": "Pablo es un hombre"
           },
           {
             "text": "[Esta] es Marta.",
             "hint": "Marta es una mujer"
           }
         ],
-        "notes": "Watch the gender in encantada/este/esta. If the student writes encantado for Marta, point at the speaker, not at Javier."
+        "notes": "Watch the gender in encantada/este/esta. If the student writes encantado for Marta, point at the speaker, not at Pablo."
       }
     },
     {
@@ -364,7 +367,7 @@
             "right": "introduce a friend"
           },
           {
-            "left": "Este es Javier",
+            "left": "Este es Pablo",
             "right": "masculine"
           },
           {
@@ -372,7 +375,7 @@
             "right": "a woman says it"
           }
         ],
-        "notes": "If the student matches formal/informal backwards, go back to the table and ask: ¿a Javier o a la señora?"
+        "notes": "If the student matches formal/informal backwards, go back to the table and ask: ¿a Pablo o a la señora?"
       }
     },
     {
@@ -384,62 +387,69 @@
       "minutes": 8,
       "content": {
         "instructions": {
-          "en": "You are Elena at Tiketiko. Listen to Javier and Marta, then say your lines. Keep ll soft and h silent.",
-          "ru": "Ты Елена в Tiketiko. Послушай Хавьера и Марту, затем скажи свои реплики. ll — мягко, h не произноси."
+          "en": "You are Marta at Hey My Coffee. Listen to Pablo and Elena, then say your lines. Keep ll soft and h silent.",
+          "ru": "Ты Марта в Hey My Coffee. Послушай Пабло и Елену, затем скажи свои реплики. ll — мягко, h не произноси."
         },
-        "student": "Elena",
+        "student": "Marta",
         "lines": [
           {
-            "who": "Javier",
-            "es": "¡Buenos días! ¿Qué tal?",
-            "en": "Good morning! How's it going?",
-            "ru": "Доброе утро! Как дела?",
+            "who": "Pablo",
+            "es": "¡Buenos días! ¿Qué tal, Elena?",
+            "en": "Good morning! How are you, Elena?",
+            "ru": "Доброе утро! Как дела, Елена?",
             "audio": "/media/lessons/a1-u0-l2/dlg-1.mp3"
           },
           {
             "who": "Elena",
-            "es": "Buenos días. Me llamo Elena. ¿Y tú?",
-            "en": "Good morning. My name is Elena. And you?",
-            "ru": "Доброе утро. Меня зовут Елена. А ты?",
+            "es": "Buenos días, Pablo. [Te presento a Marta].",
+            "en": "Good morning, Pablo. This is Marta.",
+            "ru": "Доброе утро, Пабло. Это Марта.",
             "audio": "/media/lessons/a1-u0-l2/dlg-2.mp3"
           },
           {
-            "who": "Javier",
-            "es": "Yo soy Javier. Mucho gusto.",
-            "en": "I'm Javier. Nice to meet you.",
-            "ru": "Я Хавьер. Очень приятно.",
+            "who": "Marta",
+            "es": "Hola, Pablo. [Me llamo Marta]. [Encantada].",
+            "en": "Hello, Pablo. My name is Marta. Nice to meet you.",
+            "ru": "Привет, Пабло. Меня зовут Марта. Очень приятно.",
             "audio": "/media/lessons/a1-u0-l2/dlg-3.mp3"
           },
           {
-            "who": "Elena",
-            "es": "Mucho gusto. Te presento a Marta.",
-            "en": "Nice to meet you. This is Marta.",
-            "ru": "Очень приятно. Это Марта.",
+            "who": "Pablo",
+            "es": "[Encantado]. ¿Qué os pongo?",
+            "en": "Nice to meet you. What can I get you?",
+            "ru": "Очень приятно. Что вам принести?",
             "audio": "/media/lessons/a1-u0-l2/dlg-4.mp3"
           },
           {
-            "who": "Marta",
-            "es": "Hola, Javier. Encantada.",
-            "en": "Hello, Javier. Nice to meet you.",
-            "ru": "Привет, Хавьер. Очень приятно.",
+            "who": "Elena",
+            "es": "Un café con leche y un New York roll de pistacho, por favor.",
+            "en": "A latte and a pistachio New York roll, please.",
+            "ru": "Кофе с молоком и «Нью-Йорк ролл» с фисташкой, пожалуйста.",
             "audio": "/media/lessons/a1-u0-l2/dlg-5.mp3"
           },
           {
-            "who": "Javier",
-            "es": "Encantado. ¿Un café?",
-            "en": "Nice to meet you. A coffee?",
-            "ru": "Очень приятно. Кофе?",
+            "who": "Marta",
+            "es": "Para mí, un flat white y una tarta de zanahoria.",
+            "en": "For me, a flat white and a carrot cake.",
+            "ru": "Мне флэт уайт и морковный торт.",
             "audio": "/media/lessons/a1-u0-l2/dlg-6.mp3"
           },
           {
-            "who": "Elena",
-            "es": "Sí, por favor. Un café con leche y un shiopan.",
-            "en": "Yes, please. A latte and a shiopan.",
-            "ru": "Да, пожалуйста. Кофе с молоком и шёпан.",
+            "who": "Pablo",
+            "es": "Marchando.",
+            "en": "Coming right up.",
+            "ru": "Сейчас будет.",
             "audio": "/media/lessons/a1-u0-l2/dlg-7.mp3"
+          },
+          {
+            "who": "Marta",
+            "es": "Gracias.",
+            "en": "Thank you.",
+            "ru": "Спасибо.",
+            "audio": "/media/lessons/a1-u0-l2/dlg-8.mp3"
           }
         ],
-        "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill me llamo /me ˈʝa.mo/ and te presento. Marta says encantada; Javier says encantado. English speakers: no g in uña; Russian speakers: ll is not l."
+        "notes": "Teacher-led: Marta's three lines are the drill: introduce yourself, order, thank. First listen and repeat, then cover the text and say from memory. Drill me llamo /me ˈʝa.mo/ and encantada. English speakers: no g in uña; Russian speakers: ll is not l."
       }
     },
     {
@@ -450,7 +460,7 @@
       "title": "Your turn: introduce yourself and Marta",
       "minutes": 6,
       "content": {
-        "prompt": "Estás en Tiketiko con tu amiga Marta. Preséntate y preséntala a Javier.",
+        "prompt": "Estás en Hey My Coffee con tu amiga Marta. Preséntate y preséntala a Pablo. Pide un café y una tarta.",
         "tips": {
           "en": "Give your name, introduce Marta, and say nice to meet you. Aim for 4 sentences.",
           "ru": "Назови своё имя, представь Марту и скажи «очень приятно». Скажи 4 предложения."
@@ -458,10 +468,11 @@
         "useful": [
           "Me llamo…",
           "Te presento a Marta.",
-          "Mucho gusto.",
-          "Encantado / Encantada."
+          "Un café con leche, por favor.",
+          "Una tarta de zanahoria.",
+          "Mucho gusto. Encantado / Encantada."
         ],
-        "notes": "Live: play Javier. The student should use me llamo + te presento a + mucho gusto in one short turn. If they only give their own name, ask ¿Y Marta?"
+        "notes": "Live: play Pablo. The student should use me llamo + te presento a + the order in one short turn. If they only give their own name, ask ¿Y Marta?"
       }
     },
     {
@@ -469,29 +480,29 @@
       "position": 9,
       "stage": "produce",
       "type": "roleplay",
-      "title": "En Tiketiko con una amiga",
+      "title": "En Hey My Coffee",
       "minutes": 8,
       "content": {
         "situation": {
-          "en": "It is 9:00 at Tiketiko. You come in with your friend Marta. Javier is behind the counter.",
-          "ru": "9:00 утра, Tiketiko. Ты входишь с подругой Мартой. Хавьер за прилавком."
+          "en": "It is 9:00 at Hey My Coffee - Sol, on Calle de Tetuán. You come in with your friend Marta. Pablo is behind the counter.",
+          "ru": "9:00 утра, Hey My Coffee - Sol на улице Тетуан. Ты входишь с подругой Мартой. Пабло за прилавком."
         },
         "student_role": {
-          "en": "Greet Javier, introduce yourself, introduce Marta, and respond to mucho gusto. Choose tú or usted.",
-          "ru": "Поздоровайся с Хавьером, представься, представь Марту и ответь на mucho gusto. Выбери tú или usted."
+          "en": "Greet Pablo, introduce yourself and Marta, order a coffee and a carrot cake, and say thank you.",
+          "ru": "Поздоровайся с Пабло, представься, представь Марту, закажи кофе и морковный торт и скажи спасибо."
         },
         "teacher_role": {
-          "en": "Play Javier. Greet them, ask their names, say mucho gusto, and offer a coffee. React naturally.",
-          "ru": "Сыграй Хавьера. Поздоровайся, спроси имена, скажи mucho gusto и предложи кофе. Реагируй естественно."
+          "en": "Play Pablo. Greet them, ask their names, say mucho gusto, take the order and say Marchando. React naturally.",
+          "ru": "Сыграй Пабло. Поздоровайся, спроси имена, скажи mucho gusto, прими заказ и скажи Marchando. Реагируй естественно."
         },
         "useful": [
           "Buenos días. Me llamo…",
           "Te presento a Marta.",
-          "Mucho gusto.",
-          "¿Cómo te llamas?",
-          "Encantado / Encantada."
+          "Un café con leche, por favor.",
+          "Una tarta de zanahoria.",
+          "Gracias."
         ],
-        "notes": "Live: success = me llamo + te presento a + gender agreement in encantado/a, in one turn. If the student says «Me llamo es…», correct to «Me llamo…»; if they say «Te presento Marta», add the personal a: «Te presento a Marta»."
+        "notes": "Live: success = me llamo + te presento a + a simple order in one turn. If the student says «Me llamo es…», correct to «Me llamo…»; if they say «Te presento Marta», add the personal a: «Te presento a Marta»."
       }
     }
   ]
