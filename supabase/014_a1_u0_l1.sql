@@ -1,5 +1,5 @@
 -- A1 · Unit 0 · Lesson 1 — Hola, buenos días / Hello, good morning
--- Creates the first A1 unit, the lesson row and the ten activities.
+-- Creates the first A1 unit, the lesson row and the 9 activities.
 -- Run after 008_present_activity_types.sql and 010_speaking_practice.sql.
 -- Safe to run again: it updates this unit, lesson and activities to this version.
 -- Pictures and audio live in media/lessons/a1-u0-l1/.
@@ -30,60 +30,16 @@ on conflict (id) do update set
   is_free = excluded.is_free,
   updated_at = now();
 
+-- ---------- Removed activities ----------
+delete from public.activities where id in ('00000000-0000-4000-8000-000000010111');
 -- ---------- Activities ----------
 insert into public.activities (id, lesson_id, position, stage, type, title, minutes, content) values
-('00000000-0000-4000-8000-000000010111', '00000000-0000-4000-8000-000000001011', 1, 'present', 'pictures',
- 'Tiketiko, calle Segovia', 6,
+('00000000-0000-4000-8000-000000010112', '00000000-0000-4000-8000-000000001011', 1, 'present', 'dialogue',
+ 'En el mostrador de Tiketiko', 8,
  $json${
   "instructions": {
-    "en": "Elena is going to Tiketiko, the Asian bake shop on Calle Segovia, to buy a shiopan and a coffee. Follow her from the door to the counter. At each moment, choose how to greet or what to say.",
-    "ru": "Елена идёт в Tiketiko — азиатскую пекарню на улице Сеговия — за шёпаном и кофе. Проследи её путь от двери до прилавка. В каждый момент выбирай, как поздороваться или что сказать."
-  },
-  "cards": [
-    {
-      "es": "[Buenos días].",
-      "en": "Good morning.",
-      "ru": "Доброе утро.",
-      "img": "/media/lessons/a1-u0-l1/tike-1.webp",
-      "audio": "/media/lessons/a1-u0-l1/tike-1.mp3",
-      "context_en": "Elena arrives at Tiketiko at 9:00. The door is open. What does she say as she goes in?",
-      "context_ru": "Елена приходит в Tiketiko в 9:00. Дверь открыта. Что она говорит, входя?"
-    },
-    {
-      "es": "Buenos días. [¿Cómo está usted?]",
-      "en": "Good morning. How are you? (formal)",
-      "ru": "Доброе утро. Как вы поживаете?",
-      "img": "/media/lessons/a1-u0-l1/tike-2.webp",
-      "audio": "/media/lessons/a1-u0-l1/tike-2.mp3",
-      "context_en": "Javier is behind the counter with the shiopan. Elena does not know him. How does she greet him?",
-      "context_ru": "Хавьер за прилавком, рядом шёпаны. Елена его не знает. Как она с ним здоровается?"
-    },
-    {
-      "es": "[Un shiopan de matcha y pistacho y un café con crema de sal], por favor.",
-      "en": "A matcha-pistachio shiopan and a coffee with salt cream, please.",
-      "ru": "Шёпан с матчей и фисташкой и кофе со сливочной солью, пожалуйста.",
-      "img": "/media/lessons/a1-u0-l1/tike-3.webp",
-      "audio": "/media/lessons/a1-u0-l1/tike-3.mp3",
-      "context_en": "Elena sees the shiopan and the coffee. What does she order?",
-      "context_ru": "Елена видит шёпаны и кофе. Что она заказывает?"
-    },
-    {
-      "es": "Gracias. [¡Hasta luego!]",
-      "en": "Thank you. See you later!",
-      "ru": "Спасибо. До скорого!",
-      "img": "/media/lessons/a1-u0-l1/tike-4.webp",
-      "audio": "/media/lessons/a1-u0-l1/tike-4.mp3",
-      "context_en": "Javier gives Elena her order. She says goodbye. What does she say?",
-      "context_ru": "Хавьер отдаёт Елене заказ. Она прощается. Что она говорит?"
-    }
-  ],
-  "notes": "Live: one mission, one real place — Tiketiko, Calle Segovia 1. Cover the captions. At the door ask ¿Dónde está Elena? ¿Es por la mañana? At the counter ask ¿Javier es un amigo o un desconocido? (Desconocido → usted.) Point at the display: these are shiopanes, round filled Asian buns — not croissants. At the order, mime the shiopan and the coffee with salt cream. At the goodbye, contrast hasta luego and adiós. Drill the silent h and the clean vowels. Russian speakers: keep buenos = BUE-nos, not «бьенос». English speakers: no aspiration on the t in hasta."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010112', '00000000-0000-4000-8000-000000001011', 2, 'present', 'dialogue',
- 'En el mostrador de Tiketiko', 5,
- $json${
-  "instructions": {
-    "en": "Inside Tiketiko, Elena greets Javier and orders a shiopan and a coffee. Listen once, then read.",
-    "ru": "В Tiketiko Елена здоровается с Хавьером и заказывает шёпан и кофе. Сначала послушай, потом прочитай."
+    "en": "Elena goes to Tiketiko, the Asian bake shop on Calle Segovia, to buy a shiopan and a coffee. She greets Javier and orders. Listen once, then read.",
+    "ru": "Елена идёт в Tiketiko — азиатскую пекарню на улице Сеговия — за шёпаном и кофе. Она здоровается с Хавьером и делает заказ. Сначала послушай, потом прочитай."
   },
   "img": "/media/lessons/a1-u0-l1/scene.webp",
   "gist_q": {
@@ -150,8 +106,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "en": "Find the 7 greetings and polite chunks. Tap them.",
     "ru": "Найди 7 слов и фраз, которыми мы здороваемся, спрашиваем о делах и прощаемся. Нажимай на них."
   },
-  "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out the real menu items: shiopan (round filled bun), café con crema de sal. Do not say croissant. The rule card that follows explains tú/usted."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010113', '00000000-0000-4000-8000-000000001011', 3, 'present', 'explain',
+  "notes": "Live: books closed first. Play once, ask only the gist question. Then read in roles (student = Elena, you = Javier), then swap. Noticing: 7 chunks. Board two columns: SALUDAR / DESPEDIRSE. Point out the real menu items: shiopan (round filled bun), café con crema de sal. Do not say croissant. The rule card that follows explains tú/usted. This is the entry point: no picture cards; the dialogue carries the story and the phrases."
+}$json$::jsonb),('00000000-0000-4000-8000-000000010113', '00000000-0000-4000-8000-000000001011', 2, 'present', 'explain',
  'La regla: la hora y el registro', 4,
  $json${
   "body": {
@@ -173,7 +129,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "ru": "В Испании очень часто говорят просто «buenas» в любое время. В Латинской Америке «buenas» тоже распространено, а usted в некоторых странах используют шире."
   },
   "notes": "Present the table, then ask two or three oral concept-check questions; do not quiz here. The exercises come next. Point out that buenos días is masculine plural, buenas tardes/noches feminine plural, and that the tú/usted choice depends on the person, not the time of day."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010114', '00000000-0000-4000-8000-000000001011', 4, 'present', 'explain',
+}$json$::jsonb),('00000000-0000-4000-8000-000000010114', '00000000-0000-4000-8000-000000001011', 3, 'present', 'explain',
  'Sound check: la h, las vocales y los pares', 4,
  $json${
   "body": {
@@ -239,8 +195,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Live: play hola/ola and hasta/asta; ask which word has the h. Clap BUE-nos DÍ-as. English speakers: paper test for p/t/k. Russian speakers: keep the o round in hola. Then move straight into the practice exercises."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010115', '00000000-0000-4000-8000-000000001011', 5, 'practice', 'choice',
- 'Choose the right greeting', 3,
+}$json$::jsonb),('00000000-0000-4000-8000-000000010115', '00000000-0000-4000-8000-000000001011', 4, 'practice', 'choice',
+ 'Choose the right greeting', 4,
  $json${
   "instructions": {
     "en": "Choose the best option for each situation.",
@@ -294,7 +250,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "If they miss 4 or 5, go back to the gender pair; if they miss 3, drill tú/usted with two people from the class. English speakers often pick the English h; make them say hola without it."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010116', '00000000-0000-4000-8000-000000001011', 6, 'practice', 'gap',
+}$json$::jsonb),('00000000-0000-4000-8000-000000010116', '00000000-0000-4000-8000-000000001011', 5, 'practice', 'gap',
  'Complete the greetings', 4,
  $json${
   "instructions": {
@@ -324,8 +280,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Do the first one together. Point out that señora García triggers usted in the next line. If they write «buenas días», mark it and ask which word is masculine."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010117', '00000000-0000-4000-8000-000000001011', 7, 'practice', 'match',
- 'When do you say it?', 3,
+}$json$::jsonb),('00000000-0000-4000-8000-000000010117', '00000000-0000-4000-8000-000000001011', 6, 'practice', 'match',
+ 'When do you say it?', 4,
  $json${
   "instructions": {
     "en": "Match each phrase with its time or situation.",
@@ -358,7 +314,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Fast round; then ask them to produce one phrase for each column without looking. English speakers: don't translate ‘how are you?’ literally; both chunks are fixed."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010118', '00000000-0000-4000-8000-000000001011', 8, 'rehearse', 'say',
+}$json$::jsonb),('00000000-0000-4000-8000-000000010118', '00000000-0000-4000-8000-000000001011', 7, 'rehearse', 'say',
  'Say it: en Tiketiko', 8,
  $json${
   "instructions": {
@@ -418,7 +374,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Teacher-led: the student's three lines are the drill. First listen and repeat, then cover the text and say from memory. Drill ¿Y usted? with a falling, polite melody. h in hasta is silent. English speakers: no aspiration on the t in hasta or the p in por favor. Russian speakers: keep the o in por round, not reduced. Shiopan: /ʃoˈpan/."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010119', '00000000-0000-4000-8000-000000001011', 9, 'produce', 'speak',
+}$json$::jsonb),('00000000-0000-4000-8000-000000010119', '00000000-0000-4000-8000-000000001011', 8, 'produce', 'speak',
  'Your turn: at Tiketiko', 6,
  $json${
   "prompt": "Estás en Tiketiko, en la calle Segovia. Saluda a Javier, pregunta cómo está, pide un shiopan y un café con crema de sal y despídete.",
@@ -434,8 +390,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "Gracias. ¡Hasta luego!"
   ],
   "notes": "Live: play Javier. Answer in role, then push one follow-up: ¿Algo más? ¿Para tomar aquí o para llevar? Keep it warm, not an exam."
-}$json$::jsonb),('00000000-0000-4000-8000-000000010120', '00000000-0000-4000-8000-000000001011', 10, 'produce', 'roleplay',
- 'En Tiketiko', 7,
+}$json$::jsonb),('00000000-0000-4000-8000-000000010120', '00000000-0000-4000-8000-000000001011', 9, 'produce', 'roleplay',
+ 'En Tiketiko', 8,
  $json${
   "situation": {
     "en": "It is 9:00 at Tiketiko, the Asian bake shop on Calle Segovia. You are at the counter and you want a shiopan and a coffee.",
