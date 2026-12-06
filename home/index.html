@@ -486,7 +486,7 @@ function chooseCity(){
   frame(`<section class="step">
     <div class="step-n">${T('Step 2 of 3','Шаг 2 из 3')}</div>
     <h1>${T('Which city interests you?','Какой город тебе интересен?')}</h1>
-    <p>${T('It doesn’t have to be where you live — it can be a city you’re planning to visit, or one you’re simply curious about. It helps Daniel plan meet-ups and decide where to open next. You can study online from anywhere.','Не обязательно это город, где ты живёшь — это может быть город, куда ты собираешься поехать, или тот, который тебе просто интересен. Это поможет Даниэлю планировать встречи и решить, где открываться дальше. Учиться онлайн можно откуда угодно.')}</p>
+    <p>${T('Where you live, where you’re going, or just a city you like — it helps Daniel plan meet-ups and decide what’s next.','Где живёшь, куда собираешься или какой город просто нравится — это поможет Даниэлю планировать встречи и решить, что дальше.')}</p>
     <div class="opts" role="radiogroup" aria-label="${T('Your city','Твой город')}">
       ${CITIES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c.id}" data-city="${esc(c.id)}">
         <span class="code">${icon(I.pin)}</span>
