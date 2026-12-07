@@ -13,7 +13,7 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
 
 // Pages allowed to start a payment and to be sent back to afterwards.
 const ORIGINS = ['https://app.espanolsimple.online', 'https://app.learnspanishwithdaniel.xyz', 'http://localhost:8766'];
-const ITEMS = ['self_study_1', 'self_study_2', 'self_study_3', 'speaking_4', 'speaking_8', 'speaking_16', 'one_to_one_4', 'one_to_one_8', 'one_to_one_16'];
+const ITEMS = ['self_study_1', 'self_study_2', 'self_study_3', 'self_study_4', 'speaking_4', 'speaking_8', 'speaking_16', 'one_to_one_4', 'one_to_one_8', 'one_to_one_16'];
 const SELF_STUDY_LEVELS = ['A1', 'A2', 'B1', 'B2'];
 
 const cors = (origin: string) => ({
@@ -36,19 +36,33 @@ Deno.serve(async (req) => {
   const { data: { user } } = await admin.auth.getUser(token);
   if (!user) return reply(401, { error: 'signin' });
 
-  let body: { item?: string; start_level?: string; lang?: string; back?: string } = {};
+  let body: { item?: string; levels?: unknown; start_level?: string; lang?: string; back?: string } = {};
   try { body = await req.json(); } catch (_) { /* empty body */ }
   const item = String(body.item ?? '');
   if (!ITEMS.includes(item)) return reply(400, { error: 'item' });
 
-  // Self-study: which levels. "2 levels" from B1 means B1 + B2; from A1 it means A1 + A2.
-  // Pack 3 is "all the way to B2": every level left, so it is four levels from A1 and three from A2.
+  // Self-study: which levels. The pack only sets how many (1, 2 or 4); the student picks which ones,
+  // in any combination (e.g. A1 + A2 or A2 + B2). The page sends them as "levels".
   let levels: string[] = [];
   if (item.startsWith('self_study_')) {
-    const n = Number(item.slice(-1)), from = SELF_STUDY_LEVELS.indexOf(String(body.start_level ?? ''));
-    if (from < 0) return reply(400, { error: 'levels' });
-    levels = n === 3 ? SELF_STUDY_LEVELS.slice(from) : SELF_STUDY_LEVELS.slice(from, from + n);
-    if (n === 3 ? levels.length < 3 : levels.length !== n) return reply(400, { error: 'levels' });
+    const n = Number(item.slice(-1));
+    if (Array.isArray(body.levels)) {
+      const picked = [...new Set(body.levels.map(String))];
+      levels = SELF_STUDY_LEVELS.filter((c) => picked.includes(c));   // keeps them in course order
+      if (levels.length !== picked.length || levels.length !== n) return reply(400, { error: 'levels' });
+    } else {
+      // Older pages sent only a starting level: "2 levels" from B1 means B1 + B2, pack 3 means every level left.
+      const from = SELF_STUDY_LEVELS.indexOf(String(body.start_level ?? ''));
+      if (from < 0) return reply(400, { error: 'levels' });
+      levels = n === 3 ? SELF_STUDY_LEVELS.slice(from) : SELF_STUDY_LEVELS.slice(from, from + n);
+      if (n === 3 ? levels.length < 3 : levels.length !== n) return reply(400, { error: 'levels' });
+    }
+    // Don't sell a level the student already has.
+    const { data: owned } = await admin.from('enrollments').select('level_id').eq('user_id', user.id).eq('status', 'active');
+    const ownedIds = (owned ?? []).map((e) => e.level_id);
+    const { data: lv } = await admin.from('levels').select('id, code');
+    const ownedCodes = (lv ?? []).filter((l) => ownedIds.includes(l.id)).map((l) => l.code);
+    if (levels.some((c) => ownedCodes.includes(c))) return reply(400, { error: 'owned' });
   }
 
   const prices = await stripe.prices.list({ lookup_keys: [item], active: true, limit: 1 });
