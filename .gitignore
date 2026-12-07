@@ -5,3 +5,9 @@
 .env
 .env.*
 supabase/.temp/
+
+# Generated picture masters (only the .webp files are published)
+discovery/art/
+
+# Python cache
+__pycache__/

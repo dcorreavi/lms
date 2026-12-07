@@ -253,11 +253,17 @@
       title: 'Plaza Mayor',
       subtitle: { en: 'The heart of old Madrid', ru: 'Сердце старого Мадрида' },
       eyebrow: { en: 'Discovery · Plaza Mayor', ru: 'Открытие · Пласа-Майор' },
+      quest: {
+        en: 'Listen to Lucía’s short tour. Find out why the square has so many balconies, what the red building used to be, and what to eat here.',
+        ru: 'Послушай короткую экскурсию Лусии. Узнай, почему на площади так много балконов, что раньше было в красном здании и что здесь стоит попробовать.',
+      },
       fact: {
         en: 'Built in the 17th century, Plaza Mayor has hosted markets, festivals and royal ceremonies. Look up at the frescoes on the Casa de la Panadería.',
         ru: 'Пласа-Майор построена в XVII веке. Здесь устраивали рынки, праздники и королевские церемонии. Посмотри на фрески Каса-де-ла-Панадерия.',
       },
-      words: ['la plaza', 'el mercado', 'el siglo XVII'],
+      words: ['el balcón', 'la fachada', 'probar'],
+      img: '../media/discoveries/plaza-mayor/hero.webp',
+      minutes: 9,
       address: 'Plaza Mayor, Madrid',
       xp: 10,
       icon: 'landmark',
@@ -266,11 +272,17 @@
       title: 'Puerta del Sol',
       subtitle: { en: 'Kilometre zero', ru: 'Нулевой километр' },
       eyebrow: { en: 'Discovery · Puerta del Sol', ru: 'Открытие · Пуэрта-дель-Соль' },
+      quest: {
+        en: 'Find out what starts at kilometre zero, which animal is on the statue, and why Madrid eats grapes at midnight.',
+        ru: 'Узнай, что начинается на нулевом километре, какое животное на статуе и почему в Мадриде едят виноград в полночь.',
+      },
       fact: {
         en: 'The kilometre zero of Spain’s radial roads is here. On New Year’s Eve, Madrid eats twelve grapes as the clock strikes midnight.',
         ru: 'Здесь находится нулевой километр дорог Испании. В новогоднюю ночь мадридцы съедают двенадцать виноградин под бой часов.',
       },
-      words: ['el reloj', 'la uva', 'la medianoche'],
+      words: ['la placa', 'la uva', 'la campanada'],
+      img: '../media/discoveries/puerta-del-sol/hero.webp',
+      minutes: 9,
       address: 'Puerta del Sol, Madrid',
       xp: 10,
       icon: 'sun',
@@ -279,11 +291,17 @@
       title: 'Mercado de San Miguel',
       subtitle: { en: 'Tapas under an iron roof', ru: 'Тапас под железной крышей' },
       eyebrow: { en: 'Discovery · Mercado de San Miguel', ru: 'Открытие · Меркадо-де-Сан-Мигель' },
+      quest: {
+        en: 'Step inside a 1916 iron-and-glass market. Find out what it sold before, what to taste, and when to come.',
+        ru: 'Загляни на рынок из железа и стекла, построенный в 1916 году. Узнай, что здесь продавали раньше, что попробовать и когда приходить.',
+      },
       fact: {
         en: 'This 1916 iron market is now a lively hall of tapas and local produce. It is a good place to try a small plate and listen to the city.',
         ru: 'Этот железный рынок 1916 года сегодня — шумный зал тапас и местных продуктов. Хорошее место, чтобы попробовать тапас и послушать город.',
       },
-      words: ['la tapa', 'el puesto', 'probar'],
+      words: ['el hierro', 'la tapa', 'el jamón'],
+      img: '../media/discoveries/mercado-san-miguel/hero.webp',
+      minutes: 9,
       address: 'Plaza de San Miguel, Madrid',
       xp: 10,
       icon: 'market',
@@ -2057,14 +2075,16 @@
 
     sheet.classList.toggle('discovery', disc);
     media.classList.toggle('discovery', disc);
+    sheet.classList.toggle('has-img', disc && !!target.img);
 
     if (disc) {
       $('#sheetFallbackIcon').innerHTML = ICON[target.icon] || ICON.sparkle;
       $('#sheetFallbackName').textContent = target.title;
       $('#sheetFallbackLabel').textContent = T('Discovery', 'Открытие');
+      if (target.img) { $('#sheetHeroImg').src = target.img; $('#sheetHeroImg').alt = target.title; }
       $('#sheetStatus').textContent = T('Discovery', 'Открытие');
       $('#sheetStatus').className = 'badge discovery';
-      $('#sheetDoneBadge').textContent = T('Collected', 'Собрано');
+      $('#sheetDoneBadge').textContent = T('Completed', 'Пройдено');
     } else {
       const lesson = LESSONS[target.lesson];
       $('#sheetHeroImg').src = lesson.img;
@@ -2078,9 +2098,9 @@
     const lesson = !disc ? LESSONS[target.lesson] : null;
     const title = disc ? target.title : lesson.title;
     const subtitle = disc ? target.subtitle[state.lang] : `${lesson.subtitle[state.lang]} · ${target.name}`;
-    const goal = disc ? target.fact[state.lang] : lesson.goal[state.lang];
+    const goal = disc ? (target.quest ? target.quest[state.lang] : target.fact[state.lang]) : lesson.goal[state.lang];
     const meta = disc
-      ? `2–4 ${T('min', 'мин')} · A1`
+      ? `${target.minutes || 9} ${T('min', 'мин')} · A1 · ${T('Listening', 'Аудирование')}`
       : `${lesson.duration[state.lang]} · A1`;
     const status = disc
       ? T('Discovery', 'Открытие')
@@ -2105,7 +2125,7 @@
       chips.appendChild(span);
     }
     $('#sheetLearnLabel').textContent = disc
-      ? T('Words to take with you', 'Слова с собой')
+      ? T('Words you will hear', 'Слова, которые услышишь')
       : T('You\'ll learn', 'Ты освоишь');
 
     const missionBox = $('#sheetMissionBox');
@@ -2135,7 +2155,7 @@
     const success = $('#sheetSuccess');
     success.classList.toggle('show', done);
     $('#sheetSuccessText').textContent = disc
-      ? T('Discovery collected. +10 XP added.', 'Открытие собрано. +10 XP.')
+      ? T('Discovery complete. +10 XP added.', 'Открытие пройдено. +10 XP.')
       : T('Mission complete. You can come back any time.', 'Миссия выполнена. Можно вернуться в любой момент.');
 
     const primary = $('#sheetPrimary');
@@ -2144,16 +2164,8 @@
     primary.disabled = false;
 
     if (disc) {
-      if (at && !done) {
-        primary.textContent = T('Collect +10 XP', 'Собрать +10 XP');
-        secondary.textContent = T('Close', 'Закрыть');
-      } else if (at && done) {
-        primary.textContent = T('Close', 'Закрыть');
-        secondary.hidden = true;
-      } else {
-        primary.textContent = `${T('Walk here', 'Идти сюда')} · ${minutesTo(target)} ${T('min', 'мин')}`;
-        secondary.textContent = T('Close', 'Закрыть');
-      }
+      primary.textContent = done ? T('Listen again', 'Слушать снова') : T('Start listening', 'Начать аудирование');
+      secondary.textContent = at ? T('Close', 'Закрыть') : `${T('Walk here', 'Идти сюда')} · ${minutesTo(target)} ${T('min', 'мин')}`;
     } else if (done && at) {
       primary.textContent = next ? T('Go to next mission', 'К следующей миссии') : T('Close', 'Закрыть');
       secondary.textContent = T('View again', 'Посмотреть снова');
@@ -2169,7 +2181,7 @@
     }
 
     $('#sheetDemoNote').textContent = disc
-      ? T('A cultural stop, not a lesson.', 'Культурная остановка, не урок.')
+      ? T('Opens a short listening lesson.', 'Открывает короткий урок аудирования.')
       : T('Demo: the real lesson would open here.', 'Демо: здесь откроется настоящий урок.');
   }
 
@@ -2345,23 +2357,6 @@
     persist();
   }
 
-  function collectDiscovery(id) {
-    if (state.visited[id]) return;
-    state.visited[id] = true;
-    const target = targetById[id];
-    state.xp += (target && target.xp) || 10;
-    persist();
-    if (target) {
-      const s = screenOf(target);
-      burst(s.x, s.y - 20);
-      xpPop(s.x, s.y - 70, target.xp || 10);
-    }
-    updateChrome();
-    if (state.openSheet) fillSheet(state.openSheet);
-    toast(T('Discovery collected · +10 XP', 'Открытие собрано · +10 XP'));
-    persist();
-  }
-
   function refresh() {
     state.preview = computePreview();
     updateChrome();
@@ -2463,7 +2458,10 @@
 
   /* --------------------------------------------------------------- events -- */
   function resetDemo() {
-    try { localStorage.removeItem(STORE); } catch (_) {}
+    try {
+      localStorage.removeItem(STORE);
+      Object.keys(localStorage).filter((k) => k.startsWith('es-discovery-v1:')).forEach((k) => localStorage.removeItem(k));
+    } catch (_) {}
     location.href = location.pathname;
   }
 
@@ -2544,12 +2542,8 @@
       const target = targetById[id];
       if (!target) return;
       if (target.type === 'discovery') {
-        if (state.pos.at === id) {
-          if (!state.visited[id]) collectDiscovery(id);
-          else closeSheet();
-        } else {
-          walkTo(id);
-        }
+        const lms = params.get('lms');
+        location.href = `../discovery/?id=${encodeURIComponent(id)}&lang=${state.lang}${lms ? `&lms=${encodeURIComponent(lms)}` : ''}`;
         return;
       }
       if (isLive()) {
@@ -2583,7 +2577,8 @@
       const target = targetById[id];
       if (!target) return;
       if (target.type === 'discovery') {
-        closeSheet();
+        if (state.pos.at === id) closeSheet();
+        else walkTo(id);
         return;
       }
       if (isLive()) {

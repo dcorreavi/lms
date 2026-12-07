@@ -41,7 +41,8 @@ A live course map opened from the student home, with only Lesson 1 published:
 |---|---|
 | ![Completed](preview-complete.jpg) | ![Phone](preview-mobile.jpg) |
 
-A discovery stop, optional and separate from the lessons:
+A discovery stop, optional and separate from the lessons. The card now opens a
+four-step listening lesson instead of only showing a cultural fact:
 
 ![Discovery](preview-discovery.jpg)
 
@@ -108,8 +109,9 @@ buildings and squares underneath remain the real OSM geometry.
   **Local tip unlocked** once the lesson is complete. The secondary action still
   lets the avatar walk there for the map feel.
 - **Discovery stops.** Plaza Mayor, Puerta del Sol and Mercado de San Miguel are
-  optional gold pins. They unlock a short cultural fact, three Spanish words and
-  +10 XP. They do not block the lesson path.
+  optional gold pins. They open a short listening lesson (`../discovery/`): six
+  words, a ~50-second guide narration, six comprehension questions and the
+  transcript. Finishing adds +10 XP. They do not block the lesson path.
 - **Neighborhood unlocking.** Completing both missions clears the El Retiro veil,
   opens the district step in the rail, and changes the dock to “Neighbourhood
   complete”. The El Retiro step can then pan the map east.

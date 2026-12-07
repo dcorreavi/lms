@@ -1,0 +1,476 @@
+{
+  "guide": {
+    "name": "Lucía",
+    "voice": "RgXx32WYOGrd7gFNifSf",
+    "img": "/media/discoveries/guide-lucia.webp",
+    "role": { "en": "Your guide in Madrid", "ru": "Твой гид в Мадриде" },
+    "bio": {
+      "en": "Lucía has shown visitors around Madrid for ten years. She likes the small stories behind big buildings.",
+      "ru": "Лусия десять лет показывает гостям Мадрид. Она любит маленькие истории больших зданий."
+    }
+  },
+  "places": [
+    {
+      "id": "plaza-mayor",
+      "title": "Plaza Mayor",
+      "subtitle": { "en": "The heart of old Madrid", "ru": "Сердце старого Мадрида" },
+      "hero": "/media/discoveries/plaza-mayor/hero.webp",
+      "minutes": 9,
+      "xp": 10,
+      "quest": {
+        "en": "Listen to Lucía's short tour. Find out why the square has so many balconies, what the red building used to be, and what to eat here.",
+        "ru": "Послушай короткую экскурсию Лусии. Узнай, почему на площади так много балконов, что раньше было в красном здании и что здесь стоит попробовать."
+      },
+      "intro": {
+        "en": "Lucía is waiting for you under the arches. You'll hear a short tour in Spanish, then check the details.",
+        "ru": "Лусия ждёт тебя под арками. Ты услышишь короткую экскурсию на испанском, а потом проверишь детали."
+      },
+      "vocab": [
+        { "es": "el balcón", "en": "the balcony", "ru": "балкон", "audio": "/media/discoveries/plaza-mayor/v1.mp3", "forms": ["balcón", "balcones"] },
+        { "es": "la puerta", "en": "the door, the gate", "ru": "дверь, ворота", "audio": "/media/discoveries/plaza-mayor/v2.mp3", "forms": ["puerta", "puertas"] },
+        { "es": "la fachada", "en": "the facade", "ru": "фасад", "audio": "/media/discoveries/plaza-mayor/v3.mp3", "forms": ["fachada"] },
+        { "es": "la estatua", "en": "the statue", "ru": "статуя", "audio": "/media/discoveries/plaza-mayor/v4.mp3", "forms": ["estatua"] },
+        { "es": "el puesto", "en": "the stall", "ru": "прилавок, лоток", "audio": "/media/discoveries/plaza-mayor/v5.mp3", "forms": ["puesto", "puestos"] },
+        { "es": "probar", "en": "to try (food)", "ru": "пробовать", "audio": "/media/discoveries/plaza-mayor/v6.mp3", "forms": ["probar", "prueba"] }
+      ],
+      "gist": {
+        "q": { "en": "What is Lucía talking about?", "ru": "О чём рассказывает Лусия?" },
+        "options": {
+          "en": ["A square in Madrid and its stories", "A train station outside Madrid", "A football match in Madrid"],
+          "ru": ["Площадь в Мадриде и её истории", "Вокзал за пределами Мадрида", "Футбольный матч в Мадриде"]
+        },
+        "answer": 0,
+        "explain": {
+          "en": "She gives a short tour of Plaza Mayor: its balconies, the old bakery and the food to try.",
+          "ru": "Она проводит короткую экскурсию по Пласа-Майор: балконы, старая пекарня и еда, которую стоит попробовать."
+        }
+      },
+      "ccqs": [
+        {
+          "q": { "en": "How many balconies does the square have?", "ru": "Сколько балконов на площади?" },
+          "options": { "en": ["137", "237", "337"], "ru": ["137", "237", "337"] },
+          "answer": 1,
+          "evidence": {
+            "es": "Es una plaza muy grande: tiene 237 balcones y nueve puertas.",
+            "en": "It's a very big square: it has 237 balconies and nine gates.",
+            "ru": "Это очень большая площадь: на ней 237 балконов и девять ворот.",
+            "audio": "/media/discoveries/plaza-mayor/e1.mp3"
+          }
+        },
+        {
+          "q": { "en": "Why are there so many balconies?", "ru": "Почему там так много балконов?" },
+          "options": {
+            "en": ["To sell flowers", "To watch the shows", "To keep birds"],
+            "ru": ["Чтобы продавать цветы", "Чтобы смотреть представления", "Чтобы держать птиц"]
+          },
+          "answer": 1,
+          "evidence": {
+            "es": "Antes, la gente miraba los espectáculos desde arriba: fiestas, música y teatro.",
+            "en": "In the past, people watched the shows from up there: parties, music and theatre.",
+            "ru": "Раньше люди смотрели представления сверху: праздники, музыку и театр.",
+            "audio": "/media/discoveries/plaza-mayor/e2.mp3"
+          }
+        },
+        {
+          "q": { "en": "What was Casa de la Panadería before?", "ru": "Что раньше было в Каса-де-ла-Панадерия?" },
+          "options": {
+            "en": ["A hotel", "A bakery", "A school"],
+            "ru": ["Отель", "Пекарня", "Школа"]
+          },
+          "answer": 1,
+          "evidence": {
+            "es": "Antes era una panadería; hoy tiene frescos muy bonitos en la fachada.",
+            "en": "It used to be a bakery; today it has beautiful frescoes on the facade.",
+            "ru": "Раньше здесь была пекарня; сегодня на фасаде красивые фрески.",
+            "audio": "/media/discoveries/plaza-mayor/e3.mp3"
+          }
+        },
+        {
+          "q": { "en": "Who is the statue in the centre?", "ru": "Кто изображён на статуе в центре?" },
+          "options": { "en": ["A king", "A painter", "A bullfighter"], "ru": ["Король", "Художник", "Тореадор"] },
+          "answer": 0,
+          "evidence": {
+            "es": "En el centro hay una estatua de un rey: Felipe Tercero.",
+            "en": "In the centre there is a statue of a king: Philip III.",
+            "ru": "В центре стоит статуя короля: Филиппа III.",
+            "audio": "/media/discoveries/plaza-mayor/e4.mp3"
+          }
+        },
+        {
+          "q": { "en": "What is there in the square in December?", "ru": "Что есть на площади в декабре?" },
+          "options": {
+            "en": ["A rock concert", "A beach", "A Christmas market"],
+            "ru": ["Рок-концерт", "Пляж", "Рождественский рынок"]
+          },
+          "answer": 2,
+          "evidence": {
+            "es": "En diciembre hay un mercado de Navidad con luces y puestos.",
+            "en": "In December there is a Christmas market with lights and stalls.",
+            "ru": "В декабре здесь рождественский рынок с огнями и прилавками.",
+            "audio": "/media/discoveries/plaza-mayor/e5.mp3"
+          }
+        },
+        {
+          "q": { "en": "Which typical food does Lucía recommend?", "ru": "Какое типичное блюдо советует Лусия?" },
+          "options": {
+            "en": ["Paella", "Churros", "A calamari sandwich"],
+            "ru": ["Паэлья", "Чуррос", "Бутерброд с кальмарами"]
+          },
+          "answer": 2,
+          "evidence": {
+            "es": "Y si tienes hambre, prueba un bocadillo de calamares: es la comida típica de aquí.",
+            "en": "And if you're hungry, try a calamari sandwich: it's the typical food here.",
+            "ru": "А если ты голоден, попробуй бутерброд с кальмарами: это местная еда.",
+            "audio": "/media/discoveries/plaza-mayor/e6.mp3"
+          }
+        }
+      ],
+      "paragraphs": [
+        {
+          "es": "¡Hola! Soy Lucía, tu guía en Madrid. Estamos en la Plaza Mayor, el corazón de la ciudad. Es una plaza muy grande: tiene 237 balcones y nueve puertas. ¿Y por qué hay tantos balcones? Antes, la gente miraba los espectáculos desde arriba: fiestas, música y teatro.",
+          "en": "Hi! I'm Lucía, your guide in Madrid. We're in Plaza Mayor, the heart of the city. It's a very big square: it has 237 balconies and nine gates. And why are there so many balconies? In the past, people watched the shows from up there: parties, music and theatre.",
+          "ru": "Привет! Я Лусия, твой гид в Мадриде. Мы на Пласа-Майор, в сердце города. Это очень большая площадь: на ней 237 балконов и девять ворот. А почему так много балконов? Раньше люди смотрели представления сверху: праздники, музыку и театр.",
+          "audio": "/media/discoveries/plaza-mayor/p1.mp3"
+        },
+        {
+          "es": "La plaza tiene más de cuatrocientos años. El edificio rojo se llama Casa de la Panadería. Antes era una panadería; hoy tiene frescos muy bonitos en la fachada. En el centro hay una estatua de un rey: Felipe Tercero. Está a caballo y mira la plaza.",
+          "en": "The square is more than four hundred years old. The red building is called Casa de la Panadería. It used to be a bakery; today it has beautiful frescoes on its facade. In the centre there is a statue of a king: Philip III. He is on horseback and looks over the square.",
+          "ru": "Площади больше четырёхсот лет. Красное здание называется Каса-де-ла-Панадерия. Раньше здесь была пекарня; сегодня на фасаде красивые фрески. В центре стоит статуя короля: Филиппа III. Он на коне и смотрит на площадь.",
+          "audio": "/media/discoveries/plaza-mayor/p2.mp3"
+        },
+        {
+          "es": "Hoy la Plaza Mayor es tranquila por la mañana y muy animada por la tarde. En diciembre hay un mercado de Navidad con luces y puestos. Y si tienes hambre, prueba un bocadillo de calamares: es la comida típica de aquí. ¡Buen provecho!",
+          "en": "Today Plaza Mayor is quiet in the morning and very lively in the afternoon. In December there is a Christmas market with lights and stalls. And if you are hungry, try a calamari sandwich: it is the typical food here. Enjoy your meal!",
+          "ru": "Сегодня Пласа-Майор тихая утром и очень оживлённая после обеда. В декабре здесь рождественский рынок с огнями и прилавками. А если ты голоден, попробуй бутерброд с кальмарами: это местная еда. Приятного аппетита!",
+          "audio": "/media/discoveries/plaza-mayor/p3.mp3"
+        }
+      ],
+      "phrases": [
+        { "es": "Estamos en…", "en": "We are in…", "ru": "Мы находимся в…", "audio": "/media/discoveries/plaza-mayor/ph1.mp3" },
+        { "es": "En el centro hay…", "en": "In the centre there is…", "ru": "В центре есть…", "audio": "/media/discoveries/plaza-mayor/ph2.mp3" },
+        { "es": "Si tienes hambre, prueba…", "en": "If you're hungry, try…", "ru": "Если ты голоден, попробуй…", "audio": "/media/discoveries/plaza-mayor/ph3.mp3" }
+      ],
+      "gap": [
+        {
+          "text": "[Estamos] en la Plaza Mayor.",
+          "hint": { "en": "We are…", "ru": "Мы находимся…" }
+        },
+        {
+          "text": "En el centro [hay] una estatua.",
+          "hint": { "en": "there is", "ru": "есть, находится" }
+        },
+        {
+          "text": "Si tienes hambre, [prueba] un bocadillo.",
+          "hint": { "en": "try", "ru": "попробуй" }
+        }
+      ]
+    },
+    {
+      "id": "puerta-del-sol",
+      "title": "Puerta del Sol",
+      "subtitle": { "en": "Kilometre zero", "ru": "Нулевой километр" },
+      "hero": "/media/discoveries/puerta-del-sol/hero.webp",
+      "minutes": 9,
+      "xp": 10,
+      "quest": {
+        "en": "Find out what starts at kilometre zero, which animal is on the statue, and why Madrid eats grapes at midnight.",
+        "ru": "Узнай, что начинается на нулевом километре, какое животное на статуе и почему в Мадриде едят виноград в полночь."
+      },
+      "intro": {
+        "en": "Lucía meets you at the plaque on the ground. Listen to her explain the symbols and the New Year's Eve tradition.",
+        "ru": "Лусия встречает тебя у таблички на земле. Послушай её рассказ о символах города и новогодней традиции."
+      },
+      "vocab": [
+        { "es": "la placa", "en": "the plaque", "ru": "табличка", "audio": "/media/discoveries/puerta-del-sol/v1.mp3", "forms": ["placa"] },
+        { "es": "la carretera", "en": "the road", "ru": "дорога", "audio": "/media/discoveries/puerta-del-sol/v2.mp3", "forms": ["carretera", "carreteras"] },
+        { "es": "el oso", "en": "the bear", "ru": "медведь", "audio": "/media/discoveries/puerta-del-sol/v3.mp3", "forms": ["oso"] },
+        { "es": "la uva", "en": "the grape", "ru": "виноградина", "audio": "/media/discoveries/puerta-del-sol/v4.mp3", "forms": ["uva", "uvas"] },
+        { "es": "la campanada", "en": "the chime", "ru": "удар часов", "audio": "/media/discoveries/puerta-del-sol/v5.mp3", "forms": ["campanada", "campanadas"] },
+        { "es": "la suerte", "en": "luck", "ru": "удача", "audio": "/media/discoveries/puerta-del-sol/v6.mp3", "forms": ["suerte"] }
+      ],
+      "gist": {
+        "q": { "en": "What is Lucía explaining?", "ru": "Что объясняет Лусия?" },
+        "options": {
+          "en": ["How to buy a train ticket", "A Madrid tradition and the symbols of the city", "A famous restaurant in Madrid"],
+          "ru": ["Как купить билет на поезд", "Мадридская традиция и символы города", "Известный ресторан в Мадриде"]
+        },
+        "answer": 1,
+        "explain": {
+          "en": "She explains kilometre zero, the bear statue and the twelve grapes on New Year's Eve.",
+          "ru": "Она рассказывает о нулевом километре, статуе медведя и двенадцати виноградинах в новогоднюю ночь."
+        }
+      },
+      "ccqs": [
+        {
+          "q": { "en": "What is on the ground in the square?", "ru": "Что есть на земле на площади?" },
+          "options": { "en": ["A plaque", "A fountain", "A garden"], "ru": ["Табличка", "Фонтан", "Сад"] },
+          "answer": 0,
+          "evidence": {
+            "es": "En el suelo hay una placa: es el kilómetro cero.",
+            "en": "There's a plaque on the ground: it's kilometre zero.",
+            "ru": "На земле есть табличка: это нулевой километр.",
+            "audio": "/media/discoveries/puerta-del-sol/e1.mp3"
+          }
+        },
+        {
+          "q": { "en": "What starts at kilometre zero?", "ru": "Что начинается на нулевом километре?" },
+          "options": {
+            "en": ["The trains", "Spain's roads", "The planes"],
+            "ru": ["Поезда", "Дороги Испании", "Самолёты"]
+          },
+          "answer": 1,
+          "evidence": {
+            "es": "Aquí empiezan las carreteras de España.",
+            "en": "Spain's roads start here.",
+            "ru": "Здесь начинаются дороги Испании.",
+            "audio": "/media/discoveries/puerta-del-sol/e2.mp3"
+          }
+        },
+        {
+          "q": { "en": "Which animal is the statue of?", "ru": "Какое животное изображено на статуе?" },
+          "options": { "en": ["A lion", "A horse", "A bear"], "ru": ["Лев", "Конь", "Медведь"] },
+          "answer": 2,
+          "evidence": {
+            "es": "El primero es una estatua de un oso y un árbol: el madroño.",
+            "en": "The first is a statue of a bear and a tree: the strawberry tree.",
+            "ru": "Первый — статуя медведя и земляничного дерева.",
+            "audio": "/media/discoveries/puerta-del-sol/e3.mp3"
+          }
+        },
+        {
+          "q": { "en": "What do people eat at midnight?", "ru": "Что едят люди в полночь?" },
+          "options": {
+            "en": ["Twelve grapes", "Twelve oranges", "Twelve biscuits"],
+            "ru": ["Двенадцать виноградин", "Двенадцать апельсинов", "Двенадцать печений"]
+          },
+          "answer": 0,
+          "evidence": {
+            "es": "Cuando el reloj suena a medianoche, comen doce uvas, una por cada campanada.",
+            "en": "When the clock strikes midnight, they eat twelve grapes, one for each chime.",
+            "ru": "Когда часы бьют полночь, они съедают двенадцать виноградин, по одной на каждый удар.",
+            "audio": "/media/discoveries/puerta-del-sol/e4.mp3"
+          }
+        },
+        {
+          "q": { "en": "Why do they eat twelve grapes?", "ru": "Зачем они едят двенадцать виноградин?" },
+          "options": {
+            "en": ["For good luck", "To get hungry", "To sleep"],
+            "ru": ["Чтобы была удача", "Чтобы проголодаться", "Чтобы поспать"]
+          },
+          "answer": 0,
+          "evidence": {
+            "es": "Si comes las doce a tiempo, tienes buena suerte en el año nuevo.",
+            "en": "If you eat all twelve in time, you'll have good luck in the new year.",
+            "ru": "Если успеешь съесть двенадцать вовремя, в новом году тебе будет сопутствовать удача.",
+            "audio": "/media/discoveries/puerta-del-sol/e5.mp3"
+          }
+        },
+        {
+          "q": { "en": "What is Tío Pepe?", "ru": "Что такое Tío Pepe?" },
+          "options": {
+            "en": ["A restaurant", "A king", "An old wine sign"],
+            "ru": ["Ресторан", "Король", "Старая вывеска вина"]
+          },
+          "answer": 2,
+          "evidence": {
+            "es": "También hay un cartel antiguo de vino: Tío Pepe.",
+            "en": "There's also an old wine sign: Tío Pepe.",
+            "ru": "Ещё здесь есть старая винная вывеска: Tío Pepe.",
+            "audio": "/media/discoveries/puerta-del-sol/e6.mp3"
+          }
+        }
+      ],
+      "paragraphs": [
+        {
+          "es": "¡Hola! Soy Lucía, tu guía en Madrid. Estamos en la Puerta del Sol, el centro de la ciudad. En el suelo hay una placa: es el kilómetro cero. Aquí empiezan las carreteras de España. Mucha gente se hace una foto en esta placa.",
+          "en": "Hi! I'm Lucía, your guide in Madrid. We're at Puerta del Sol, the centre of the city. There is a plaque on the ground: it's kilometre zero. Spain's roads start here. Lots of people take a photo at this plaque.",
+          "ru": "Привет! Я Лусия, твой гид в Мадриде. Мы на Пуэрта-дель-Соль, в центре города. На земле есть табличка: это нулевой километр. Здесь начинаются дороги Испании. Многие фотографируются у этой таблички.",
+          "audio": "/media/discoveries/puerta-del-sol/p1.mp3"
+        },
+        {
+          "es": "En la plaza hay dos símbolos de Madrid. El primero es una estatua de un oso y un árbol: el madroño. El segundo es un reloj muy famoso, en lo alto de un edificio blanco. Cada 31 de diciembre, miles de personas esperan aquí. Cuando el reloj suena a medianoche, comen doce uvas, una por cada campanada. Si comes las doce a tiempo, tienes buena suerte en el año nuevo.",
+          "en": "The square has two symbols of Madrid. The first is a statue of a bear and a tree: the strawberry tree. The second is a very famous clock, at the top of a white building. Every 31st December, thousands of people wait here. When the clock strikes midnight, they eat twelve grapes, one for each chime. If you eat all twelve in time, you'll have good luck in the new year.",
+          "ru": "На площади два символа Мадрида. Первый — статуя медведя и земляничного дерева. Второй — очень известные часы наверху белого здания. Каждый год 31 декабря тысячи людей ждут здесь. Когда часы бьют полночь, они съедают двенадцать виноградин, по одной на каждый удар. Если успеешь съесть двенадцать вовремя, в новом году тебе будет сопутствовать удача.",
+          "audio": "/media/discoveries/puerta-del-sol/p2.mp3"
+        },
+        {
+          "es": "También hay un cartel antiguo de vino: Tío Pepe. Y cerca hay tiendas, cafés y mucha gente. Es un buen lugar para empezar a caminar por Madrid. ¡Nos vemos!",
+          "en": "There is also an old wine sign: Tío Pepe. And nearby there are shops, cafés and lots of people. It's a good place to start walking around Madrid. See you!",
+          "ru": "Ещё здесь есть старая винная вывеска: Tío Pepe. А рядом магазины, кафе и много людей. Это хорошее место, чтобы начать гулять по Мадриду. До встречи!",
+          "audio": "/media/discoveries/puerta-del-sol/p3.mp3"
+        }
+      ],
+      "phrases": [
+        { "es": "En el suelo hay…", "en": "On the ground there is…", "ru": "На земле есть…", "audio": "/media/discoveries/puerta-del-sol/ph1.mp3" },
+        { "es": "Cada 31 de diciembre…", "en": "Every 31st December…", "ru": "Каждое 31 декабря…", "audio": "/media/discoveries/puerta-del-sol/ph2.mp3" },
+        { "es": "Es un buen lugar para…", "en": "It's a good place to…", "ru": "Это хорошее место, чтобы…", "audio": "/media/discoveries/puerta-del-sol/ph3.mp3" }
+      ],
+      "gap": [
+        {
+          "text": "En el suelo [hay] una placa.",
+          "hint": { "en": "there is", "ru": "есть, находится" }
+        },
+        {
+          "text": "Cada 31 de diciembre, la gente [come] doce uvas.",
+          "hint": { "en": "eats", "ru": "ест" }
+        },
+        {
+          "text": "Es un buen lugar para [caminar] por Madrid.",
+          "hint": { "en": "walk", "ru": "гулять" }
+        }
+      ]
+    },
+    {
+      "id": "mercado-san-miguel",
+      "title": "Mercado de San Miguel",
+      "subtitle": { "en": "Tapas under an iron roof", "ru": "Тапас под железной крышей" },
+      "hero": "/media/discoveries/mercado-san-miguel/hero.webp",
+      "minutes": 9,
+      "xp": 10,
+      "quest": {
+        "en": "Step inside a 1916 iron-and-glass market. Find out what it sold before, what to taste, and when to come.",
+        "ru": "Загляни на рынок из железа и стекла, построенный в 1916 году. Узнай, что здесь продавали раньше, что попробовать и когда приходить."
+      },
+      "intro": {
+        "en": "Lucía takes you inside the market. Listen to her short tour, then find out what to taste.",
+        "ru": "Лусия ведёт тебя внутрь рынка. Послушай её короткую экскурсию и узнай, что стоит попробовать."
+      },
+      "vocab": [
+        { "es": "el hierro", "en": "iron", "ru": "железо", "audio": "/media/discoveries/mercado-san-miguel/v1.mp3", "forms": ["hierro"] },
+        { "es": "el cristal", "en": "glass", "ru": "стекло", "audio": "/media/discoveries/mercado-san-miguel/v2.mp3", "forms": ["cristal"] },
+        { "es": "el techo", "en": "the roof", "ru": "крыша", "audio": "/media/discoveries/mercado-san-miguel/v3.mp3", "forms": ["techo"] },
+        { "es": "la tapa", "en": "the tapa", "ru": "тапас (закуска)", "audio": "/media/discoveries/mercado-san-miguel/v4.mp3", "forms": ["tapa", "tapas"] },
+        { "es": "el jamón", "en": "ham", "ru": "хамон", "audio": "/media/discoveries/mercado-san-miguel/v5.mp3", "forms": ["jamón"] },
+        { "es": "lleno", "en": "full", "ru": "полный, людный", "audio": "/media/discoveries/mercado-san-miguel/v6.mp3", "forms": ["lleno", "llena"] }
+      ],
+      "gist": {
+        "q": { "en": "What does Lucía recommend?", "ru": "Что советует Лусия?" },
+        "options": {
+          "en": ["How to cook paella", "A market and what to eat there", "A shop for clothes"],
+          "ru": ["Как готовить паэлью", "Рынок и что там поесть", "Магазин одежды"]
+        },
+        "answer": 1,
+        "explain": {
+          "en": "She recommends the market for tapas and tells you when to come.",
+          "ru": "Она советует рынок для тапас и говорит, когда приходить."
+        }
+      },
+      "ccqs": [
+        {
+          "q": { "en": "When did the market open?", "ru": "Когда открылся рынок?" },
+          "options": { "en": ["In 1816", "In 1916", "In 2016"], "ru": ["В 1816", "В 1916", "В 2016"] },
+          "answer": 1,
+          "evidence": {
+            "es": "Este mercado tiene más de cien años: abrió en 1916.",
+            "en": "This market is more than a hundred years old: it opened in 1916.",
+            "ru": "Этому рынку больше ста лет: он открылся в 1916 году.",
+            "audio": "/media/discoveries/mercado-san-miguel/e1.mp3"
+          }
+        },
+        {
+          "q": { "en": "What is the building made of?", "ru": "Из чего построено здание?" },
+          "options": {
+            "en": ["Wood and stone", "Plastic", "Iron and glass"],
+            "ru": ["Из дерева и камня", "Из пластика", "Из железа и стекла"]
+          },
+          "answer": 2,
+          "evidence": {
+            "es": "El edificio es de hierro y cristal, y la luz entra por el techo.",
+            "en": "The building is made of iron and glass, and light comes in through the roof.",
+            "ru": "Здание из железа и стекла, и свет попадает через крышу.",
+            "audio": "/media/discoveries/mercado-san-miguel/e2.mp3"
+          }
+        },
+        {
+          "q": { "en": "What did the market sell before?", "ru": "Что здесь продавали раньше?" },
+          "options": { "en": ["Fresh food", "Clothes", "Books"], "ru": ["Свежие продукты", "Одежду", "Книги"] },
+          "answer": 0,
+          "evidence": {
+            "es": "Antes vendía comida fresca para el barrio; hoy es un lugar moderno con muchos puestos de tapas.",
+            "en": "It used to sell fresh food for the neighbourhood; today it's a modern place with lots of tapas stalls.",
+            "ru": "Раньше здесь продавали свежие продукты для района; сегодня это современное место с множеством прилавков с тапас.",
+            "audio": "/media/discoveries/mercado-san-miguel/e3.mp3"
+          }
+        },
+        {
+          "q": { "en": "How many stalls are there inside?", "ru": "Сколько прилавков внутри?" },
+          "options": {
+            "en": ["More than twenty", "More than a hundred", "Three"],
+            "ru": ["Больше двадцати", "Больше ста", "Три"]
+          },
+          "answer": 0,
+          "evidence": {
+            "es": "Dentro hay más de veinte puestos.",
+            "en": "Inside there are more than twenty stalls.",
+            "ru": "Внутри больше двадцати прилавков.",
+            "audio": "/media/discoveries/mercado-san-miguel/e4.mp3"
+          }
+        },
+        {
+          "q": { "en": "When is the market very full?", "ru": "Когда на рынке очень людно?" },
+          "options": {
+            "en": ["At eight in the morning", "At midnight", "At eight in the evening"],
+            "ru": ["В восемь утра", "В полночь", "В восемь вечера"]
+          },
+          "answer": 2,
+          "evidence": {
+            "es": "Pero ven temprano: a las ocho de la tarde está muy lleno.",
+            "en": "But come early: at eight in the evening it's very full.",
+            "ru": "Но приходи пораньше: в восемь вечера здесь очень людно.",
+            "audio": "/media/discoveries/mercado-san-miguel/e5.mp3"
+          }
+        },
+        {
+          "q": { "en": "What does Lucía recommend drinking?", "ru": "Что Лусия советует выпить?" },
+          "options": { "en": ["Coffee", "Vermouth", "Juice"], "ru": ["Кофе", "Вермут", "Сок"] },
+          "answer": 1,
+          "evidence": {
+            "es": "Puedes comer una tapa, beber un vermut o probar jamón, queso y pescado.",
+            "en": "You can eat a tapa, drink a vermouth or try ham, cheese and fish.",
+            "ru": "Можно съесть тапас, выпить вермут или попробовать хамон, сыр и рыбу.",
+            "audio": "/media/discoveries/mercado-san-miguel/e6.mp3"
+          }
+        }
+      ],
+      "paragraphs": [
+        {
+          "es": "¡Hola! Soy Lucía, tu guía en Madrid. Estamos en el Mercado de San Miguel, cerca de la Plaza Mayor. Este mercado tiene más de cien años: abrió en 1916. Antes vendía comida fresca para el barrio; hoy es un lugar moderno con muchos puestos de tapas.",
+          "en": "Hi! I'm Lucía, your guide in Madrid. We're at Mercado de San Miguel, near Plaza Mayor. This market is more than a hundred years old: it opened in 1916. It used to sell fresh food for the neighbourhood; today it's a modern place with lots of tapas stalls.",
+          "ru": "Привет! Я Лусия, твой гид в Мадриде. Мы на Меркадо-де-Сан-Мигель, рядом с Пласа-Майор. Этому рынку больше ста лет: он открылся в 1916 году. Раньше здесь продавали свежие продукты для района, а сегодня это современное место с множеством прилавков с тапас.",
+          "audio": "/media/discoveries/mercado-san-miguel/p1.mp3"
+        },
+        {
+          "es": "El edificio es de hierro y cristal, y la luz entra por el techo. Dentro hay más de veinte puestos. Puedes comer una tapa, beber un vermut o probar jamón, queso y pescado. Los precios son un poco altos, pero la comida es muy buena.",
+          "en": "The building is made of iron and glass, and light comes in through the roof. Inside there are more than twenty stalls. You can eat a tapa, drink a vermouth or try ham, cheese and fish. The prices are a little high, but the food is very good.",
+          "ru": "Здание из железа и стекла, и свет попадает через крышу. Внутри больше двадцати прилавков. Можно съесть тапас, выпить вермут или попробовать хамон, сыр и рыбу. Цены довольно высокие, но еда очень хорошая.",
+          "audio": "/media/discoveries/mercado-san-miguel/p2.mp3"
+        },
+        {
+          "es": "El mercado abre por la mañana y cierra tarde. Los madrileños vienen después del trabajo, y los turistas vienen a cualquier hora. Si quieres probar muchas cosas pequeñas, este es tu lugar. Pero ven temprano: a las ocho de la tarde está muy lleno. ¡Que aproveche!",
+          "en": "The market opens in the morning and closes late. Madrileños come after work, and tourists come at any time. If you want to try lots of small things, this is your place. But come early: at eight in the evening it's very full. Enjoy!",
+          "ru": "Рынок открывается утром и закрывается поздно. Мадридцы приходят после работы, а туристы — в любое время. Если хочешь попробовать много всего понемногу, это твоё место. Но приходи пораньше: в восемь вечера здесь очень людно. Приятного аппетита!",
+          "audio": "/media/discoveries/mercado-san-miguel/p3.mp3"
+        }
+      ],
+      "phrases": [
+        { "es": "Tiene más de cien años.", "en": "It is more than a hundred years old.", "ru": "Ему больше ста лет.", "audio": "/media/discoveries/mercado-san-miguel/ph1.mp3" },
+        { "es": "Es de hierro y cristal.", "en": "It is made of iron and glass.", "ru": "Он из железа и стекла.", "audio": "/media/discoveries/mercado-san-miguel/ph2.mp3" },
+        { "es": "Si quieres…, ven temprano.", "en": "If you want…, come early.", "ru": "Если хочешь…, приходи пораньше.", "audio": "/media/discoveries/mercado-san-miguel/ph3.mp3" }
+      ],
+      "gap": [
+        {
+          "text": "El mercado [tiene] más de cien años.",
+          "hint": { "en": "has", "ru": "имеет" }
+        },
+        {
+          "text": "El edificio es de hierro y [cristal].",
+          "hint": { "en": "glass", "ru": "стекло" }
+        },
+        {
+          "text": "Si quieres probar muchas cosas, [ven] temprano.",
+          "hint": { "en": "come", "ru": "приходи" }
+        }
+      ]
+    }
+  ]
+}

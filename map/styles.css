@@ -945,6 +945,8 @@ body.sheet-open .dock { opacity: 0; pointer-events: none; transform: translate(-
 }
 .sheet.discovery .sheet-fallback { display: flex; }
 .sheet.discovery .sheet-media > img { display: none; }
+.sheet.discovery.has-img .sheet-fallback { display: none; }
+.sheet.discovery.has-img .sheet-media > img { display: block; object-position: 50% 45%; }
 .sheet-fallback span { display: grid; place-items: center; width: 70px; height: 70px; margin-bottom: 6px; border-radius: 22px; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .4); }
 .sheet-fallback span svg { width: 36px; height: 36px; }
 .sheet-fallback b { font: 700 24px/1.05 'Onest', Georgia, serif; letter-spacing: .01em; }
