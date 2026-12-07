@@ -188,6 +188,17 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .save{align-self:flex-start;margin-top:12px;padding:4px 10px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:12.5px;font-weight:700}
 .save.none{visibility:hidden}.plan.top .save{background:rgba(255,255,255,.16);color:#fff}
 .plan .btn{width:100%;min-height:50px;margin-top:20px;font-size:15.5px}
+.lvpick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:16px}
+.lv{min-height:40px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;font:700 14.5px/1 Inter,sans-serif;color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.lv:hover{border-color:var(--accent)}
+.lv[aria-pressed=true],.lv.on{border-color:var(--accent);background:var(--accent);color:#fff}
+.lv.on{display:grid;place-items:center;cursor:default}
+.lv:disabled{cursor:default;border-style:dashed;background:none;color:#9A9CA3}
+.lv:disabled:hover{border-color:var(--line)}
+.plan.top .lv{border-color:rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff}
+.plan.top .lv[aria-pressed=true],.plan.top .lv.on{border-color:#fff;background:#fff;color:var(--accent)}
+.pickhint{margin-top:10px;font-size:13px;font-weight:600;color:var(--soft)}.plan.top .pickhint{color:#DCE4FB}
+.plan .btn:disabled{opacity:.55;cursor:default}
 .plan.top .btn.primary{background:#fff;color:var(--accent)}.plan.top .btn.primary:hover{background:#EEF2FD;color:var(--accent-d)}
 .incl{display:grid;gap:10px;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px}
 .plan.top .incl{border-top-color:rgba(255,255,255,.22)}
@@ -308,18 +319,19 @@ let view=Q.get('booking')?'live':['pricing','live'].includes(Q.get('view'))?Q.ge
 const packLeft=kind=>purchases.filter(p=>p.kind===kind).reduce((n,p)=>n+p.quantity-p.sessions_used,0);
 /* The fallback for cards Stripe can't take (e.g. issued in Russia). */
 const waAlt=text=>`<p class="alt">${T('Card issued in Russia?','Карта российского банка?')} <a target="_blank" rel="noopener" data-goal="lms_whatsapp_click" data-item="russian-card" href="${esc(wa(text))}">${T('Pay via WhatsApp','Оплати через WhatsApp')}</a></p>`;
-const buyBtn=(item,label,from)=>`<button type="button" class="btn primary" data-buy="${item}"${from?` data-from="${from}"`:''}>${label}</button>`;
+const buyBtn=(item,label,lvls)=>`<button type="button" class="btn primary" data-buy="${item}"${lvls?` data-levels="${lvls}"`:''}>${label}</button>`;
 /* Buy: ask our create-checkout function for a Stripe payment page, then go there. */
 async function buy(btn){
   const item=btn.dataset.buy,old=btn.innerHTML,card=btn.closest('section')||btn.parentNode;
   const e=card.querySelector('.err');if(e)e.remove();
   btn.disabled=true;btn.innerHTML='<span class="spin" aria-label="…"></span>';
-  goal('lms_checkout_start',{item,level:profile.self_level||''});
+  const lvls=btn.dataset.levels?btn.dataset.levels.split(','):undefined;
+  goal('lms_checkout_start',{item,level:profile.self_level||'',...(lvls?{levels:lvls.join('+')}:{})});
   try{
     const {data:{session}}=await sb.auth.getSession();
     const r=await fetch(C.supabaseUrl+'/functions/v1/create-checkout',{method:'POST',
       headers:{'Content-Type':'application/json',apikey:C.supabaseKey,Authorization:'Bearer '+session.access_token},
-      body:JSON.stringify({item,start_level:btn.dataset.from||'',lang:EN?'en':'ru',back:location.pathname+location.search})});
+      body:JSON.stringify({item,levels:lvls,lang:EN?'en':'ru',back:location.pathname+location.search})});
     const j=await r.json().catch(()=>({}));
     if(!r.ok||!j.url)throw new Error(j.error||r.status);
     location.href=j.url;
@@ -887,39 +899,54 @@ function pricing(){
   const courseOn=!!(trialE&&trialE.track==='self_study');
   const per2=n=>(Math.round(n*100)/100).toFixed(2).replace(/\.00$/,'');
   const ok=t=>`<li>${icon(I.check)}<span>${t}</span></li>`;
-  const card=o=>`<article class="plan${o.top?' top':''}">
+  const card=o=>`<article class="plan${o.top?' top':''}"${o.n?` data-n="${o.n}"`:''}>
       ${o.flag?`<span class="flag">${o.flag}</span>`:''}
       <h3>${o.title}</h3><p class="psub">${o.sub}</p>
       <div class="amt">${o.was?`<s aria-label="${T('Later price','Цена потом')}">${usd(o.was)}</s>`:''}<b>${usd(o.price)}</b></div>
       <p class="unit">${o.unit}</p>
       ${o.save?`<p class="save">${o.save}</p>`:'<p class="save none" aria-hidden="true">&nbsp;</p>'}
-      ${buyBtn(o.item,o.cta,o.from)}
+      ${o.pick||''}
+      ${buyBtn(o.item,o.cta,o.levels)}
       <ul class="incl">${o.incl.map(ok).join('')}</ul>
     </article>`;
 
   /* --- The whole self-study course --- */
   let course='';
   if(courseOn){
-    const code=codeOf(trialE.level_id),i=CODES.indexOf(code),ss=P.selfStudy||{},later=P.selfStudyLater||{},one=ss[1];
-    /* Packs: 1 level, 2 levels, and "all the way to B2".
-       The third pack means every level left from the student's level, so from A1 it is all four. */
-    const packs=[1,2,3].filter(n=>ss[n]).map(n=>{
-        const codes=n===3?CODES.slice(i):CODES.slice(i,i+n);
-        return {n,codes,count:codes.length};
-      }).filter(p=>p.n===3?p.count>=3:p.count===p.n);
+    const code=codeOf(trialE.level_id),ss=P.selfStudy||{},later=P.selfStudyLater||{},one=ss[1];
+    /* Packs: 1 level, 2 levels or all 4. The pack sets only how many; the student picks which levels
+       (A1 + A2, B1 + B2, A2 + B2…). Levels they already own are greyed out, and a pack they can't fill is hidden. */
+    const owned=enrolls.filter(x=>x.status==='active').map(x=>codeOf(x.level_id));
+    const sellable=c=>{const l=levels.find(x=>x.code===c);return !l||l.self_study!==false};
+    const avail=CODES.filter(c=>sellable(c)&&!owned.includes(c));
+    const base=avail.includes(code)?code:avail[0];
+    const startPick=n=>{
+      if(n>=avail.length)return avail.slice();
+      const k=avail.indexOf(base);
+      return n===1?[base]:k+1<avail.length?[base,avail[k+1]]:[avail[k-1],base];
+    };
+    const packs=[1,2,4].filter(n=>ss[n]&&n<=avail.length&&(n<4||avail.length===4)).map(n=>({n,codes:startPick(n)}));
+    const name=n=>n===4?T('All 4 levels','Все 4 уровня'):n===1?T('1 level','1 уровень'):T(`${n} levels`,`${n} уровня`);
+    const pickHtml=(n,codes)=>`<div class="lvpick" role="group" aria-label="${n===4?T('Levels included','Уровни в пакете'):T('Choose your levels','Выбери уровни')}">${CODES.map(c=>
+        !sellable(c)?'':
+        owned.includes(c)?`<button type="button" class="lv" disabled title="${T('Already yours','Уже твой')}" aria-label="${c}: ${T('already yours','уже твой')}">${c} ✓</button>`:
+        n===4?`<span class="lv on">${c}</span>`:
+        `<button type="button" class="lv" data-code="${c}" aria-pressed="${codes.includes(c)}">${c}</button>`).join('')}</div>
+      <p class="pickhint">${n===4?T('Everything from A1 to B2','Всё от A1 до B2'):n===1?T('Tap the level you want','Нажми на нужный уровень'):T('Tap any 2 levels','Выбери любые 2 уровня')}</p>`;
     const live=(P.oneToOne||[]).map(p=>p.each),liveLo=Math.min(...live),liveHi=Math.max(...live);
-    const perLo=Math.min(...packs.map(p=>ss[p.n]/(60*p.count)));
+    const perLo=Math.min(...packs.map(p=>ss[p.n]/(60*p.n)));
     course=`<div class="plans n${packs.length}">${packs.map(p=>{
-        const {n,codes,count}=p,title=codes.join(' + '),top=packs.length>1&&p===packs[packs.length-1];
+        const {n,codes}=p,title=codes.join(' + '),top=packs.length>1&&p===packs[packs.length-1];
         return card({
-          title,
-          sub:count===1?T('1 level · 60 lessons','1 уровень · 60 уроков'):T(`${count} levels · ${60*count} lessons`,`${count} уровня · ${60*count} уроков`),
+          n,title:name(n),
+          sub:n===1?T('60 lessons · you choose the level','60 уроков · уровень выбираешь ты'):n===4?T('A1 to B2 · 240 lessons','От A1 до B2 · 240 уроков'):T(`${60*n} lessons · you choose the levels`,`${60*n} уроков · уровни выбираешь ты`),
           price:ss[n],was:P.selfStudyEarlyAccess&&later[n]>ss[n]?later[n]:0,
-          unit:T(`$${per2(ss[n]/(60*count))} per lesson`,`$${per2(ss[n]/(60*count))} за урок`),
-          save:count>1&&one*count>ss[n]?T(`Save $${one*count-ss[n]} vs one level at a time`,`Экономия $${one*count-ss[n]}`):'',
+          unit:T(`$${per2(ss[n]/(60*n))} per lesson`,`$${per2(ss[n]/(60*n))} за урок`),
+          save:n>1&&one*n>ss[n]?T(`Save $${one*n-ss[n]} vs one level at a time`,`Экономия $${one*n-ss[n]}`):'',
           top,flag:top?T('Best value','Выгоднее всего'):'',
-          cta:T(`Unlock ${title}`,`Открыть ${title}`),item:`self_study_${n}`,from:code,
-          incl:[T(`Every lesson of ${codes.join(', ')}`,`Все уроки: ${codes.join(', ')}`),
+          pick:pickHtml(n,codes),
+          cta:n===4?T('Unlock all 4 levels','Открыть все 4 уровня'):T(`Unlock ${title}`,`Открыть ${title}`),item:`self_study_${n}`,levels:codes.join(','),
+          incl:[`<span data-incl>${T(`Every lesson of ${codes.join(', ')}`,`Все уроки: ${codes.join(', ')}`)}</span>`,
                 T('Explanations, videos and exercises that check themselves','Объяснения, видео и упражнения с проверкой'),
                 T('Study at your own pace, on any device','В своём темпе, с любого устройства'),
                 ...(P.selfStudyEarlyAccess?[T('New lessons every week, at this price','Новые уроки каждую неделю — по этой цене')]:[])]
@@ -990,6 +1017,22 @@ function pricing(){
       <p class="more-q">${T('Something else?','Другой вопрос?')} <a target="_blank" rel="noopener" href="${esc(wa(T('Hi Daniel! I have a question about the prices.','Привет, Даниэль! У меня вопрос о ценах.')))}">${T('Ask Daniel on WhatsApp','Спроси Даниэля в WhatsApp')}</a></p>
     </section>
   </div>`);
+  /* Level picker on the course packs: 1 level picks one; 2 levels keeps the last two tapped. */
+  document.querySelectorAll('.plan[data-n]').forEach(plan=>{
+    const n=+plan.dataset.n,btn=plan.querySelector('[data-buy]'),incl=plan.querySelector('[data-incl]');
+    let sel=(btn.dataset.levels||'').split(',').filter(Boolean);
+    plan.querySelectorAll('.lv[data-code]').forEach(b=>b.onclick=()=>{
+      const c=b.dataset.code;
+      if(n===1)sel=[c];
+      else if(sel.includes(c))sel=sel.filter(x=>x!==c);
+      else{sel.push(c);if(sel.length>n)sel.shift()}
+      const cs=CODES.filter(x=>sel.includes(x)),full=cs.length===n;
+      plan.querySelectorAll('.lv[data-code]').forEach(x=>x.setAttribute('aria-pressed',String(sel.includes(x.dataset.code))));
+      btn.dataset.levels=cs.join(',');btn.disabled=!full;
+      btn.textContent=full?T(`Unlock ${cs.join(' + ')}`,`Открыть ${cs.join(' + ')}`):T(`Pick ${n-cs.length} more`,`Выбери ещё ${n-cs.length}`);
+      if(incl&&cs.length)incl.textContent=T(`Every lesson of ${cs.join(', ')}`,`Все уроки: ${cs.join(', ')}`);
+    });
+  });
   /* Tabs: The course / Speaking sessions. */
   const show=t=>{['course','speaking'].forEach(k=>{const p=document.getElementById(k),b=document.getElementById('tab-'+k);if(p)p.hidden=k!==t;if(b)b.setAttribute('aria-selected',String(k===t))})};
   if(tabs){document.querySelectorAll('.seg [role=tab]').forEach(b=>b.onclick=()=>{show(b.getAttribute('aria-controls'));goal('lms_pricing_tab',{tab:b.getAttribute('aria-controls')})});

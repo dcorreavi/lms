@@ -141,7 +141,7 @@ Claude starts `supabase login` in a terminal tab. Press Enter, sign in to Supaba
 
 Only once test payments work:
 1. In Stripe, finish **Activate payments** for your real account (business details, bank account for payouts) and choose the payout schedule under **Settings → Payouts**.
-2. Claude creates the same 9 products in the live account (same lookup keys: `self_study_1/2/3`, `speaking_4/8/16`, `one_to_one_4/8/16`).
+2. Claude creates the same 9 products in the live account (same lookup keys: `self_study_1/2/4`, `speaking_4/8/16`, `one_to_one_4/8/16`).
 3. Repeat steps 3 and 4 in the live account: replace `STRIPE_SECRET_KEY` with `sk_live_…` and `STRIPE_WEBHOOK_SECRET` with the live webhook's `whsec_…`.
 4. Recommended Stripe settings: **Settings → Payment methods** (keep Link, Apple Pay and Google Pay on), **Settings → Adaptive Pricing** (shows prices in the student's currency), **Settings → Branding** (logo and colour, used on the payment page and invoices).
 
