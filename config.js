@@ -11,10 +11,10 @@ window.LMS_CONFIG = {
   vkPixel: '3812030',          // same VK Ads pixel as the main site
 
   /* Prices in US dollars. Every page shows these. Stripe charges its own copy of them (products with lookup keys
-     self_study_1…, speaking_4…, one_to_one_4…), so when a price changes here, Stripe's price must change too. */
+     self_study_1/2/4, speaking_4…, one_to_one_4…), so when a price changes here, Stripe's price must change too. */
   prices: {
-    selfStudy: { 1: 99, 2: 179, 3: 249 },                        // 1 level, 2 levels, or every level left (pack 3 = the whole course)
-    selfStudyLater: { 1: 149, 2: 269, 3: 349 },                  // the price once a level is complete; shown crossed out during early access
+    selfStudy: { 1: 99, 2: 179, 4: 299 },                        // 1 level, any 2 levels, or all 4 (A1–B2). The student picks which levels.
+    selfStudyLater: { 1: 149, 2: 269, 4: 449 },                  // the price once a level is complete; shown crossed out during early access
     selfStudyEarlyAccess: true,  // shows "Early access: new lessons every week…" next to the self-study prices; set to false once the levels are complete
     speaking:  [ { n: 4, each: 12 }, { n: 8, each: 10 }, { n: 16, each: 9 } ],   // 25-min speaking sessions
     oneToOne:  [ { n: 4, each: 25 }, { n: 8, each: 20 }, { n: 16, each: 18 } ],  // teacher-led one-to-one, 50 min
