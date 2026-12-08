@@ -10,6 +10,7 @@ I'm not a programmer. Explain changes in plain language, and tell me in a senten
 
 - `index.html`: sign-in. It offers Google, or an email that carries a one-time link plus a code. The first sign-in creates the account.
 - `home/index.html`: the student's home after signing in. It redirects to sign-in when nobody is logged in.
+- `map/unit-maps.js` and `map/units/`: the painted unit maps for cities other than Madrid. Each city + level + unit gets one illustrated picture (1536 × 1152, no text in the picture) and the positions of its six lesson stops; the student home draws the route, the stops and the student's progress on top. How to add one is at the top of `map/unit-maps.js`. (Madrid has its own course map in `map/`.)
 - `config.js`: the Supabase project URL and publishable key (both public), plus shared links.
 - `supabase/setup.sql`: the database tables and rules. Students can only read and edit their own row.
 - `SETUP.md`: the steps the owner does in Supabase, Brevo and Google Cloud.
