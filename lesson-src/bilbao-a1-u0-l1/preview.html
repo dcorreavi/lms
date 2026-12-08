@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><script>try{if(new URLSearchParams(location.search).get('lang')==='ru')localStorage.setItem('lang','ru')}catch(e){}</script>
+<script>/* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */var EN=(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F6F3"><meta name="robots" content="noindex">
+<title>Lesson · Español Simple</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB;--ok:#16A34A;--ok-bg:#DCFCE7;--bad:#B42318;--bad-bg:#FEE4E2;
+  --present:#2F55D4;--present-bg:#EAEEFB;--practice:#0F766E;--practice-bg:#E1F4EF;--produce:#C2410C;--produce-bg:#FDEBDD;--rehearse:#7C3AED;--rehearse-bg:#F1EAFE}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.01em}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:rgba(246,246,243,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;max-width:820px;margin:0 auto;padding:12px 20px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:600;font-size:14.5px;text-decoration:none;color:var(--ink)}
+.steps{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:20px;font-size:12.5px;font-weight:700;text-decoration:none}
+.chip.present{background:var(--present-bg);color:var(--present)}.chip.practice{background:var(--practice-bg);color:var(--practice)}.chip.produce{background:var(--produce-bg);color:var(--produce)}.chip.rehearse{background:var(--rehearse-bg);color:var(--rehearse)}
+.chip i{font-style:normal;font-weight:600;opacity:.8}
+main{max-width:820px;margin:0 auto;padding:28px 20px 80px}
+.hero h1{font-size:clamp(26px,5vw,34px);line-height:1.15}
+.hero p{margin-top:8px;color:var(--soft)}
+.meta{display:inline-flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;font-size:13px;color:var(--soft)}
+.meta span{padding:3px 10px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.preview{margin-top:14px;padding:10px 14px;border-radius:12px;background:#FEF3C7;color:#78350F;font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.preview a{font-weight:600}
+.stage{margin-top:36px;scroll-margin-top:80px}
+.stage-h{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.stage-h h2{font-size:21px}
+.stage>p.d{color:var(--soft);font-size:14.5px;margin-bottom:14px}
+.act{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:14px;padding:20px;margin-top:12px}
+.act.present{border-left-color:var(--present)}.act.practice{border-left-color:var(--practice)}.act.produce{border-left-color:var(--produce)}.act.rehearse{border-left-color:var(--rehearse)}
+.act-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.act-h h3{font-size:18px}.act-h small{display:block;margin-top:2px;font-size:12.5px;color:var(--soft);font-family:Inter,sans-serif;letter-spacing:0;font-weight:500}
+.done-badge{flex:none;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;background:var(--ok-bg);color:var(--ok);font-size:12.5px;font-weight:700}
+.instr{color:var(--soft);margin-bottom:12px}
+.body p+p{margin-top:10px}
+.ex{margin-top:14px;display:grid;gap:8px}
+.ex div{padding:10px 14px;border-radius:10px;background:var(--bg)}.ex b{display:block;font-weight:600}.ex span{font-size:14px;color:var(--soft)}
+.ex .ex-item{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.ex .ex-item .mini{grid-row:1/span 3}
+.ex .ex-item b,.ex .ex-item span,.ex .ex-item em{grid-column:2}
+.ex .ex-note{font-style:normal;font-size:13px;color:var(--soft);line-height:1.3}
+.pcard .cap .ctx{display:block;font-size:12.5px;color:var(--soft);font-style:italic;margin-bottom:6px;line-height:1.3}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;text-decoration:none;font-size:15px}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-d)}
+.btn.line{border-color:#D5D5CF;background:#fff}.btn.line:hover{background:var(--bg)}
+.btn.coral{background:var(--produce);color:#fff}.btn.coral:hover{background:#9A3412}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px}
+.score{font-weight:700}
+.video{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* choice */
+.q+.q{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.q-t{font-weight:600;font-size:17px}.q-t u{text-decoration:none;display:inline-block;min-width:44px;border-bottom:2px solid var(--soft)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.o{min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:500}
+.o:hover:not(:disabled){border-color:#9DB0EC}
+.o.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D}.o.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.o:disabled{cursor:default}
+/* gap */
+.g{font-size:17px;line-height:2.2}.g+.g{margin-top:6px}
+.g input{width:var(--w,110px);padding:4px 8px;border:0;border-bottom:2px solid var(--soft);background:var(--bg);border-radius:6px 6px 0 0;font-size:16px;text-align:center}
+.g input.right{border-color:var(--ok);background:var(--ok-bg)}.g input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.g .hint{font-size:13px;color:var(--soft);margin-left:6px}
+.g .fix{font-size:13.5px;color:var(--bad);margin-left:6px;font-weight:600}.g .acc{font-size:13px;color:#92400E;margin-left:6px}
+/* match */
+.m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.m-col{display:grid;gap:8px;align-content:start}
+.mi{min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-align:left}
+.mi.sel{border-color:var(--accent);background:var(--tint)}.mi.ok{border-color:var(--ok);background:var(--ok-bg);color:#14532D;cursor:default}
+.mi.no{border-color:var(--bad);background:var(--bad-bg);animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+/* present: shared */
+mark,.chat.hl .w[data-t]{background:#FFE7A3;color:inherit;font-weight:700;border-radius:4px;padding:0 2px}
+.play{display:inline-flex;align-items:center;justify-content:center;gap:6px}.play svg{flex:none}
+.tnotes{margin-top:16px;border:1px dashed #D5D5CF;border-radius:10px;padding:8px 12px;font-size:14px;color:var(--soft)}
+.tnotes summary{cursor:pointer;font-weight:600}.tnotes p{margin-top:8px}
+.box{padding:14px 16px;border-radius:12px;background:var(--present-bg);margin-bottom:14px}.box .q-t{margin-top:2px}
+.box.done{background:var(--ok-bg)}
+/* picture cards */
+.pc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pcard{display:flex;flex-direction:column;padding:0;border:1.5px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;text-align:left}
+.pcard img,.pcard .noimg,.pgrid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#F2E3C6}
+.pcard .cap{padding:10px 12px 12px;min-height:58px}
+.pcard .cap b{display:block;font-weight:500;line-height:1.4}.pcard .cap span{display:block;margin-top:4px;font-size:13px;color:var(--soft);line-height:1.35}
+.pcard .tap{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);font-weight:600}
+.pcard.open{border-color:#C7D2F4}.pcard.playing{box-shadow:0 0 0 3px #B9C4EE}
+.pcheck{margin-top:16px;padding:16px;border-radius:12px;background:var(--present-bg)}
+.pcheck h4{margin:0;font:700 16px 'Space Grotesk',Inter,sans-serif}.pcheck .say{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:17px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pgrid button{padding:0;border:3px solid transparent;border-radius:12px;overflow:hidden;background:#fff}
+.pgrid button.right{border-color:var(--ok)}.pgrid button.no{border-color:var(--bad);animation:sh .3s}
+.pgrid .pcap{display:block;padding:7px 9px 9px;background:#fff;font-size:12.5px;line-height:1.25;color:var(--soft);text-align:center}
+.pgrid button.right .pcap{background:var(--ok-bg);color:#14532D}.pgrid button.no .pcap{background:var(--bad-bg);color:var(--bad)}
+/* dialogue */
+.scene{display:block;width:100%;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%;border-radius:12px;margin-bottom:14px;background:#F2E3C6}
+.chat{display:grid;gap:10px}
+.bub{max-width:88%;justify-self:start}.bub.r{justify-self:end}
+.bub .who{margin:0 6px 3px;font-size:12.5px;font-weight:700;color:var(--soft)}.bub.r .who{text-align:right}
+.bub .tx{padding:10px 14px;border-radius:16px 16px 16px 4px;background:var(--bg);font-size:16.5px;line-height:1.5}
+.bub.r .tx{border-radius:16px 16px 4px 16px;background:#EEF2FD}
+.bub.playing .tx{box-shadow:0 0 0 2px var(--accent)}
+.bub .tr{margin:4px 6px 0;font-size:13.5px;color:var(--soft)}
+.bub .tools{display:flex;gap:6px;margin:5px 4px 0}.bub.r .tools{justify-content:flex-end}
+.mini{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 10px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:600;color:var(--soft)}
+.w{padding:0;border:0;background:none;font:inherit;color:inherit;cursor:inherit;border-radius:4px}
+.chat.find .w{cursor:pointer;box-shadow:inset 0 -2px 0 #D8DCEA}.chat.find .w:hover{background:#FFF3CC}
+.chat .w.got{background:#FFE7A3;font-weight:700;box-shadow:none}.chat .w.miss{background:var(--bad-bg)}
+.count{font-weight:700;color:var(--present)}
+/* discover */
+.exbox{display:grid;gap:6px;padding:14px 16px;border-radius:12px;background:var(--bg);font-size:16.5px;margin-bottom:6px}
+.why{margin-top:10px;padding:10px 14px;border-radius:10px;font-size:14.5px}.why.ok{background:var(--ok-bg);color:#14532D}.why.bad{background:#FEF3C7;color:#78350F}
+.rule{margin-top:18px;padding:16px 18px;border-radius:12px;border:1.5px solid #C7D2F4;background:#F7F9FF;animation:rise .35s ease both}
+.rule h4{margin:0 0 8px;font:700 17px 'Space Grotesk',Inter,sans-serif;color:var(--present)}
+.tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}.tbl th,.tbl td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:13px;color:var(--soft);font-weight:700}.tbl td:first-child{color:var(--soft);font-size:14px}.tbl td{font-weight:500}
+.tnote{margin-top:10px;font-size:13.5px;color:var(--soft)}
+/* say it */
+.say-start{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--rehearse-bg)}
+.phr{display:grid;gap:8px}.ph{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:10px;background:var(--bg)}.ph.playing{box-shadow:0 0 0 2px var(--rehearse)}
+.ph b{display:block;font-weight:500;font-size:16.5px}.ph span{display:block;font-size:13.5px;color:var(--soft)}
+.rec{margin:0 4px}.rec .row{justify-content:flex-end}.tries{font-size:13px;color:var(--soft);font-weight:600}
+.said{margin-top:8px;padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);text-align:left}
+.said .good{color:var(--ok)}.said .mid{color:#B45309}.said .low{color:var(--bad)}
+.cmp{margin-top:4px;font-size:16.5px;line-height:1.5}.cmp .heard{color:#14532D;background:var(--ok-bg);border-radius:4px}.cmp .stress{color:#92400E;background:#FEF3C7;border-radius:4px}.cmp .missed{color:var(--bad);text-decoration:underline wavy;text-underline-offset:3px}
+.lvl{display:inline-block;width:90px;height:8px;border-radius:4px;background:#E4E4DF;overflow:hidden}.lvl i{display:block;height:100%;width:0;background:var(--ok);transition:width .08s}
+.heard-t{margin-top:4px;font-size:13px;color:var(--soft)}
+.btn.rec-on{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 6px #C2410C33}}
+.btn .spin.dark{border-color:#D5D5CF;border-top-color:var(--accent)}
+.bub.r .rec .why{margin-top:8px}
+/* produce */
+.prompt{font-size:19px;font-weight:600;line-height:1.4;padding:14px 16px;border-radius:12px;background:var(--produce-bg);color:#7C2D12}
+.lbl{margin-top:14px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.useful{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.useful span{padding:6px 12px;border-radius:20px;background:var(--bg);font-weight:500;font-size:15px}
+.speak-cta{margin-top:16px;padding:22px;border-radius:16px;background:#1B1C20;color:#fff}
+.speak-cta h3{font-size:20px}.speak-cta p{margin-top:6px;color:#C9CAD1}
+.speak-cta .row{margin-top:14px}.speak-cta .btn.line{background:transparent;color:#fff;border-color:#4A4B52}
+.speak-cta .left{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-size:14px;font-weight:600}
+.speak-cta .alt{margin-top:12px;font-size:13px;color:#C9CAD1}.speak-cta .alt a{color:#fff;font-weight:600}
+.btn .spin{margin:0;width:16px;height:16px;border:2px solid #ffffff55;border-top-color:#fff;border-radius:50%;animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+.finished{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--ok-bg);color:#14532D;font-weight:600}
+.locked{margin-top:30px;padding:30px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:center}
+.locked p{margin:8px auto 18px;color:var(--soft);max-width:440px}
+.spin{width:28px;height:28px;margin:100px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
+.prog{flex:1;height:8px;border-radius:8px;background:#E4E4DF;overflow:hidden;min-width:80px}.prog i{display:block;height:100%;width:0;border-radius:8px;background:var(--ok);transition:width .4s ease}
+.steps{flex:1;align-items:center;gap:10px;max-width:360px;flex-wrap:nowrap}.pnum{font-size:13px;font-weight:700;color:var(--soft);min-width:38px;text-align:right}
+.lprog{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:13.5px;color:var(--soft);font-weight:600}.lprog .prog{max-width:320px}
+.next:not(:empty){margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.next-btn{min-width:160px}
+.speak-locked{display:flex;align-items:center;gap:14px;margin-top:28px;padding:18px 20px;border:1.5px dashed #D9C2B4;border-radius:14px;color:#9A6A4F;background:#FFF9F5}
+.speak-locked b{display:block;color:var(--produce)}.speak-locked span{font-size:14px}
+.act.editing{box-shadow:0 0 0 3px #B9C4EE}
+.act{animation:rise .35s ease both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.embed{background:#fff}body.embed main{padding-top:20px}body.embed .act{animation:none}
+@media(max-width:600px){.pc,.pgrid{grid-template-columns:1fr 1fr}.tbl{font-size:14px}.tbl th,.tbl td{padding:6px}.bub{max-width:94%}.m{grid-template-columns:1fr 1fr;gap:8px}.mi{font-size:14px;padding:8px 10px}.act{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mi.no,.act,.rule,.pgrid button.no,.btn.rec-on{animation:none}.prog i{transition:none}}
+@media print{
+  .top,.preview,.tnotes,.act .row{display:none!important}
+  body{background:#fff}
+  main{max-width:100%;padding:0}
+  .act,.stage{break-inside:avoid}
+  .pc{grid-template-columns:repeat(3,1fr)}
+  .pcard img{height:150px!important;object-fit:cover}
+  .pcard .cap{min-height:0;padding:6px}
+  .act{padding:12px}
+  .lprog{display:none}
+  .hero h1{font-size:26px}
+  a{text-decoration:none;color:inherit}
+}</style>
+<script>var _tmr=window._tmr||(window._tmr=[]);_tmr.push({id:"3812030",type:"pageView",start:(new Date()).getTime()});(function(d,w,id){if(d.getElementById(id))return;var ts=d.createElement("script");ts.async=true;ts.id=id;ts.src="https://top-fwz1.mail.ru/js/code.js";var f=function(){var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(ts,s)};f()})(document,window,"tmr-code");</script>
+</head><body><div style="position:sticky;top:0;z-index:6;background:#1F3A5F;color:#fff;font:600 12px/1.4 Inter,system-ui,sans-serif;padding:8px 16px;text-align:center;letter-spacing:.02em">
+  PREVIEW · Bilbao · A1 · Unit 0 · Lesson 1 · Un bollo, por favor
+  <span style="opacity:.7;font-weight:400"> — Present, Practice, Say it and Produce</span>
+</div>
+<header class="top"><div class="top-in"><a class="back" href="../home/" id="back">← <span id="backt">Course</span></a><nav class="steps" id="steps" aria-label="Lesson stages"></nav></div></header>
+<main id="main"><div class="spin" aria-label="Loading"></div></main>
+<script>
+window.LMS_CONFIG={};
+window.PREVIEW={"lesson": {"slug": "bilbao-a1-u0-l1", "city": "Bilbao", "lesson_id": "00000000-0000-4000-8000-00000b001011", "unit_id": "00000000-0000-4000-8000-00000b000101", "level": "A1", "title": "Un bollo, por favor", "title_en": "A bun, please", "title_ru": "Булочку, пожалуйста", "goal": "At Arrese on Gran Vía, greet the shop assistant, order a bollo de mantequilla and a carolina with un/una and por favor, then say thank you and goodbye.", "goal_en": "At Arrese on Gran Vía, greet the shop assistant, order a bollo de mantequilla and a carolina with un/una and por favor, then say thank you and goodbye.", "goal_ru": "В кондитерской Arrese на Гран-Виа поздороваться с продавцом, заказать bollo de mantequilla и каролину с un/una и por favor, поблагодарить и попрощаться.", "target": "At Arrese: hola, un bollo de mantequilla, una carolina, un pastel de arroz, una palmera, por favor, gracias, ¿algo más? / nada más, adiós. un vs una (masculine/feminine).", "variety": "Spain (Bilbao, Basque Country). Peninsular voices; Basque greetings (kaixo, agur) as a cultural note.", "is_free": true, "id": "00000000-0000-4000-8000-00000b001011", "position": 1, "units": {"level_id": 1, "position": 0, "title_en": "Hello, Bilbao", "title_ru": "Привет, Бильбао"}}, "activities": [{"id": "00000000-0000-4000-8000-0000b0010111", "position": 1, "stage": "present", "type": "pictures", "title": "En la vitrina de Arrese", "minutes": 5, "content": {"instructions": {"en": "Elena is at Arrese, a pastry shop on Gran Vía in Bilbao. Read what she wants, then tap each picture to hear her order. Listen for un or una.", "ru": "Елена в Arrese — кондитерской на Гран-Виа в Бильбао. Прочитай, чего она хочет, и нажми на картинку, чтобы услышать заказ. Обрати внимание: un или una."}, "cards": [{"es": "[Un bollo de mantequilla], [por favor].", "en": "A butter bun, please.", "ru": "Булочку с масляным кремом, пожалуйста.", "context_en": "Arrese has been open since 1852. In the glass case: round buns filled with butter cream, the Bilbao classic. Elena wants one for breakfast. What does she say?", "context_ru": "Arrese работает с 1852 года. В витрине — круглые булочки с масляным кремом, классика Бильбао. Елена хочет одну на завтрак. Что она говорит?", "img": "/media/lessons/bilbao-a1-u0-l1/pic-1.webp", "audio": "/media/lessons/bilbao-a1-u0-l1/pic-1.mp3"}, {"es": "[Una carolina], [por favor].", "en": "A carolina, please.", "ru": "Каролину, пожалуйста.", "context_en": "Next to the buns: small tarts with a tall meringue top, half chocolate, half egg yolk. It's a carolina, and her colleague Pablo loves them. What does Elena say?", "context_ru": "Рядом с булочками — маленькие корзиночки с высокой меренгой, наполовину в шоколаде, наполовину в желтке. Это каролина, коллега Пабло их обожает. Что говорит Елена?", "img": "/media/lessons/bilbao-a1-u0-l1/pic-2.webp", "audio": "/media/lessons/bilbao-a1-u0-l1/pic-2.mp3"}, {"es": "[Un pastel de arroz], [por favor].", "en": "A pastel de arroz, please.", "ru": "Пастель де аррос, пожалуйста.", "context_en": "Iker, the shop assistant, shows her a golden tart. Its name means 'rice cake', but it's a custard tart, a Bilbao favourite. Elena wants one for her flatmate.", "context_ru": "Продавец Икер показывает золотистый пирог. Название значит «рисовый пирог», но это пирог с заварным кремом — любимец Бильбао. Елена хочет один для соседки.", "img": "/media/lessons/bilbao-a1-u0-l1/pic-3.webp", "audio": "/media/lessons/bilbao-a1-u0-l1/pic-3.mp3"}, {"es": "[Una palmera], [por favor].", "en": "A palmier, please.", "ru": "Пальмеру, пожалуйста.", "context_en": "A palmera is a big heart of crispy puff pastry. Elena is still hungry and wants one for the walk to work. What does she ask for?", "context_ru": "Пальмера — большое сердечко из хрустящего слоёного теста. Елена всё ещё голодна и хочет одну по дороге на работу. Что она просит?", "img": "/media/lessons/bilbao-a1-u0-l1/pic-4.webp", "audio": "/media/lessons/bilbao-a1-u0-l1/pic-4.mp3"}], "notes": "Pictures first because the new language is things you point at. Tap each card, students repeat. Ask: un or una? Board two columns, UN | UNA, and sort the four pastries. Russian speakers: булочка is feminine in Russian, but bollo is masculine — gender doesn't carry over. Real Arrese products: bollo de mantequilla (normal and mini), carolina, pastel de arroz, palmera, trufas. No croissants."}}, {"id": "00000000-0000-4000-8000-0000b0010112", "position": 2, "stage": "present", "type": "dialogue", "title": "En el mostrador de Arrese", "minutes": 6, "content": {"instructions": {"en": "Elena buys breakfast at Arrese. Iker is behind the counter. Listen once, then read.", "ru": "Елена покупает завтрак в Arrese. За прилавком — Икер. Сначала послушай, потом прочитай."}, "gist_q": {"en": "What does Elena buy?", "ru": "Что покупает Елена?"}, "gist_opts": {"en": "A butter bun and a carolina | A coffee and a croissant | Two palmeras", "ru": "Булочку с кремом и каролину | Кофе и круассан | Две пальмеры"}, "gist_answer": 0, "lines": [{"who": "Iker", "es": "¡[Hola], buenos días!", "en": "Hello, good morning!", "ru": "Здравствуйте, доброе утро!", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-1.mp3"}, {"who": "Elena", "es": "[Hola]. [Un bollo de mantequilla], [por favor].", "en": "Hello. A butter bun, please.", "ru": "Здравствуйте. Булочку с масляным кремом, пожалуйста.", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-2.mp3"}, {"who": "Iker", "es": "¿Normal o mini?", "en": "Regular or mini?", "ru": "Обычную или мини?", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-3.mp3"}, {"who": "Elena", "es": "Normal. Y [una carolina], [por favor].", "en": "Regular. And a carolina, please.", "ru": "Обычную. И каролину, пожалуйста.", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-4.mp3"}, {"who": "Iker", "es": "Muy bien. ¿Algo más?", "en": "Very good. Anything else?", "ru": "Отлично. Что-нибудь ещё?", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-5.mp3"}, {"who": "Elena", "es": "No, nada más. [Gracias].", "en": "No, nothing else. Thank you.", "ru": "Нет, больше ничего. Спасибо.", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-6.mp3"}, {"who": "Iker", "es": "De nada. ¡Agur!", "en": "You're welcome. Bye! (Basque)", "ru": "Не за что. Пока! (по-баскски)", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-7.mp3"}, {"who": "Elena", "es": "¡Adiós, hasta luego!", "en": "Bye, see you later!", "ru": "До свидания, до скорого!", "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-8.mp3"}], "notice": {"en": "Find the 7 highlighted phrases: hello, what she orders, please and thank you. Tap them.", "ru": "Найди 7 выделенных фраз: приветствие, что она заказывает, «пожалуйста» и «спасибо». Нажимай на них."}, "notes": "Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.", "img": "/media/lessons/bilbao-a1-u0-l1/scene.webp"}}, {"id": "00000000-0000-4000-8000-0000b0010113", "position": 3, "stage": "present", "type": "explain", "title": "La regla: un / una", "minutes": 4, "content": {"body": {"en": "Every Spanish noun is masculine or feminine, and the word for 'a' changes with it: un for masculine, una for feminine. Most nouns in -o are masculine (un bollo); most in -a are feminine (una carolina, una palmera). For other endings, learn the word together with un or una: un pastel, un café.\n\nTo ask for something in a shop, say the thing + por favor: Un bollo, por favor. When you get it, say gracias. Hola works at any time of day; Spanish shops often say Hola, buenos días together.", "ru": "Каждое испанское существительное — мужского или женского рода, и слово «один / какой-то» меняется вместе с ним: un — мужской род, una — женский. Слова на -o обычно мужского рода (un bollo), на -a — женского (una carolina, una palmera). Другие окончания запоминай сразу с un или una: un pastel, un café.\n\nКак в русском, род есть всегда, но он не всегда совпадает: булочка — женского рода, а bollo — мужского.\n\nЧтобы попросить что-то в магазине, скажи название + por favor: Un bollo, por favor. Когда получаешь — gracias. Hola подходит в любое время дня; в испанских магазинах часто говорят Hola, buenos días вместе."}, "examples": ["[Un bollo de mantequilla], [por favor].", "[Una carolina], [por favor].", "No, nada más. [Gracias]."], "table": [" | Masculino | Femenino", "un / una | un bollo | una carolina", "En Arrese | un pastel de arroz | una palmera", "-o / -a | bollo → un | palmera → una"], "table_note": {"en": "Bilbao touch: you'll hear Basque mixed into Spanish. Kaixo = hello, agur = goodbye, eskerrik asko = thank you. When Iker says ¡Agur!, you can answer ¡Agur! or ¡Adiós!", "ru": "Бильбао: здесь в испанскую речь часто вплетают баскский. Kaixo — привет, agur — пока, eskerrik asko — спасибо. Если Икер говорит ¡Agur!, можно ответить ¡Agur! или ¡Adiós!"}, "notes": "Show the table; two quick oral checks (¿un o una palmera? ¿un o una pastel?). No quiz here: the exercises come next. Russian speakers: watch for gender carried over from Russian (una bollo because булочка is feminine)."}}, {"id": "00000000-0000-4000-8000-0000b0010114", "position": 4, "stage": "present", "type": "explain", "title": "Sound check: h, ll, ñ y r", "minutes": 4, "content": {"body": {"en": "Tap each word and listen. Each pair differs by one sound. The h is silent: hola sounds like ola. In Spain ll sounds like the y in yes, so bollo is not bolo. ñ is like the ny in canyon: una is not uña. One r between vowels is a quick tap (pero, carolina, por favor); rr is a roll (perro).\n\nRussian speakers: keep the unstressed o round, BO-llo, not «бала». English speakers: the h is silent, and tap the r like the tt in American 'butter'.", "ru": "Нажми на каждое слово и послушай. В каждой паре различается один звук. h не читается: hola звучит как ola. ll в Испании звучит почти как «й»: bollo ≈ «бойо», а не bolo. ñ — как «нь»: una — не uña. Одна r между гласными — короткий удар (pero, carolina, por favor), rr — раскатистая (perro).\n\nРусскоговорящим: не редуцируй безударную o — BO-llo, а не «бала». Англоговорящим: h не произносится, а r — как tt в американском «butter»."}, "examples": [{"es": "hola", "en": "hello", "ru": "привет", "note": "h is silent", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-hola.mp3"}, {"es": "ola", "en": "wave", "ru": "волна", "note": "same sound, different word", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-ola.mp3"}, {"es": "bollo", "en": "bun", "ru": "булочка", "note": "ll ≈ y: BO-yo", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-bollo.mp3"}, {"es": "bolo", "en": "skittle", "ru": "кегля", "note": "a plain l", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-bolo.mp3"}, {"es": "una", "en": "a (fem.)", "ru": "одна", "note": "n", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-una.mp3"}, {"es": "uña", "en": "fingernail", "ru": "ноготь", "note": "ñ ≈ ny: U-nya", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-una-tilde.mp3"}, {"es": "pero", "en": "but", "ru": "но", "note": "one quick tap", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-pero.mp3"}, {"es": "perro", "en": "dog", "ru": "собака", "note": "rr: a roll", "audio": "/media/lessons/bilbao-a1-u0-l1/sound-perro.mp3"}], "notes": "Play each pair; ask which word they heard. Drill bollo de mantequilla slowly (BO-yo de man-te-KI-ya). Then carolina and por favor with a tapped r. Move straight into practice."}}, {"id": "00000000-0000-4000-8000-0000b0010115", "position": 5, "stage": "practice", "type": "choice", "title": "¿Qué dices?", "minutes": 4, "content": {"instructions": {"en": "Choose the best option for each situation.", "ru": "Выбери лучший вариант для каждой ситуации."}, "questions": [{"q": "You want the round butter bun. You say:", "q_ru": "Ты хочешь круглую булочку с кремом. Ты говоришь:", "options": ["Un bollo de mantequilla, por favor.", "Una bollo de mantequilla, por favor.", "Bollo, adiós."], "answer": 0}, {"q": "You want the tart with the tall meringue top. You say:", "q_ru": "Ты хочешь корзиночку с высокой меренгой. Ты говоришь:", "options": ["Un carolina, por favor.", "Una carolina, por favor.", "Carolina, hola."], "answer": 1}, {"q": "Iker says «¡Hola, buenos días!». You answer:", "q_ru": "Икер говорит «¡Hola, buenos días!». Ты отвечаешь:", "options": ["¡Hola, buenos días!", "¡Agur!", "Nada más."], "answer": 0}, {"q": "Iker asks «¿Algo más?». You don't want anything else. You say:", "q_ru": "Икер спрашивает «¿Algo más?». Тебе больше ничего не нужно. Ты говоришь:", "options": ["Sí, una palmera.", "No, nada más. Gracias.", "Por favor."], "answer": 1}, {"q": "Which one is correct?", "q_ru": "Какой вариант правильный?", "options": ["una pastel de arroz", "un palmera", "un pastel de arroz"], "answer": 2}], "notes": "If they miss 1, 2 or 5, go back to the UN | UNA columns. Question 4 recycles ¿Algo más? from the dialogue."}}, {"id": "00000000-0000-4000-8000-0000b0010116", "position": 6, "stage": "practice", "type": "gap", "title": "Completa el pedido", "minutes": 3, "content": {"instructions": {"en": "Write the missing word to complete Elena's order.", "ru": "Впиши пропущенное слово в заказ Елены."}, "items": [{"text": "— [Hola], buenos días.", "hint": "hello · привет"}, {"text": "— [Un] bollo de mantequilla, por favor.", "hint": "un / una?"}, {"text": "— Y [una] palmera, por favor.", "hint": "un / una?"}, {"text": "— Una carolina, por [favor].", "hint": "please · пожалуйста"}, {"text": "— No, nada más. [Gracias].", "hint": "thank you · спасибо"}], "notes": "Do the first one together. If they write una bollo, ask: what's the last letter of bollo?"}}, {"id": "00000000-0000-4000-8000-0000b0010117", "position": 7, "stage": "practice", "type": "match", "title": "¿Qué significa?", "minutes": 3, "content": {"instructions": {"en": "Match each Spanish phrase with its meaning.", "ru": "Соедини испанскую фразу с её значением."}, "pairs": [{"left": "Hola", "right": "hello · привет"}, {"left": "Por favor", "right": "please · пожалуйста"}, {"left": "Gracias", "right": "thank you · спасибо"}, {"left": "¿Algo más?", "right": "anything else? · что-нибудь ещё?"}, {"left": "Nada más", "right": "nothing else · больше ничего"}, {"left": "¡Agur!", "right": "bye (Basque) · пока (по-баскски)"}], "notes": "Fast round. Then cover the right column and ask for each phrase from memory."}}, {"id": "00000000-0000-4000-8000-0000b0010118", "position": 8, "stage": "rehearse", "type": "say", "title": "Say it: en Arrese", "minutes": 8, "content": {"instructions": {"en": "You are Elena at Arrese. Listen to Iker, then tap the microphone and say your lines out loud. Keep the h silent and say bollo like BO-yo.", "ru": "Ты Елена в Arrese. Послушай Икера, затем нажми на микрофон и скажи свои реплики вслух. h не произноси, а bollo говори как «БО-йо»."}, "student": "Elena", "lines": [{"who": "Iker", "es": "¡[Hola], buenos días!", "en": "Hello, good morning!", "ru": "Здравствуйте, доброе утро!", "audio": "/media/lessons/bilbao-a1-u0-l1/say-1.mp3"}, {"who": "Elena", "es": "[Hola]. [Un bollo de mantequilla], [por favor].", "en": "Hello. A butter bun, please.", "ru": "Здравствуйте. Булочку с масляным кремом, пожалуйста.", "audio": "/media/lessons/bilbao-a1-u0-l1/say-2.mp3"}, {"who": "Iker", "es": "¿Normal o mini?", "en": "Regular or mini?", "ru": "Обычную или мини?", "audio": "/media/lessons/bilbao-a1-u0-l1/say-3.mp3"}, {"who": "Elena", "es": "Normal. Y [una carolina], [por favor].", "en": "Regular. And a carolina, please.", "ru": "Обычную. И каролину, пожалуйста.", "audio": "/media/lessons/bilbao-a1-u0-l1/say-4.mp3"}, {"who": "Iker", "es": "Muy bien. ¿Algo más?", "en": "Very good. Anything else?", "ru": "Отлично. Что-нибудь ещё?", "audio": "/media/lessons/bilbao-a1-u0-l1/say-5.mp3"}, {"who": "Elena", "es": "No, nada más. [Gracias].", "en": "No, nothing else. Thank you.", "ru": "Нет, больше ничего. Спасибо.", "audio": "/media/lessons/bilbao-a1-u0-l1/say-6.mp3"}, {"who": "Iker", "es": "De nada. ¡Agur!", "en": "You're welcome. Bye! (Basque)", "ru": "Не за что. Пока! (по-баскски)", "audio": "/media/lessons/bilbao-a1-u0-l1/say-7.mp3"}, {"who": "Elena", "es": "¡Adiós, hasta luego!", "en": "Bye, see you later!", "ru": "До свидания, до скорого!", "audio": "/media/lessons/bilbao-a1-u0-l1/say-8.mp3"}], "notes": "Teacher-led: the student's four lines are the drill. Listen and repeat, then cover and say from memory. Watch un/una: un bollo, una carolina. Tapped r in carolina and por favor."}}, {"id": "00000000-0000-4000-8000-0000b0010119", "position": 9, "stage": "produce", "type": "speak", "title": "Your turn: en Arrese", "minutes": 6, "content": {"prompt": "Estás en Arrese, en la Gran Vía de Bilbao. Saluda, pide un bollo de mantequilla y una cosa más (una carolina, una palmera o un pastel de arroz), di gracias y despídete.", "tips": {"en": "Greet, order two things with un or una and por favor, answer ¿Algo más?, then say thank you and goodbye. Aim for 4–5 sentences.", "ru": "Поздоровайся, закажи две вещи с un или una и por favor, ответь на ¿Algo más?, поблагодари и попрощайся. Скажи 4–5 предложений."}, "useful": ["Hola, buenos días", "Un bollo de mantequilla, por favor", "Una carolina, por favor", "No, nada más. Gracias", "¡Adiós! / ¡Agur!"], "notes": "Live: play Iker. Add one follow-up the student has already heard: ¿Normal o mini? Keep it warm, not an exam."}}, {"id": "00000000-0000-4000-8000-0000b0010120", "position": 10, "stage": "produce", "type": "roleplay", "title": "En Arrese", "minutes": 7, "content": {"situation": {"en": "It's 9:00 at Arrese, the old pastry shop on Gran Vía in Bilbao. You want breakfast for yourself and something sweet for a friend.", "ru": "9:00 утра, Arrese — старая кондитерская на Гран-Виа в Бильбао. Ты хочешь завтрак себе и что-нибудь сладкое для друга."}, "student_role": {"en": "Greet Iker, order two pastries with un or una and por favor, answer his questions, then say thank you and goodbye.", "ru": "Поздоровайся с Икером, закажи две выпечки с un или una и por favor, ответь на его вопросы, поблагодари и попрощайся."}, "teacher_role": {"en": "Play Iker, the shop assistant. Greet the customer, ask ¿Normal o mini? and ¿Algo más?, then say goodbye with ¡Agur!", "ru": "Сыграй Икера, продавца. Поздоровайся, спроси «¿Normal o mini?» и «¿Algo más?», потом попрощайся: ¡Agur!"}, "useful": ["Hola, buenos días", "Un bollo de mantequilla, por favor", "Una palmera, por favor", "Normal / Mini", "No, nada más. Gracias", "¡Agur!"], "notes": "One place, one mission. If the student says una bollo, repeat it back correctly (¿Un bollo? ¡Claro!) and carry on. Run it twice: the second time, the student chooses two different pastries."}}]};
+</script>
+<script>
+'use strict';
+/* One lesson, as the student takes it.
+   Self-study: Present + Practice here (exercises check themselves, progress is saved),
+   then "Speak with Daniel": the lesson's Produce activities to prepare, and a button to book a 25-min session.
+   Teacher-led: all three stages, used together with Daniel in the 50-min live lesson.
+   Daniel (admin) can preview either track with ?as=self_study or ?as=teacher_led; nothing is saved for him. */
+const C=window.LMS_CONFIG||{};
+const T=(en,ru)=>EN?en:ru;
+const sb={from:()=>({upsert:async()=>({})}),auth:{getSession:async()=>({data:{session:{user:{id:'preview'}}}})},functions:{invoke:async()=>({data:{text:''},error:null})}};
+const main=document.getElementById('main');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=(o,k)=>o[k+(EN?'_en':'_ru')]||o[k+'_en']||'';
+const B=o=>!o?'':(typeof o==='string'?o:(o[EN?'en':'ru']||o.en||o.ru||''));      // bilingual {en,ru}
+const para=t=>esc(t).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+/* Explanations add a note for English speakers and one for Russian speakers.
+   Show only the note for the student's first language (l1), in the body's language. */
+const keepL1=text=>{
+  if(!text)return text;
+  const drop=EN
+    ?(l1==='en'?/^\s*Russian\s+speakers\b/i:/^\s*English\s+speakers\b/i)
+    :(l1==='en'?/^\s*Русскоговорящ/i:/^\s*Англоговорящ/i);
+  return text.split(/\n{2,}/).map(p=>{
+    const parts=p.match(/[^.!?;]+[.!?;]?/g)||[p];
+    return parts.map(s=>s.trim()).filter(s=>s&&!drop.test(s)).join(' ');
+  }).filter(Boolean).join('\n\n');
+};
+const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
+const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* Answers count with or without accents and capitals; a missing accent is pointed out gently. */
+const norm=s=>String(s||'').trim().toLowerCase().replace(/[¡!¿?.,;:"«»]/g,'').replace(/\s+/g,' ');
+const bare=s=>norm(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const STAGE={present:[T('Present','Объяснение'),T('New language: see it, hear it, work out the rule.','Новая тема: смотри, слушай и находи правило.')],
+             practice:[T('Practice','Практика'),T('Exercises that check themselves. Try again as often as you like.','Упражнения с проверкой. Можно повторять сколько угодно.')],
+             rehearse:[T('Say it','Скажи вслух'),T('Say the lesson’s sentences out loud before you speak with Daniel.','Проговори фразы урока вслух перед разговором с Даниэлем.')],
+             produce:[T('Speak','Разговор'),'']};
+document.getElementById('backt').textContent=T('Course','Курс');
+const Q=new URLSearchParams(location.search);
+/* embed=1: the preview inside Daniel's editor. Everything is shown at once, nothing is saved,
+   and unsaved edits arrive from the editor as messages so the preview updates while he types. */
+const EMBED=Q.get('embed')==='1';
+let me=null,isAdmin=false,l1='',track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0,spLeft=0;
+if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add('embed')}
+
+(async()=>{
+  const as=new URLSearchParams(location.search).get('as');
+  me={id:'preview-user'}; isAdmin=true; track=as==='self_study'?'self_study':'teacher_led';
+  lesson=PREVIEW.lesson; acts=PREVIEW.activities;
+  document.title=lesson.title_en+' · Español Simple preview';
+  setTimeout(()=>{start();shown=flow.length;render();},0);
+})();
+
+function lockedView(h,p,unlock){
+  main.innerHTML=`<div class="locked"><h2>${esc(h)}</h2><p>${esc(p)}</p><a class="btn primary" href="../home/">${unlock?T('See prices','Посмотреть цены'):T('Back to the course','Вернуться к курсу')}</a></div>`;
+}
+
+/* ---------- step by step ----------
+   The "flow" is what the student works through one activity at a time:
+   self-study → Present + Practice (Produce comes after, as "Speak with Daniel");
+   teacher-led → all three stages, Produce included (ticked off together in the live lesson).
+   The student sees every finished activity plus the next one; "Continue" reveals the one after. */
+const ORDER={present:0,practice:1,rehearse:2,produce:3};
+function buildFlow(){
+  const list=acts.slice().sort((a,b)=>ORDER[a.stage]-ORDER[b.stage]||a.position-b.position);
+  flow=track==='self_study'?list.filter(a=>a.stage!=='produce'):list;
+}
+function start(){
+  buildFlow();
+  const firstOpen=flow.findIndex(a=>!done.has(a.id));
+  shown=EMBED||firstOpen===-1?flow.length:firstOpen+1;
+  render();
+}
+function render(){
+  const u=lesson.units||{},self=track==='self_study';
+  document.getElementById('steps').innerHTML=`<div class="prog" aria-hidden="true"><i id="pbar"></i></div><span class="pnum" id="pnum"></span>`;
+  main.innerHTML=`<section class="hero">
+      <div class="meta"><span>${T('Unit','Раздел')} ${u.position} · ${esc(L(u,'title'))}</span><span>${T('Lesson','Урок')} ${lesson.position}</span>${trial&&lesson.is_free?`<span>${T('Free lesson','Бесплатный урок')}</span>`:''}</div>
+      <h1>${esc(L(lesson,'title'))}</h1>${L(lesson,'goal')?`<p><b>${T('Goal:','Цель:')}</b> ${esc(L(lesson,'goal'))}</p>`:''}
+      ${isAdmin&&!EMBED?`<div class="preview">${T('Teacher preview — answers aren’t saved.','Просмотр учителя — ответы не сохраняются.')} ${T('View as:','Как видит:')}
+        <a href="?id=${lesson.id}&as=self_study">${T('self-study','самостоятельный')}</a> · <a href="?id=${lesson.id}&as=teacher_led">${T('teacher-led','с преподавателем')}</a> · <b>${self?T('self-study','самостоятельный'):T('teacher-led','с преподавателем')}</b></div>`:''}
+      <div class="lprog"><div class="prog"><i id="pbar2"></i></div><span id="pnum2"></span></div>
+    </section>
+    <div id="flow"></div><div id="after"></div>`;
+  for(let i=0;i<shown;i++)appendCard(i,false);
+  updateProgress();updateAfter();
+}
+function appendCard(i,scroll){
+  const a=flow[i],box=document.getElementById('flow');if(!a)return;
+  if(i===0||flow[i-1].stage!==a.stage){
+    const d=a.stage==='produce'?T('You’ll do these together with Daniel in your live lesson.','Это вы сделаете вместе с Даниэлем на живом уроке.'):STAGE[a.stage][1];
+    box.insertAdjacentHTML('beforeend',`<div class="stage" id="st-${a.stage}"><div class="stage-h"><span class="chip ${a.stage}">${STAGE[a.stage][0].toUpperCase()}</span></div><p class="d">${d}</p></div>`);
+  }
+  box.insertAdjacentHTML('beforeend',card(a));
+  bind(a);
+  if(done.has(a.id))showNext(a);
+  if(scroll){const el=document.getElementById('a-'+a.id);setTimeout(()=>el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}),30)}
+}
+/* After an activity is done: a Continue button under it, if it is the last one showing. */
+function showNext(a){
+  if(EMBED)return;
+  const i=flow.indexOf(a),slot=document.getElementById('n-'+a.id);if(!slot)return;
+  if(i!==shown-1||i===flow.length-1){slot.innerHTML='';return}
+  if(slot.firstChild)return;
+  slot.innerHTML=`<button class="btn primary next-btn">${T('Continue','Дальше')} →</button>`;
+  slot.firstChild.onclick=()=>{slot.innerHTML='';shown++;appendCard(shown-1,true);updateProgress();updateAfter()};
+}
+function updateProgress(){
+  const n=flow.length,d=flow.filter(a=>done.has(a.id)).length,pc=n?Math.round(100*d/n):0;
+  ['pbar','pbar2'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.width=pc+'%'});
+  const a=document.getElementById('pnum');if(a)a.textContent=pc+'%';
+  const b=document.getElementById('pnum2');if(b)b.textContent=n?T(`${d} of ${n} done · ${pc}%`,`Выполнено ${d} из ${n} · ${pc}%`):'';
+}
+/* After the flow: self-study → "Speak with Daniel" (locked until the exercises are done);
+   teacher-led → a "lesson complete" note. */
+function updateAfter(){
+  const box=document.getElementById('after');if(!box)return;
+  const all=flow.length>0&&flow.every(a=>done.has(a.id)),self=track==='self_study',prod=acts.filter(a=>a.stage==='produce').sort((a,b)=>a.position-b.position);
+  if(self&&prod.length){
+    if(all||EMBED){if(!box.dataset.open){box.dataset.open='1';box.innerHTML=produceSection(prod);bindBook();
+      if(all&&!EMBED&&shown>1)setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),60)}}
+    else box.innerHTML=`<div class="speak-locked">${lockIcon}<div><b>${T('Speak with Daniel','Разговор с Даниэлем')}</b><span>${T('Opens when you finish the exercises above.','Откроется, когда выполнишь упражнения выше.')}</span></div></div>`;
+  }else if(!self&&all&&!EMBED)box.innerHTML=`<div class="finished">✓ ${T('Lesson complete. ¡Muy bien!','Урок пройден. ¡Muy bien!')} <a href="../home/">${T('Back to the course','Вернуться к курсу')}</a></div>`;
+  else box.innerHTML='';
+}
+const lockIcon=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
+const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}${a.stage==='produce'?`<div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>`:''}</div><div class="next" id="n-${a.id}"></div></article>`;
+const typeLabel=t=>({pictures:T('Picture cards','Картинки'),dialogue:T('Dialogue','Диалог'),discover:T('Discover the rule','Найди правило'),say:T('Say it out loud','Скажи вслух'),explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
+
+function body(a){
+  const c=a.content||{},instr=B(c.instructions)?`<p class="instr">${esc(B(c.instructions))}</p>`:'';
+  if(a.type==='pictures'||a.type==='dialogue'||a.type==='discover')return presentBody(a,c,instr);
+  if(a.type==='say')return sayBody(a,c,instr);
+  if(a.type==='explain'){const rows=(c.table||[]).map(r=>String(r).split('|').map(x=>x.trim()));
+    const ex=(c.examples||[]).map((x,i)=>{const es=typeof x==='string'?x:x.es,tr=typeof x==='string'?'':(EN?x.en:(x.ru||x.en)),audio=typeof x==='string'?'':x.audio,note=typeof x==='string'?'':x.note;
+      return `<div class="ex-item">${audio?`<button class="mini" data-ex="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}<b lang="es">${hl(es)}</b>${tr?`<span>${esc(tr)}</span>`:''}${note?`<em class="ex-note">${esc(note)}</em>`:''}</div>`}).join('');
+    return `<div class="body">${para(keepL1(B(c.body)))}</div>${ex?`<div class="ex">${ex}</div>`:''}
+      ${rows.length?`<table class="tbl" lang="es"><thead><tr>${rows[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+      ${B(c.table_note)?`<p class="tnote">${esc(keepL1(B(c.table_note)))}</p>`:''}
+      <div class="row"><button class="btn line" data-gotit>${T('Got it','Понятно')} ✓</button></div>${notesHTML(c)}`}
+  if(a.type==='video'){const e=embed(c.url);return `${instr}${e?`<div class="video"><iframe src="${esc(e)}" title="${esc(a.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:(c.url?`<p><a href="${esc(c.url)}" target="_blank" rel="noopener">${T('Open the video','Открыть видео')}</a></p>`:'')}
+      <div class="row"><button class="btn line" data-gotit>${T('Watched it','Посмотрел(а)')} ✓</button></div>`}
+  if(a.type==='choice')return `${instr}${(c.questions||[]).map((q,i)=>{const prompt=q.q_ru?(EN?q.q:q.q_ru):q.q;return `<div class="q" data-q="${i}"><div class="q-t"${q.q_ru?'':' lang="es"'}>${esc(prompt).replace(/_{2,}/g,'<u>&nbsp;</u>')}</div><div class="opts">${(q.options||[]).map((o,j)=>`<button class="o" data-o="${j}" lang="es">${esc(o)}</button>`).join('')}</div></div>`}).join('')}
+      <div class="row"><span class="score" data-score></span><button class="btn line" data-retry hidden>${T('Try again','Ещё раз')}</button></div>`;
+  if(a.type==='gap')return `${instr}${(c.items||[]).map((it,i)=>{let k=0;return `<div class="g" lang="es" data-g="${i}">${esc(it.text).replace(/\[([^\]]+)\]/g,(m,ans)=>`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${esc(ans)}" aria-label="${T('Gap','Пропуск')} ${++k}" style="--w:${Math.max(70,ans.split('/')[0].length*13+28)}px">`)}${it.hint?`<span class="hint">(${esc(it.hint)})</span>`:''}</div>`}).join('')}
+      <div class="row"><button class="btn primary" data-check>${T('Check','Проверить')}</button><span class="score" data-score></span></div>`;
+  if(a.type==='match'){const pairs=c.pairs||[];return `${instr}<div class="m"><div class="m-col">${pairs.map((p,i)=>`<button class="mi" data-l="${i}" lang="es">${esc(p.left)}</button>`).join('')}</div>
+      <div class="m-col">${shuffle(pairs.map((p,i)=>({p,i}))).map(({p,i})=>`<button class="mi" data-r="${i}">${esc(p.right)}</button>`).join('')}</div></div>
+      <div class="row"><span class="score" data-score></span></div>`}
+  return produceBody(a);
+}
+function embed(u){if(!u)return'';let m;
+  if((m=u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/)))return 'https://www.youtube-nocookie.com/embed/'+m[1];
+  if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))return 'https://player.vimeo.com/video/'+m[1];
+  if((m=u.match(/loom\.com\/(?:share|embed)\/([\w]+)/)))return 'https://www.loom.com/embed/'+m[1];return ''}
+
+/* ---------- making exercises work ---------- */
+function bind(a){
+  const el=document.getElementById('a-'+a.id),c=a.content||{},sc=el.querySelector('[data-score]');
+  const g=el.querySelector('[data-gotit]');if(g)g.onclick=()=>complete(a,null);
+  if(a.type==='pictures')bindPictures(a,el,c);if(a.type==='dialogue')bindDialogue(a,el,c);if(a.type==='discover')bindDiscover(a,el,c);if(a.type==='say')bindSay(a,el,c);
+  if(a.type==='explain')el.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>playUrl(c.examples[+b.dataset.ex].audio,b));
+  if(a.type==='choice'){const qs=c.questions||[];let right=0,answered=0;
+    const reset=()=>{right=0;answered=0;sc.textContent='';el.querySelector('[data-retry]').hidden=true;el.querySelectorAll('.o').forEach(o=>{o.disabled=false;o.className='o'})};
+    el.querySelectorAll('.q').forEach(q=>{const i=+q.dataset.q;q.querySelectorAll('.o').forEach(o=>o.onclick=()=>{
+      const ok=+o.dataset.o===qs[i].answer;o.classList.add(ok?'right':'wrong');
+      q.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.o===qs[i].answer)x.classList.add('right')});
+      answered++;if(ok)right++;
+      if(answered===qs.length){sc.textContent=T(`${right} of ${qs.length} right`,`Правильно: ${right} из ${qs.length}`);el.querySelector('[data-retry]').hidden=false;complete(a,right/qs.length)}})});
+    el.querySelector('[data-retry]').onclick=reset}
+  if(a.type==='gap')el.querySelector('[data-check]').onclick=()=>{let right=0,total=0;
+    el.querySelectorAll('.fix,.acc').forEach(x=>x.remove());
+    el.querySelectorAll('input[data-ans]').forEach(inp=>{total++;const opts=inp.dataset.ans.split('/').map(s=>s.trim()),v=inp.value;
+      const exact=opts.some(o=>norm(o)===norm(v)),close=!exact&&opts.some(o=>bare(o)===bare(v)&&bare(v));
+      inp.className=exact||close?'right':'wrong';
+      if(exact||close)right++;
+      if(close)inp.insertAdjacentHTML('afterend',`<span class="acc">${T('watch the accent:','ударение:')} ${esc(opts[0])}</span>`);
+      else if(!exact)inp.insertAdjacentHTML('afterend',`<span class="fix">→ ${esc(opts[0])}</span>`)});
+    sc.textContent=T(`${right} of ${total} right`,`Правильно: ${right} из ${total}`);complete(a,total?right/total:null)};
+  if(a.type==='match'){const n=(c.pairs||[]).length;let sel=null,ok=0,miss=0;
+    el.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.classList.contains('ok'))return;el.querySelectorAll('[data-l]').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b});
+    el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{if(!sel||b.classList.contains('ok'))return;
+      if(b.dataset.r===sel.dataset.l){[b,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;ok++;
+        if(ok===n){const s=Math.max(0,(n-miss)/n);sc.textContent=miss?T(`All matched · ${miss} mistake${miss>1?'s':''}`,`Готово · ошибок: ${miss}`):T('All matched, no mistakes!','Всё верно, без ошибок!');complete(a,s)}}
+      else{miss++;[b,sel].forEach(x=>{x.classList.add('no');setTimeout(()=>x.classList.remove('no'),400)})}})}
+}
+async function complete(a,score){
+  const el=document.getElementById('a-'+a.id);if(!el)return;el.querySelector('.done-badge').hidden=false;
+  const prev=done.get(a.id);done.set(a.id,score==null?(prev??null):Math.max(score,prev||0));
+  showNext(a);updateProgress();updateAfter();
+  if(isAdmin)return;                                   // teacher preview: nothing is saved
+  await sb.from('progress').upsert({user_id:me.id,activity_id:a.id,score:done.get(a.id),completed_at:new Date().toISOString()});
+}
+
+/* ---------- Present: picture cards, dialogue, discover the rule ----------
+   New language in [square brackets] is highlighted. Pictures and audio are links (or paths like /media/lessons/…).
+   Teacher notes show only to Daniel, folded, so they stay out of sight when he shares his screen. */
+const spk=`<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
+const hl=s=>String(s||'').split(/(\[[^\]]+\])/).map(p=>/^\[.+\]$/.test(p)?`<mark>${esc(p.slice(1,-1))}</mark>`:esc(p)).join('');
+const plainEs=s=>String(s||'').replace(/[\[\]]/g,'');
+/* Every word becomes a (tappable) token; words in [brackets] are the ones to find. */
+const toks=s=>String(s||'').split(/(\[[^\]]+\])/).map(p=>/^\[.+\]$/.test(p)?`<button class="w" data-t="1" tabindex="-1">${esc(p.slice(1,-1))}</button>`
+  :p.split(/([\p{L}\p{M}]+)/u).map((w,i)=>i%2?`<button class="w" tabindex="-1">${esc(w)}</button>`:esc(w)).join('')).join('');
+const notesHTML=c=>isAdmin&&c.notes?`<details class="tnotes"><summary>${T('Teacher notes (only you see these)','Заметки для учителя (видишь только ты)')}</summary>${para(c.notes)}</details>`:'';
+const opts=o=>B(o).split('|').map(s=>s.trim()).filter(Boolean);
+const player=new Audio();let playTok=0;
+function stopAudio(){playTok++;player.pause();document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'))}
+function playUrl(url,el,then){stopAudio();if(!url){if(then)then();return}const tok=playTok;if(el)el.classList.add('playing');
+  player.src=url;player.onended=player.onerror=()=>{if(tok!==playTok)return;if(el)el.classList.remove('playing');if(then)then()};
+  player.play().catch(()=>{if(tok!==playTok)return;if(el)el.classList.remove('playing');if(then)setTimeout(then,1200)})}   // blocked or missing audio: carry on
+
+function presentBody(a,c,instr){
+  if(a.type==='pictures')return `${instr}<div class="pc" style="grid-template-columns:repeat(${(c.cards||[]).length===4?2:3},1fr)">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
+      ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<div class="cap">${x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:''}<span class="tap">${x.audio?spk+' '+T('Tap to listen','Нажми и послушай'):T('Tap to read','Нажми и прочитай')}</span></div></button>`).join('')}</div>
+    <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
+  if(a.type==='dialogue'){const lines=c.lines||[],names=[...new Set(lines.map(l=>l.who))],g=opts(c.gist_opts),audio=lines.some(l=>l.audio);
+    return `${instr}${c.img?`<img class="scene" src="${esc(c.img)}" alt="" loading="lazy">`:''}
+    ${audio?`<div class="row" style="margin:0 0 14px"><button class="btn line play" data-playall>${spk} <span>${T('Play the conversation','Включить диалог')}</span></button></div>`:''}
+    <div class="chat" data-chat>${lines.map((l,i)=>`<div class="bub ${names.indexOf(l.who)%2?'r':''}" data-line="${i}"><div class="who">${esc(l.who)}</div>
+      <div class="tx" lang="es">${toks(l.es)}</div><div class="tr" hidden>${esc(EN?l.en:(l.ru||l.en))}</div>
+      <div class="tools">${l.audio?`<button class="mini" data-say="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}${(EN?l.en:(l.ru||l.en))?`<button class="mini" data-tr="${i}" hidden>${T('Translation','Перевод')}</button>`:''}</div></div>`).join('')}</div>
+    ${B(c.gist_q)&&g.length>1?`<div class="box" data-gist><div class="lbl" style="margin-top:0">${audio?T('Listen and answer','Послушай и ответь'):T('Read and answer','Прочитай и ответь')}</div>
+      <div class="q-t">${esc(B(c.gist_q))}</div><div class="opts">${g.map((o,j)=>`<button class="o" data-o="${j}">${esc(o)}</button>`).join('')}</div></div>`:''}
+    <div class="box" data-notice hidden style="margin:16px 0 0"></div>
+    <div class="row" data-end hidden><button class="btn line" data-dlgdone>${T('Got it','Понятно')} ✓</button><span class="score" data-score></span></div>${notesHTML(c)}`}
+  if(a.type==='discover'){const rows=(c.table||[]).map(r=>String(r).split('|').map(x=>x.trim()));
+    return `${instr}${(c.examples||[]).length?`<div class="exbox" lang="es">${c.examples.map(x=>`<div>${hl(x)}</div>`).join('')}</div>`:''}<div data-qs></div>
+    <div class="rule" data-rule hidden><h4>${T('The rule','Правило')}</h4><div class="body">${para(B(c.rule))}</div>
+      ${rows.length?`<table class="tbl" lang="es"><thead><tr>${rows[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
+      ${B(c.table_note)?`<p class="tnote">${esc(B(c.table_note))}</p>`:''}</div>
+    <div class="row" data-end hidden><button class="btn line" data-ddone>${T('Got it','Понятно')} ✓</button><span class="score" data-score></span></div>${notesHTML(c)}`}
+}
+
+/* Picture cards: tap each picture (hear it, read it), then a short "which picture?" check. */
+function bindPictures(a,el,c){
+  const cards=c.cards||[],opened=new Set(),box=el.querySelector('[data-pcheck]'),end=el.querySelector('[data-end]'),sc=el.querySelector('[data-score]');
+  const open=(b,i)=>{const x=cards[i];b.classList.add('open');opened.add(i);
+    const ctx=x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:'';
+    b.querySelector('.cap').innerHTML=`${ctx}<b lang="es">${hl(x.es)}</b>${(EN?x.en:(x.ru||x.en))?`<span>${esc(EN?x.en:(x.ru||x.en))}</span>`:''}`};
+  el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=+b.dataset.card;open(b,i);playUrl(cards[i].audio,b);if(opened.size===cards.length)ready()});
+  if(EMBED)el.querySelectorAll('[data-card]').forEach(b=>open(b,+b.dataset.card));
+  let started=false;
+  function ready(){if(started||box.innerHTML)return;
+    if(cards.length<3){end.hidden=false;sc.textContent='';complete(a,null);return}
+    box.innerHTML=`<div class="pcheck"><h4>${T('Now check yourself','Теперь проверь себя')}</h4><p class="instr" style="margin:4px 0 12px">${cards.some(x=>x.audio)?T('Listen and tap the right picture.','Послушай и нажми на нужную картинку.'):T('Read and tap the right picture.','Прочитай и нажми на нужную картинку.')}</p><button class="btn primary" data-go>${T('Start','Начать')}</button></div>`;
+    box.querySelector('[data-go]').onclick=run}
+  function run(){started=true;stopAudio();
+    const rounds=shuffle(cards.map((_,i)=>i)).slice(0,Math.min(4,cards.length)),order=shuffle(cards.map((_,i)=>i));let r=0,first=0,missed=false;
+    const draw=()=>{const x=cards[rounds[r]];missed=false;
+      box.innerHTML=`<div class="pcheck"><h4>${T(`Picture ${r+1} of ${rounds.length}`,`Картинка ${r+1} из ${rounds.length}`)}</h4>
+        <div class="say">${x.audio?`<button class="btn line play" data-again>${spk} ${T('Listen again','Ещё раз')}</button>`:`<span lang="es">${esc(plainEs(x.es))}</span>`}</div>
+        <div class="pgrid" style="grid-template-columns:repeat(${Math.min(cards.length,2)},1fr)">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}<span class="pcap">${esc(EN?cards[i].en:(cards[i].ru||cards[i].en))}</span></button>`).join('')}</div></div>`;
+      if(x.audio){playUrl(x.audio);box.querySelector('[data-again]').onclick=()=>playUrl(x.audio)}
+      box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(+b.dataset.pick===rounds[r]){b.classList.add('right');if(!missed)first++;
+          box.querySelectorAll('[data-pick]').forEach(z=>z.disabled=true);setTimeout(()=>{r++;r<rounds.length?draw():finish()},650)}
+        else{missed=true;b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}})};
+    const finish=()=>{stopAudio();box.innerHTML=`<div class="pcheck"><h4>${first===rounds.length?T('All right first time!','Всё верно с первого раза!'):T(`${first} of ${rounds.length} right first time`,`С первого раза: ${first} из ${rounds.length}`)}</h4>
+        <div class="row" style="margin-top:10px"><button class="btn line" data-go>${T('Try again','Ещё раз')}</button></div></div>`;
+      box.querySelector('[data-go]').onclick=run;complete(a,first/rounds.length)};
+    draw()}
+}
+
+/* Dialogue: a question about the meaning first, then translations open up, then "find the words". */
+function bindDialogue(a,el,c){
+  const lines=c.lines||[],chat=el.querySelector('[data-chat]'),gist=el.querySelector('[data-gist]'),nb=el.querySelector('[data-notice]'),end=el.querySelector('[data-end]');
+  const targets=[...chat.querySelectorAll('.w[data-t]')],parts=[];let finding=false,found=0,miss=0;
+  el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const i=+b.dataset.say;playUrl(lines[i].audio,chat.querySelector(`[data-line="${i}"]`))});
+  el.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{const t=chat.querySelector(`[data-line="${b.dataset.tr}"] .tr`);t.hidden=!t.hidden});
+  const pa=el.querySelector('[data-playall]');
+  if(pa)pa.onclick=()=>{if(pa.dataset.on){stopAudio();delete pa.dataset.on;pa.querySelector('span').textContent=T('Play the conversation','Включить диалог');return}
+    pa.dataset.on='1';pa.querySelector('span').textContent=T('Stop','Стоп');
+    const go=i=>{while(i<lines.length&&!lines[i].audio)i++;
+      if(i>=lines.length){delete pa.dataset.on;pa.querySelector('span').textContent=T('Play the conversation','Включить диалог');return}
+      const b=chat.querySelector(`[data-line="${i}"]`);b.scrollIntoView({block:'nearest',behavior:'smooth'});playUrl(lines[i].audio,b,()=>setTimeout(()=>go(i+1),350))};
+    go(0)};
+  chat.querySelectorAll('.tx').forEach(t=>t.addEventListener('click',e=>{if(finding)return;const i=+t.closest('[data-line]').dataset.line;if(lines[i].audio)playUrl(lines[i].audio,t.closest('.bub'))}));
+  const afterGist=()=>{el.querySelectorAll('[data-tr]').forEach(b=>b.hidden=false);
+    if(B(c.notice)&&targets.length)startFind();else{chat.classList.add('hl');end.hidden=false}};
+  const startFind=()=>{finding=true;chat.classList.add('find');nb.hidden=false;
+    chat.querySelectorAll('.w').forEach(w=>{w.tabIndex=0;w.onclick=e=>{e.stopPropagation();if(!finding||w.classList.contains('got'))return;
+      if(w.dataset.t){w.classList.add('got');found++;cnt()}else{miss++;w.classList.add('miss');setTimeout(()=>w.classList.remove('miss'),450)}}});
+    nb.innerHTML=`<div class="lbl" style="margin-top:0">${T('Now notice','Теперь обрати внимание')}</div><p style="margin-top:2px;font-weight:600">${esc(B(c.notice))}</p>
+      <div class="row" style="margin-top:10px"><span class="count" data-count></span><button class="btn line" data-show style="min-height:36px">${T('Show me','Покажи')}</button></div>`;
+    nb.querySelector('[data-show]').onclick=()=>{miss+=targets.length-found;targets.forEach(w=>w.classList.add('got'));found=targets.length;cnt()};cnt()};
+  const cnt=()=>{nb.querySelector('[data-count]').textContent=`${found} / ${targets.length}`;
+    if(found===targets.length){finding=false;chat.classList.remove('find');chat.classList.add('hl');chat.querySelectorAll('.w').forEach(w=>{w.tabIndex=-1;w.onclick=null});
+      nb.classList.add('done');nb.querySelector('[data-show]').remove();nb.querySelector('[data-count]').textContent=miss?T(`All found · ${miss} wrong tap${miss>1?'s':''}`,`Всё найдено · ошибок: ${miss}`):T('All found, no mistakes!','Всё найдено без ошибок!');
+      parts.push(targets.length/(targets.length+miss));done_()}};
+  const done_=()=>{stopAudio();end.hidden=false;const b=end.querySelector('[data-dlgdone]');if(b)b.hidden=!!B(c.notice)&&targets.length>0;
+    complete(a,parts.length?parts.reduce((x,y)=>x+y,0)/parts.length:null)};
+  end.querySelector('[data-dlgdone]').onclick=done_;
+  if(gist){const right=+(c.gist_answer||0);gist.querySelectorAll('.o').forEach(o=>o.onclick=()=>{const ok=+o.dataset.o===right;
+      gist.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.o===right)x.classList.add('right')});if(!ok)o.classList.add('wrong');
+      parts.push(ok?1:0);afterGist()})}
+  else afterGist();
+}
+
+/* Discover the rule: questions one at a time, each with its explanation, then the rule. */
+function bindDiscover(a,el,c){
+  const qs=c.questions||[],box=el.querySelector('[data-qs]'),rule=el.querySelector('[data-rule]'),end=el.querySelector('[data-end]'),sc=el.querySelector('[data-score]');let right=0;
+  const ask=(i,chain=true)=>{if(i>=qs.length)return reveal();const q=qs[i],o=(!EN&&q.options_ru&&q.options_ru.length===(q.options||[]).length)?q.options_ru:(q.options||[]);
+    box.insertAdjacentHTML('beforeend',`<div class="q" data-q="${i}" style="margin-top:16px"><div class="lbl" style="margin-top:0">${T(`Question ${i+1} of ${qs.length}`,`Вопрос ${i+1} из ${qs.length}`)}</div>
+      <div class="q-t">${esc(EN?q.q_en:(q.q_ru||q.q_en))}</div><div class="opts">${o.map((x,j)=>`<button class="o" data-o="${j}">${esc(x)}</button>`).join('')}</div><div class="why" hidden></div></div>`);
+    const el2=box.lastElementChild;el2.querySelectorAll('.o').forEach(b=>b.onclick=()=>{const ok=+b.dataset.o===q.answer;if(ok)right++;
+      el2.querySelectorAll('.o').forEach(x=>{x.disabled=true;if(+x.dataset.o===q.answer)x.classList.add('right')});if(!ok)b.classList.add('wrong');
+      const w=EN?q.why_en:(q.why_ru||q.why_en),why=el2.querySelector('.why');if(w){why.hidden=false;why.className='why '+(ok?'ok':'bad');why.textContent=(ok?'✓ ':'')+w}
+      if(chain)setTimeout(()=>ask(i+1),250)})};
+  const reveal=()=>{rule.hidden=false;end.hidden=false;sc.textContent=qs.length?T(`${right} of ${qs.length} right`,`Правильно: ${right} из ${qs.length}`):''};
+  end.querySelector('[data-ddone]').onclick=()=>complete(a,qs.length?right/qs.length:null);
+  if(EMBED){qs.forEach((_,i)=>ask(i,false));reveal();return}       // editor preview: everything at once
+  ask(0);
+}
+
+/* ---------- Say it: speaking practice before Produce ----------
+   Self-study: a dialogue simulation. The other person's lines play; on the student's turn they tap the microphone,
+   say the sentence, and the Supabase function "transcribe" (OpenAI speech-to-text) returns what it heard.
+   The page shows which words came through. 3 recordings per sentence (counted by the function).
+   Teacher-led: just the student's phrases, to drill together in the live lesson. */
+const MAX_TRIES=3;
+const mic=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>`;
+const rawWords=s=>plainEs(s).toLowerCase().normalize('NFC').replace(/[^\p{L}0-9\s]/gu,' ').split(/\s+/).filter(Boolean);
+const wordsOf=s=>rawWords(s).map(w=>w.normalize('NFD').replace(/[̀-ͯ]/g,''));
+/* Which words of the sentence were heard, in order (longest common subsequence). */
+function compareSpeech(expected,heard){
+  const e=wordsOf(expected),h=wordsOf(heard),n=e.length,m=h.length,L=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=e[i]===h[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const er=rawWords(expected),hr=rawWords(heard),ok=Array(n).fill(false),acc=Array(n).fill(false);
+  for(let i=0,j=0;i<n&&j<m;){if(e[i]===h[j]){ok[i]=true;acc[i]=er[i]!==hr[j];i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  return {ok,acc,score:n?ok.filter(Boolean).length/n:0};     // a word heard without its accent still counts, but shows in amber
+}
+/* The sentence with each word green (heard) or red (missed); punctuation kept as written. */
+function markSpeech(expected,ok,acc){let k=0;
+  return plainEs(expected).split(/([\p{L}\p{M}0-9]+)/u).map((w,i)=>{if(!(i%2))return esc(w);const c=ok[k]?(acc[k]?'stress':'heard'):'missed';k++;return `<span class="${c}">${esc(w)}</span>`}).join('')}
+/* The microphone opens once per activity and stays open, so it's ready when the student speaks (Bluetooth headsets
+   need a moment to switch on). "Speak now" shows only once it is recording, with a level bar; near-silence isn't sent. */
+let micStream=null;
+async function openMic(){if(micStream&&micStream.getAudioTracks().some(t=>t.readyState==='live'))return micStream;
+  micStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});return micStream}
+function closeMic(){if(micStream){micStream.getTracks().forEach(t=>t.stop());micStream=null}}
+async function recordVoice(onStart,onLevel,maxMs=15000){
+  const stream=await openMic(),AC=window.AudioContext||window.webkitAudioContext,ac=AC?new AC():null;let an=null,buf=null;
+  if(ac){try{await ac.resume()}catch(_){}an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);buf=new Float32Array(an.fftSize)}
+  const type=['audio/webm;codecs=opus','audio/webm','audio/mp4'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+  const rec=new MediaRecorder(stream,type?{mimeType:type}:undefined),chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  await new Promise(r=>setTimeout(r,350));                       // let the microphone settle
+  let peak=0,loud=0,raf=0,t0=Date.now(),last=t0;
+  const meter=()=>{if(an){an.getFloatTimeDomainData(buf);let q=0;for(const v of buf)q+=v*v;const rms=Math.sqrt(q/buf.length),now=Date.now();
+      peak=Math.max(peak,rms);if(rms>.02)loud+=now-last;last=now;onLevel(Math.min(1,rms*8))}};
+  return new Promise(res=>{rec.onstop=()=>{clearInterval(raf);if(ac)ac.close();
+      res({blob:new Blob(chunks,{type:rec.mimeType||type||'audio/webm'}),ms:Date.now()-t0,peak,loud,metered:!!an})};
+    rec.start(250);t0=last=Date.now();raf=setInterval(meter,50);const t=setTimeout(()=>rec.state==='recording'&&rec.stop(),maxMs);
+    onStart(()=>{clearTimeout(t);if(rec.state==='recording')rec.stop()})});
+}
+async function transcribe(a,line,blob){
+  const {data}=await sb.auth.getSession(),fd=new FormData(),ext=/mp4/.test(blob.type)?'mp4':'webm';
+  fd.append('audio',blob,'speech.'+ext);fd.append('activity_id',a.id);fd.append('line',String(line));
+  const r=await fetch(`${C.supabaseUrl}/functions/v1/transcribe`,{method:'POST',body:fd,
+    headers:{Authorization:'Bearer '+((data.session&&data.session.access_token)||''),apikey:C.supabaseKey}});
+  let j={};try{j=await r.json()}catch(_){}
+  return {status:r.status,...j};
+}
+
+function sayBody(a,c,instr){
+  const mine=(c.lines||[]).map((l,i)=>({l,i})).filter(x=>x.l.who===c.student);
+  if(track!=='self_study')return `<p class="instr">${esc(B(c.instructions)?T('Say these phrases out loud with Daniel.','Проговори эти фразы вслух вместе с Даниэлем.'):'')}</p>
+    <div class="phr">${mine.map(({l,i})=>`<div class="ph">${l.audio?`<button class="mini" data-say="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}<div><b lang="es">${hl(l.es)}</b><span>${esc(EN?l.en:(l.ru||l.en))}</span></div></div>`).join('')}</div>
+    <div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>${notesHTML(c)}`;
+  return `${instr}<div class="box say-start" data-start><div><span class="lbl" style="margin:0">${T('Your role','Твоя роль')}</span><div class="q-t">${esc(c.student||'')}</div></div>
+      <button class="btn primary" data-go>${mic} ${T('Start','Начать')}</button></div>
+    <div class="chat" data-chat></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
+}
+async function bindSay(a,el,c){
+  const lines=c.lines||[];
+  el.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>playUrl(lines[+b.dataset.say].audio,b.closest('.ph')));
+  if(track!=='self_study')return;
+  const chat=el.querySelector('[data-chat]'),start=el.querySelector('[data-start]'),end=el.querySelector('[data-end]'),best={};
+  const names=[...new Set(lines.map(l=>l.who))],realId=/^[0-9a-f-]{36}$/i.test(a.id),canRec=!!(navigator.mediaDevices&&window.MediaRecorder);
+  const used={};
+  if(realId&&!EMBED&&!isAdmin){const {data}=await sb.from('speech_attempts').select('line').eq('activity_id',a.id).eq('user_id',me.id);(data||[]).forEach(r=>used[r.line]=(used[r.line]||0)+1)}
+  const left=i=>isAdmin?MAX_TRIES:Math.max(0,MAX_TRIES-(used[i]||0));
+  const bubble=(l,i,me_)=>{chat.insertAdjacentHTML('beforeend',`<div class="bub ${me_?'r':''}" data-line="${i}"><div class="who">${me_?T('You','Ты')+' · ':''}${esc(l.who)}</div>
+      <div class="tx" lang="es">${me_?hl(l.es):esc(plainEs(l.es))}</div>${(EN?l.en:(l.ru||l.en))?`<div class="tr"${me_?'':' hidden'}>${esc(EN?l.en:(l.ru||l.en))}</div>`:''}
+      <div class="tools">${l.audio?`<button class="mini" data-hear aria-label="${T('Listen','Послушать')}">${spk}${me_?' '+T('Listen first','Сначала послушай'):''}</button>`:''}${!me_&&(EN?l.en:(l.ru||l.en))?`<button class="mini" data-tr>${T('Translation','Перевод')}</button>`:''}</div>
+      ${me_?'<div class="rec" data-rec></div>':''}</div>`);
+    const b=chat.lastElementChild;b.scrollIntoView({block:'nearest',behavior:'smooth'});
+    const h=b.querySelector('[data-hear]');if(h)h.onclick=()=>playUrl(l.audio,b);
+    const t=b.querySelector('[data-tr]');if(t)t.onclick=()=>{const x=b.querySelector('.tr');x.hidden=!x.hidden};return b};
+  const step=i=>{
+    if(i>=lines.length)return finish();
+    const l=lines[i];
+    if(l.who!==c.student){const b=bubble(l,i,false);l.audio?playUrl(l.audio,b,()=>setTimeout(()=>step(i+1),400)):setTimeout(()=>step(i+1),1400);return}
+    const b=bubble(l,i,true),box=b.querySelector('[data-rec]');
+    const next=()=>{stopAudio();box.querySelectorAll('button').forEach(x=>x.disabled=true);step(i+1)};
+    const controls=(msg)=>{const n=left(i),good=(best[i]||0)>=.85;
+      box.innerHTML=`${msg||''}<div class="row" style="margin-top:8px">${n&&canRec&&realId?`<button class="btn ${good?'line':'primary'}" data-mic>${mic} ${best[i]!=null?T('Try again','Ещё раз'):T('Say it','Скажи')}</button><span class="tries">${isAdmin?'':T(`${n} ${n>1?'tries':'try'} left`,`Попыток: ${n}`)}</span>`:''}
+        <button class="btn ${good?'primary':'line'}" data-next>${best[i]!=null||!n||!canRec||!realId?T('Continue','Дальше')+' →':T('Skip','Пропустить')}</button></div>`;
+      box.querySelector('[data-next]').onclick=next;const m=box.querySelector('[data-mic]');if(m)m.onclick=go};
+    const go=async()=>{stopAudio();
+      box.innerHTML=`<div class="row" style="margin-top:8px"><span class="tries">${T('Getting the microphone ready…','Включаю микрофон…')}</span></div>`;
+      let rec;try{rec=await recordVoice(stop=>{
+          box.innerHTML=`<div class="row" style="margin-top:8px"><button class="btn coral rec-on" data-stop>■ ${T('Stop','Стоп')}</button><span class="lvl" aria-hidden="true"><i></i></span><span class="tries">${T('Speak now…','Говори…')}</span></div>`;
+          box.querySelector('[data-stop]').onclick=()=>stop()},v=>{const x=box.querySelector('.lvl i');if(x)x.style.width=Math.round(v*100)+'%'})}
+      catch(_){return controls(`<p class="why bad">${T('The microphone isn’t available. Allow it in your browser, or say the sentence out loud and tap Continue.','Микрофон недоступен. Разреши доступ в браузере или просто скажи фразу вслух и нажми «Дальше».')}</p>`)}
+      const url=URL.createObjectURL(rec.blob),mineBtn=`<div class="row" style="margin-top:6px;justify-content:flex-start"><button class="mini" data-mine>${spk} ${T('My recording','Моя запись')}</button></div>`;
+      const show=msg=>{controls(msg+mineBtn);box.querySelector('[data-mine]').onclick=()=>playUrl(url,b)};
+      if(rec.ms<700||(rec.metered&&rec.loud<350))
+        return show(`<p class="why bad">${T('We couldn’t hear you. Check that the right microphone is on and not muted, then try again. This didn’t use a try.','Мы тебя не услышали. Проверь, что включён нужный микрофон и звук не выключен, и попробуй ещё раз. Попытка не потрачена.')}</p>`);
+      box.innerHTML=`<div class="row" style="margin-top:8px"><span class="btn line" aria-busy="true"><span class="spin dark"></span> ${T('Listening…','Слушаю…')}</span></div>`;
+      let r;try{r=await transcribe(a,i,rec.blob)}catch(_){r={status:0}}
+      if(r.status===429){used[i]=MAX_TRIES;return show(`<p class="why bad">${r.error==='daily'?T('That’s enough recordings for today. Come back tomorrow!','На сегодня записей достаточно. Возвращайся завтра!'):T('No tries left for this sentence.','Попытки для этой фразы закончились.')}</p>`)}
+      if(r.status!==200){if(r.left!=null)used[i]=MAX_TRIES-r.left;return show(`<p class="why bad">${T('Sorry, that didn’t work. Try again in a moment.','Не получилось. Попробуй ещё раз чуть позже.')}</p>`)}
+      used[i]=MAX_TRIES-r.left;const {ok,acc,score}=compareSpeech(l.es,r.text);best[i]=Math.max(best[i]||0,score);
+      const verdict=score>=.85?`<b class="good">¡Muy bien!</b>`:score>=.6?`<b class="mid">${T('Almost!','Почти!')}</b>`:`<b class="low">${T('Let’s try that again.','Давай ещё раз.')}</b>`;
+      show(`<div class="said">${verdict}<div class="cmp" lang="es">${markSpeech(l.es,ok,acc)}</div>${acc.some(Boolean)?`<div class="heard-t">${T('Amber: check the stress on these words.','Жёлтым: проверь ударение в этих словах.')}</div>`:''}
+        <div class="heard-t">${T('We heard','Мы услышали')}: «${esc(r.text||'…')}»</div>${score<.25?`<div class="heard-t">${T('That doesn’t sound like the sentence. Play your recording to check the microphone caught you clearly.','Это не похоже на фразу. Послушай свою запись: хорошо ли микрофон тебя записал?')}</div>`:''}</div>`)};
+    controls(!realId?`<p class="tnote">${T('Save the activity to try the microphone.','Сохрани упражнение, чтобы попробовать микрофон.')}</p>`:'');
+  };
+  const finish=()=>{closeMic();const v=Object.values(best),s=v.length?v.reduce((x,y)=>x+y,0)/v.length:null;
+    end.hidden=false;el.querySelector('[data-score]').textContent=s==null?T('Well done! Now you’re ready to speak.','Отлично! Теперь ты готов(а) говорить.'):T(`Done · ${Math.round(s*100)}% of the words came through`,`Готово · распознано ${Math.round(s*100)}% слов`);
+    complete(a,s)};
+  start.querySelector('[data-go]').onclick=()=>{start.remove();step(0)};
+}
+
+/* ---------- Produce: "Speak with Daniel" ---------- */
+function produceBody(a){const c=a.content||{},ph=(c.useful||[]).length?`<div class="lbl">${T('Useful phrases','Полезные фразы')}</div><div class="useful" lang="es">${c.useful.map(u=>`<span>${esc(u)}</span>`).join('')}</div>`:'';
+  if(a.type==='speak')return `<div class="prompt" lang="es">${esc(c.prompt)}</div>${B(c.tips)?`<p class="instr" style="margin:12px 0 0">${esc(B(c.tips))}</p>`:''}${ph}`;
+  if(a.type==='roleplay')return `<p>${esc(B(c.situation))}</p>${B(c.student_role)?`<div class="lbl">${T('Your role','Твоя роль')}</div><p>${esc(B(c.student_role))}</p>`:''}${B(c.teacher_role)?`<div class="lbl">${T('Daniel’s role','Роль Даниэля')}</div><p>${esc(B(c.teacher_role))}</p>`:''}${ph}`;
+  return body(a)}
+function produceSection(list){
+  const book='../home/?view=live';   // Live classes: pick a time from Daniel's calendar
+  return `<section class="stage" id="st-produce"><div class="stage-h"><span class="chip produce">${T('SPEAK WITH DANIEL','РАЗГОВОР С ДАНИЭЛЕМ')}</span></div>
+    ${EMBED?'':`<div class="finished">✓ ${T('You’ve finished the lesson’s exercises. Now it’s time to speak!','Упражнения урока выполнены. Теперь — время говорить!')}</div>`}
+    <p class="d" style="margin-top:12px">${T('This part happens live: a 25-minute speaking session where you use what you practised. Read the tasks and get ready.','Эта часть проходит вживую: 25-минутная разговорная сессия, где ты используешь то, что отработал(а). Прочитай задания и подготовься.')}</p>
+    ${list.map(a=>`<article class="act produce" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3></div>${produceBody(a)}</article>`).join('')}
+    <div class="speak-cta"><h3>${T('Ready to speak?','Готов(а) говорить?')}</h3>
+      ${spLeft||isAdmin?`<p>${T('Book a 25-minute session with Daniel. Book as many as you like.','Запишись на 25-минутную сессию с Даниэлем — сколько захочешь.')}</p>
+      ${spLeft?`<span class="left">${T(`You have ${spLeft} speaking session${spLeft>1?'s':''} left`,`У тебя осталось разговорных сессий: ${spLeft}`)}</span>`:''}
+      <div class="row"><a class="btn coral" href="${esc(book)}" id="bookbtn">${T('Book a speaking session','Записаться на разговор')}</a></div>`
+      :`<p>${T('Speak with Daniel for 25 minutes, using what you practised in this lesson.','Поговори с Даниэлем 25 минут на материале этого урока.')}</p>
+      <div class="row"><a class="btn coral" href="../home/?view=pricing&from=lesson#speaking" id="getsp">${T('Get speaking sessions','Выбрать разговорные сессии')}</a></div>
+      <p class="alt">${T('Already paid?','Уже оплатил(а)?')} <a href="${esc(book)}" id="bookbtn">${T('Book a session','Записаться')}</a></p>`}
+    </div>
+  </section>`;
+}
+function bindBook(){const b=document.getElementById('bookbtn');if(b)b.addEventListener('click',()=>goal('lms_speaking_book_click',{lesson:lesson.id}));
+  const g=document.getElementById('getsp');if(g)g.addEventListener('click',()=>goal('lms_speaking_prices_click',{lesson:lesson.id}))}
+
+/* ---------- editor preview: unsaved edits arrive from the editor ---------- */
+function listenForDrafts(){
+  window.addEventListener('message',e=>{
+    if(e.origin!==location.origin||!e.data)return;
+    const keep=()=>{const y=scrollY;start();scrollTo(0,y)};
+    if(e.data.type==='lms-draft'){
+      const d=e.data.activity,i=acts.findIndex(x=>x.id===d.id);
+      if(i>-1)acts[i]=d;else acts.push(d);
+      start();
+      const el=document.getElementById('a-'+d.id);if(el){el.classList.add('editing');el.scrollIntoView({block:'center'})}
+    }
+    if(e.data.type==='lms-lesson'){Object.assign(lesson,e.data.lesson);keep()}
+    if(e.data.type==='lms-drop'){acts=acts.filter(x=>x.id!==e.data.id);keep()}
+    if(e.data.type==='lms-acts'){acts=e.data.acts;keep()}
+  });
+  parent.postMessage({type:'lms-preview-ready'},location.origin);
+}
+</script>
+</body></html>
