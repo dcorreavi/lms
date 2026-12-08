@@ -140,6 +140,7 @@ const NOTES={k:'notes',t:'area',label:'Teacher notes (only you see these: questi
 const MEDIA_HELP='Pictures and audio: a full link, or a path in this site like /media/lessons/a2-u1-l1/pic-1.webp.';
 const TYPES={
   pictures:{label:'Picture cards',stages:['present'],fields:[INSTR,
+    {k:'compact',t:'bool',label:'Compact vocabulary cards (small pictures, names visible, for 3–6 concrete nouns)'},
     {k:'cards',t:'rows',label:'Cards',help:'One picture per card. The student taps it to hear and read the caption, then does a quick "which picture?" check (3+ cards). Put the new language in [square brackets] to highlight it. '+MEDIA_HELP,
      cols:[{k:'img',label:'Picture link'},{k:'audio',label:'Audio link (optional)'},{k:'es',label:'Spanish caption'},{k:'en',label:'English'},{k:'ru',label:'Russian'},{k:'context_en',label:'Story context — English'},{k:'context_ru',label:'Story context — Russian'}]},NOTES]},
   dialogue:{label:'Dialogue',stages:['present'],fields:[BI('instructions','Situation, for the student'),{k:'img',t:'text',label:'Scene picture link (optional)'},
@@ -390,6 +391,7 @@ function fieldHTML(f,c){
   if(f.t==='bi'){const o=v||{};const tag=(lang)=>f.area?`<textarea data-bi="${f.k}" data-lang="${lang}">${esc(o[lang])}</textarea>`:`<input type="text" data-bi="${f.k}" data-lang="${lang}" value="${esc(o[lang])}">`;
     return `<div class="field"><div class="grid2"><div><label>${esc(f.label)} — English</label>${tag('en')}</div><div><label>${esc(f.label)} — Russian</label>${tag('ru')}</div></div></div>`}
   if(f.t==='text')return `<div class="field"><label>${esc(f.label)}</label><input type="text" data-k="${f.k}" value="${esc(v)}"></div>`;
+  if(f.t==='bool')return `<div class="field"><label style="display:flex;align-items:center;gap:8px"><input type="checkbox" data-b="${f.k}" ${v?'checked':''}> ${esc(f.label)}</label></div>`;
   if(f.t==='num1')return `<div class="field"><label>${esc(f.label)}</label><input type="number" min="1" data-n="${f.k}" value="${v==null?'':v+1}" style="max-width:120px"></div>`;
   if(f.t==='area')return `<div class="field"><label>${esc(f.label)}</label><textarea data-k="${f.k}">${esc(v)}</textarea></div>`;
   if(f.t==='lines')return `<div class="field"><label>${esc(f.label)}</label><textarea data-lines="${f.k}">${esc((v||[]).join('\n'))}</textarea></div>`;
@@ -408,6 +410,7 @@ function collect(type,root){
   TYPES[type].fields.forEach(f=>{
     if(f.t==='bi'){const o={};root.querySelectorAll(`[data-bi="${f.k}"]`).forEach(e=>{if(e.value.trim())o[e.dataset.lang]=e.value.trim()});if(Object.keys(o).length)out[f.k]=o}
     else if(f.t==='text'||f.t==='area'){const e=root.querySelector(`[data-k="${f.k}"]`);if(e.value.trim())out[f.k]=e.value.trim()}
+    else if(f.t==='bool'){const e=root.querySelector(`[data-b="${f.k}"]`);if(e&&e.checked)out[f.k]=true}
     else if(f.t==='num1'){const e=root.querySelector(`[data-n="${f.k}"]`);if(e.value.trim())out[f.k]=Math.max(0,(parseInt(e.value,10)||1)-1)}
     else if(f.t==='lines'){const a=root.querySelector(`[data-lines="${f.k}"]`).value.split('\n').map(s=>s.trim()).filter(Boolean);if(a.length)out[f.k]=a}
     else if(f.t==='rows'){const rows=[];root.querySelectorAll(`[data-rows="${f.k}"] .rowi`).forEach(r=>{const o={};let any=false;

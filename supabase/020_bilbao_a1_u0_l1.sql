@@ -35,12 +35,59 @@ on conflict (id) do update set
 -- (none)
 -- ---------- Activities ----------
 insert into public.activities (id, lesson_id, position, stage, type, title, minutes, content) values
-('00000000-0000-4000-8000-0000b0010112', '00000000-0000-4000-8000-00000b001011', 1, 'present', 'dialogue',
+('00000000-0000-4000-8000-0000b0010111', '00000000-0000-4000-8000-00000b001011', 1, 'present', 'pictures',
+ 'Los pasteles de Arrese', 4,
+ $json${
+  "instructions": {
+    "en": "Elena is going to order breakfast at Arrese. First, learn the four pastries: tap each picture, listen to its name and repeat. Then check yourself: listen to the name and tap the pastry. After that, listen to her order.",
+    "ru": "Елена собирается заказать завтрак в Arrese. Сначала выучи четыре вида выпечки: нажми на картинку, послушай название и повтори. Потом проверь себя: услышь название и нажми на выпечку. После этого послушай её заказ."
+  },
+  "cards": [
+    {
+      "es": "un bollo de mantequilla",
+      "en": "a butter bun",
+      "ru": "булочка с масляным кремом",
+      "context_en": "A round butter bun, the Bilbao classic.",
+      "context_ru": "Круглая булочка с масляным кремом — классика Бильбао.",
+      "img": "/media/lessons/bilbao-a1-u0-l1/pic-1.webp",
+      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-1.mp3"
+    },
+    {
+      "es": "una carolina",
+      "en": "a carolina",
+      "ru": "каролина",
+      "context_en": "A small tart with a tall meringue top, half chocolate, half yolk.",
+      "context_ru": "Маленькая корзиночка с высокой меренгой, наполовину шоколад, наполовину желток.",
+      "img": "/media/lessons/bilbao-a1-u0-l1/pic-2.webp",
+      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-2.mp3"
+    },
+    {
+      "es": "un pastel de arroz",
+      "en": "a rice custard tart",
+      "ru": "пирог с заварным кремом",
+      "context_en": "A golden custard tart, a Bilbao favourite.",
+      "context_ru": "Золотистый пирог с заварным кремом, любимец Бильбао.",
+      "img": "/media/lessons/bilbao-a1-u0-l1/pic-3.webp",
+      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-3.mp3"
+    },
+    {
+      "es": "una palmera",
+      "en": "a palmier",
+      "ru": "пальмера",
+      "context_en": "A heart of crispy puff pastry.",
+      "context_ru": "Сердечко из хрустящего слоёного теста.",
+      "img": "/media/lessons/bilbao-a1-u0-l1/pic-4.webp",
+      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-4.mp3"
+    }
+  ],
+  "notes": "Vocabulary prep before the dialogue. Use the four small noun cards: picture + name + audio. Students match the picture to the name, repeat, then go straight into the dialogue. Do not turn this into a story montage. Russian speakers: булочка is feminine in Russian, but bollo is masculine. Real Arrese products: bollo de mantequilla, carolina, pastel de arroz, palmera, trufas. No croissants.",
+  "compact": true
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010112', '00000000-0000-4000-8000-00000b001011', 2, 'present', 'dialogue',
  'En el mostrador de Arrese', 7,
  $json${
   "instructions": {
-    "en": "Elena buys breakfast at Arrese. Iker is behind the counter. This is the first activity: listen once, answer the gist question, then read.",
-    "ru": "Елена покупает завтрак в Arrese. За прилавком — Икер. Это первое задание: сначала послушай, ответь на вопрос, потом прочитай."
+    "en": "Now listen to Elena's order at Arrese. Iker is behind the counter. Listen once, answer the gist question, then read.",
+    "ru": "Теперь послушай заказ Елены в Arrese. За прилавком — Икер. Сначала послушай, ответь на вопрос, потом прочитай."
   },
   "gist_q": {
     "en": "What does Elena buy?",
@@ -113,54 +160,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "en": "Find the 7 highlighted phrases: hello, what she orders, please and thank you. Tap them.",
     "ru": "Найди 7 выделенных фраз: приветствие, что она заказывает, «пожалуйста» и «спасибо». Нажимай на них."
   },
-  "notes": "Entry point: dialogue first; pictures come after. Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
+  "notes": "After the compact vocabulary prep. Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
   "img": "/media/lessons/bilbao-a1-u0-l1/scene.webp"
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010111', '00000000-0000-4000-8000-00000b001011', 2, 'present', 'pictures',
- 'Los pasteles de Arrese', 4,
- $json${
-  "instructions": {
-    "en": "Now that you've heard Elena's order, look at the pastries. Tap each one to hear it, then do the quick check. Listen for un or una.",
-    "ru": "Теперь, когда ты услышал заказ Елены, посмотри на выпечку. Нажми на каждую картинку, послушай, потом выполни проверку. Обрати внимание: un или una."
-  },
-  "cards": [
-    {
-      "es": "[Un bollo de mantequilla], [por favor].",
-      "en": "A butter bun, please.",
-      "ru": "Булочку с масляным кремом, пожалуйста.",
-      "context_en": "Arrese has been open since 1852. In the glass case: round buns filled with butter cream, the Bilbao classic. Elena wants one for breakfast. What does she say?",
-      "context_ru": "Arrese работает с 1852 года. В витрине — круглые булочки с масляным кремом, классика Бильбао. Елена хочет одну на завтрак. Что она говорит?",
-      "img": "/media/lessons/bilbao-a1-u0-l1/pic-1.webp",
-      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-1.mp3"
-    },
-    {
-      "es": "[Una carolina], [por favor].",
-      "en": "A carolina, please.",
-      "ru": "Каролину, пожалуйста.",
-      "context_en": "Next to the buns: small tarts with a tall meringue top, half chocolate, half egg yolk. It's a carolina, and her colleague Pablo loves them. What does Elena say?",
-      "context_ru": "Рядом с булочками — маленькие корзиночки с высокой меренгой, наполовину в шоколаде, наполовину в желтке. Это каролина, коллега Пабло их обожает. Что говорит Елена?",
-      "img": "/media/lessons/bilbao-a1-u0-l1/pic-2.webp",
-      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-2.mp3"
-    },
-    {
-      "es": "[Un pastel de arroz], [por favor].",
-      "en": "A pastel de arroz, please.",
-      "ru": "Пастель де аррос, пожалуйста.",
-      "context_en": "Iker, the shop assistant, shows her a golden tart. Its name means 'rice cake', but it's a custard tart, a Bilbao favourite. Elena wants one for her flatmate.",
-      "context_ru": "Продавец Икер показывает золотистый пирог. Название значит «рисовый пирог», но это пирог с заварным кремом — любимец Бильбао. Елена хочет один для соседки.",
-      "img": "/media/lessons/bilbao-a1-u0-l1/pic-3.webp",
-      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-3.mp3"
-    },
-    {
-      "es": "[Una palmera], [por favor].",
-      "en": "A palmier, please.",
-      "ru": "Пальмеру, пожалуйста.",
-      "context_en": "A palmera is a big heart of crispy puff pastry. Elena is still hungry and wants one for the walk to work. What does she ask for?",
-      "context_ru": "Пальмера — большое сердечко из хрустящего слоёного теста. Елена всё ещё голодна и хочет одну по дороге на работу. Что она просит?",
-      "img": "/media/lessons/bilbao-a1-u0-l1/pic-4.webp",
-      "audio": "/media/lessons/bilbao-a1-u0-l1/pic-4.mp3"
-    }
-  ],
-  "notes": "Vocabulary review after the dialogue. The dialogue is the entry point; the cards anchor the four pastries and un/una. Tap each card, students repeat. Ask: un or una? Board UN | UNA and sort the four pastries. Russian speakers: булочка is feminine in Russian, but bollo is masculine — gender doesn't carry over. Real Arrese products: bollo de mantequilla (normal and mini), carolina, pastel de arroz, palmera, trufas. No croissants."
 }$json$::jsonb),('00000000-0000-4000-8000-0000b0010113', '00000000-0000-4000-8000-00000b001011', 3, 'present', 'explain',
  'La regla: un / una', 4,
  $json${
