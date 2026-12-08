@@ -610,7 +610,7 @@ function levelHead(enr,label,done,total){
       <span class="lcode" aria-hidden="true">${esc(code)}</span>
       <div class="lt">
         <h1>${T(`Level ${code}`,`Уровень ${code}`)}${L(l,'title')?` · ${esc(L(l,'title'))}`:''}</h1>
-        <p class="sub">${label}${trial?`<span class="pill">${T('Free trial','Пробный доступ')}</span>`:''}</p>
+        ${label||trial?`<p class="sub">${label}${trial?`<span class="pill">${T('Free trial','Пробный доступ')}</span>`:''}</p>`:''}
         ${total?`<div class="prog"><div class="pbar" role="progressbar" aria-label="${T(`Progress in level ${code}`,`Прогресс на уровне ${code}`)}" aria-valuemin="0" aria-valuemax="${total}" aria-valuenow="${done}"><i style="width:${pc}%"></i></div>
           <span>${T(`${done} of ${total} lesson${total>1?'s':''} done`,`Пройдено уроков: ${done} из ${total}`)}</span></div>`:''}
         ${tabs}
@@ -816,7 +816,7 @@ async function courseMap(enr){
   const pct=id=>counts[id]?Math.round(100*(doneBy[id]||0)/counts[id]):0;
   const finished=lessons.filter(l=>open(l)&&pct(l.id)===100).length;
   const next=lessons.find(l=>open(l)&&pct(l.id)<100);
-  const trackLabel=selfStudy?T('Self-study + speaking with Daniel','Самостоятельно + разговор с Даниэлем'):T('Live lessons with Daniel','Живые уроки с Даниэлем');
+  const trackLabel=selfStudy?'':T('Live lessons with Daniel','Живые уроки с Даниэлем');
 
   /* The one thing to do now. */
   let main;
