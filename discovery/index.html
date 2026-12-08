@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<script>/* Language: a saved choice wins; otherwise Russian for browsers set to Russian, Ukrainian, Belarusian or Kazakh. */window.EN=(function(){var l;try{l=localStorage.getItem('lang')}catch(e){}if(l!=='ru'&&l!=='en'){var b=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().slice(0,2);l=['ru','uk','be','kk'].indexOf(b)>-1?'ru':'en'}document.documentElement.lang=l;return l==='en'})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F6F6F3"><meta name="robots" content="noindex">
+<title>Discovery · Español Simple</title>
+<link rel="icon" type="image/png" sizes="512x512" href="https://espanolsimple.online/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="https://espanolsimple.online/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F6F3;--card:#fff;--line:#E4E4DF;--ink:#17181C;--soft:#5C5E66;--accent:#2F55D4;--accent-d:#1E3FA8;--tint:#EAEEFB;
+  --ok:#16A34A;--ok-bg:#DCFCE7;--bad:#B42318;--bad-bg:#FEE4E2;--amber:#92400E;--amber-bg:#FEF3C7;
+  --gold:#C88D48;--gold-deep:#8A5A1E;--gold-tint:#FBF1E2;--dark:#17181C}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}[hidden]{display:none!important}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{margin:0;font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.015em}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.top{position:sticky;top:0;z-index:7;background:rgba(246,246,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:14px;max-width:900px;margin:0 auto;padding:11px 20px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:38px;font-weight:600;font-size:14px;text-decoration:none;color:var(--ink)}
+.back svg{width:17px;height:17px}
+.brand{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;font-size:15px;letter-spacing:-.02em}
+.brand i{font-style:normal;font-weight:500;color:var(--soft);font-size:13px;margin-left:2px}
+.lang{display:flex;gap:4px;margin-left:auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:3px}
+.lang button{min-width:38px;min-height:28px;border:0;border-radius:16px;background:transparent;font-size:12px;font-weight:700;color:var(--soft)}
+.lang button.on{background:var(--ink);color:#fff}
+main{max-width:900px;margin:0 auto;padding:26px 20px 70px}
+.kicker{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+.kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);display:inline-block}
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(34px,6vw,52px);line-height:1.02;margin-top:10px}
+.hero .sub{font-size:18px;color:var(--soft);margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.meta span{padding:3px 10px;border-radius:20px;background:#fff;border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--soft)}
+.meta span.xp{background:var(--gold-tint);border-color:#EAD7BC;color:var(--gold-deep)}
+.quest{margin-top:18px;padding:13px 16px;border-radius:12px;background:var(--gold-tint);border-left:3px solid var(--gold);font-size:14.5px}
+.quest b{color:var(--gold-deep)}
+.intro{margin-top:12px;color:var(--soft);font-size:14.5px}
+.hero-img{margin:0;position:relative}
+.hero-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;border:1px solid var(--line);background:#E9E4DA}
+.hero-img figcaption{position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:20px;background:rgba(23,24,28,.72);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.02em;backdrop-filter:blur(4px)}
+.guide{display:flex;align-items:center;gap:13px;margin-top:18px;padding:11px 15px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.guide img{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold-tint)}
+.guide b{font-size:14.5px;display:block}
+.guide .role{font-size:12px;font-weight:600;color:var(--gold-deep);text-transform:uppercase;letter-spacing:.06em}
+.guide p{font-size:13px;color:var(--soft);margin-top:2px;line-height:1.4}
+/* steps */
+.steps{position:sticky;top:57px;z-index:6;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:24px -6px 0;padding:8px 6px;background:rgba(246,246,243,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.step{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 8px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--soft);font-size:12.5px;font-weight:700;white-space:nowrap}
+.step .num{display:inline-flex;align-items:center;justify-content:center;width:23px;height:23px;border-radius:50%;border:1.5px solid #CFCFC8;background:#fff;font-size:11.5px;flex:none;color:var(--soft)}
+.step.on{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.step.on .num{background:var(--accent);border-color:var(--accent);color:#fff}
+.step.is-done .num{background:var(--ok-bg);border-color:#B7E4C5;color:var(--ok)}
+.step:disabled{opacity:.55;cursor:default}
+/* panel */
+.panel{margin-top:12px;padding:28px;background:#fff;border:1px solid var(--line);border-radius:18px;animation:rise .3s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.panel-head .kicker{color:var(--soft)}
+.panel-head h2{font-size:26px;margin-top:6px;line-height:1.15}
+.panel-head .lead{color:var(--soft);font-size:14.5px;margin-top:7px;max-width:640px}
+h3.sec-h{font-size:20px;margin-top:30px}
+.sec-sub{color:var(--soft);font-size:13.5px;margin-top:3px}
+.lbl{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+/* words */
+.word-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.word{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:98px;padding:14px 14px 12px;border:1.5px solid var(--line);border-radius:13px;background:#fff;transition:border-color .15s,background .15s}
+.word:hover{border-color:#DCC39F;background:#FFFDF9}
+.word.heard{border-color:#B7E4C5;background:#F6FEF8}
+.word.heard::after{content:'✓';position:absolute;right:11px;bottom:9px;color:var(--ok);font-weight:800;font-size:13px}
+.word b{font-family:'Space Grotesk',Inter,sans-serif;font-size:18px;font-weight:700;letter-spacing:-.01em;margin-top:6px}
+.word .gloss{font-size:13px;color:var(--soft);margin-top:2px;line-height:1.35}
+.word-play{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;background:var(--gold-tint);color:var(--gold-deep)}
+.word-play svg{width:14px;height:14px}
+.word.playing{box-shadow:0 0 0 3px #EAD7BC}
+.mini-note{font-size:13px;color:var(--soft);margin-top:10px}
+.mini-note b{color:var(--ink)}
+/* quiz */
+.quiz{margin-top:18px;padding:18px;border-radius:14px;background:var(--bg);border:1px solid #ECECE6}
+.quiz-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.quiz-score{font-size:12px;font-weight:700;color:var(--soft)}
+.quiz-q{font-size:17px;font-weight:600;margin-top:9px;line-height:1.45}
+.quiz-q b{font-family:'Space Grotesk',Inter,sans-serif}
+.inline-audio{display:inline-flex;align-items:center;justify-content:center;width:27px;height:27px;border:1px solid #D9D9D2;border-radius:50%;background:#fff;vertical-align:-6px;margin:0 2px;color:var(--gold-deep)}
+.inline-audio svg{width:13px;height:13px}
+.quiz-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.quiz-cta p{font-size:13.5px;color:var(--soft);max-width:480px}
+.opts{display:grid;gap:7px;margin-top:12px}
+.opt{min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:11px;background:#fff;text-align:left;font-size:14.5px;font-weight:500;line-height:1.4}
+.opt:hover:not(:disabled){border-color:#B9C6F1;background:#FBFCFE}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);color:#14532D}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg);color:var(--bad)}
+.fb{margin-top:12px;padding:11px 13px;border-radius:10px;font-size:13.5px;line-height:1.45;animation:rise .25s ease both}
+.fb.ok{background:var(--ok-bg);color:#14532D}
+.fb.bad{background:var(--amber-bg);color:var(--amber)}
+.result-line{font-size:17px;font-weight:700;margin-top:8px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:11px;margin-top:15px}
+.row.end{justify-content:flex-end;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid transparent;font-weight:600;text-decoration:none;font-size:14.5px}
+.btn.primary{background:var(--accent);color:#fff}.btn.primary:hover{background:var(--accent-d)}
+.btn.gold{background:var(--gold);color:#1C1206}.btn.gold:hover{background:#B77D38}
+.btn.line{border-color:#D5D5CF;background:#fff}.btn.line:hover{background:var(--bg)}
+.btn svg{width:16px;height:16px}
+.linkbtn{border:0;background:none;padding:0;color:var(--accent);font-size:13.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+/* the listening card */
+.listen{margin-top:18px;position:relative;overflow:hidden;padding:22px;border-radius:18px;background:var(--dark);color:#fff}
+.listen::after{content:'';position:absolute;top:-70px;right:-50px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(200,141,72,.22),transparent 68%);pointer-events:none}
+.listen-top{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.listen-top img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid rgba(200,141,72,.75)}
+.listen-top b{display:block;font-size:14.5px}
+.listen-top span{display:block;font-size:11.5px;color:#B9B9C0;margin-top:1px}
+.listen-len{margin-left:auto;padding:4px 10px;border-radius:20px;background:rgba(200,141,72,.18);color:#E7C79A;font-size:11.5px;font-weight:700;white-space:nowrap}
+.player-row{display:flex;align-items:center;gap:18px;margin-top:20px;position:relative;z-index:1}
+.bigplay{flex:none;width:62px;height:62px;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#1C1206;box-shadow:0 0 0 6px rgba(200,141,72,.14);transition:transform .12s}
+.bigplay:hover{transform:scale(1.04)}.bigplay svg{width:26px;height:26px}
+.np{flex:1;min-width:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--gold) var(--p,0%),rgba(255,255,255,.18) var(--p,0%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--gold);margin-top:-5px}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--gold)}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:2px solid var(--gold)}
+.np-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#B9B9C0;margin-top:1px;font-variant-numeric:tabular-nums}
+.listen-ctrl{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:15px;position:relative;z-index:1}
+.pill{min-height:32px;padding:0 12px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:transparent;color:#fff;font-size:12px;font-weight:600}
+.pill.on{background:var(--gold);border-color:var(--gold);color:#1C1206}
+.listen-hint{font-size:12px;color:#B9B9C0;margin-left:4px}
+.locked-note{display:flex;align-items:center;gap:9px;margin-top:14px;padding:12px 14px;border:1px dashed #D9D9D2;border-radius:11px;color:var(--soft);font-size:13.5px}
+.locked-note svg{width:16px;height:16px;flex:none}
+.audio-error{margin-top:12px;font-size:13px;color:var(--amber);background:var(--amber-bg);padding:10px 12px;border-radius:9px}
+/* gist + ccq */
+.gist{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.gist .q-t{font-size:17px;font-weight:600;margin-top:8px;line-height:1.45}
+.dots{display:flex;gap:5px;margin:14px 0 0;flex-wrap:wrap}
+.dots i{display:block;width:22px;height:5px;border-radius:3px;background:#E4E4DF}
+.dots i.is-done{background:var(--ok)}
+.dots i.on{background:var(--accent)}
+.replay-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.replay-note{font-size:12.5px;color:var(--soft)}
+.ccq{margin-top:16px;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;animation:rise .25s ease both}
+.ccq .q-t{font-size:17px;font-weight:600;margin-top:7px;line-height:1.45}
+.evidence{margin-top:12px;padding:13px 14px;border-radius:11px;background:var(--bg);border:1px solid #ECECE6}
+.evidence .es{font-size:15.5px;font-weight:600;line-height:1.45}
+.evidence .tr{font-size:13px;color:var(--soft);margin-top:4px}
+.evidence .row{margin-top:9px}
+.mini{display:inline-flex;align-items:center;gap:5px;min-height:31px;padding:0 10px;border-radius:17px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:600;color:var(--soft)}
+.mini svg{width:13px;height:13px}
+.mini.playing{color:var(--accent);border-color:#B9C6F1;background:var(--tint)}
+.summary{margin-top:18px;padding:20px;border-radius:14px;background:var(--gold-tint);border:1px solid #EAD7BC}
+.summary h3{font-size:21px;color:#4A2E0B}
+.summary p{font-size:14px;color:#6B4A1F;margin-top:6px}
+.score-big{font-size:30px;font-weight:700;font-family:'Space Grotesk',Inter,sans-serif;color:var(--gold-deep);margin-top:8px}
+/* transcript */
+.transcript-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.transcript{margin-top:8px}
+.para{padding:15px 0;border-top:1px solid var(--line)}
+.para:first-child{border-top:0;padding-top:4px}
+.para-top{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.para-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--gold-tint);color:var(--gold-deep);font-size:11px;font-weight:800}
+.para .es{font-size:16.5px;line-height:1.75}
+.para .tr{margin-top:8px;padding:10px 12px;border-radius:9px;background:var(--bg);font-size:13.5px;color:var(--soft);line-height:1.55}
+mark{background:#FFE7A3;color:inherit;font-weight:700;border-radius:4px;padding:0 2px}
+.phrases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.phrase{padding:14px;border:1px solid #EAD7BC;border-radius:13px;background:var(--gold-tint)}
+.phrase .top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.phrase .es{font-size:15.5px;font-weight:700;line-height:1.35}
+.phrase .tr{font-size:12.5px;color:#6B4A1F;margin-top:5px;line-height:1.4}
+.phrase .mini{background:#fff;border-color:#EAD7BC;color:var(--gold-deep);flex:none;width:31px;padding:0;justify-content:center}
+/* gap + finish */
+.gap-card{margin-top:24px;padding:18px;border-radius:14px;background:var(--bg);border:1px solid #ECECE6}
+.gap-item{font-size:17px;line-height:2.3;margin-top:5px}
+.gap-item input{width:var(--w,110px);padding:3px 7px;border:0;border-bottom:2px solid #B9B9C0;background:#fff;border-radius:5px 5px 0 0;font-size:16px;text-align:center}
+.gap-item input.right{border-color:var(--ok);background:var(--ok-bg)}
+.gap-item input.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.gap-item .fix{font-size:12.5px;color:var(--bad);font-weight:700;margin-left:6px;white-space:nowrap}
+.gap-item .hint{font-size:12.5px;color:var(--soft);margin-left:6px;font-style:italic}
+.gap-score{font-size:13px;font-weight:700;color:var(--soft);margin-left:10px}
+.finish{margin-top:22px;padding:20px;border-radius:14px;background:var(--tint);border:1px solid #C9D5F5;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.finish .lbl{color:#2B469B}
+.finish .scores{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px}
+.finish .scores span{font-size:12.5px;color:#3B4C7E;font-weight:600}
+.finish .scores b{display:block;font-size:18px;color:#17181C;font-family:'Space Grotesk',Inter,sans-serif}
+/* done */
+.done{margin-top:24px;padding:42px 32px;background:#fff;border:1px solid var(--line);border-radius:20px;text-align:center;animation:rise .35s ease both}
+.done-check{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:flex;align-items:center;justify-content:center}
+.done-check svg{width:32px;height:32px}
+.done .kicker{justify-content:center}
+.done h1{font-size:clamp(30px,5vw,42px);margin-top:8px}
+.done-sub{max-width:520px;margin:10px auto 0;color:var(--soft);font-size:15px}
+.xp-pill{display:inline-flex;align-items:center;gap:7px;margin-top:20px;padding:8px 15px;border-radius:24px;background:var(--gold-tint);border:1px solid #EAD7BC;color:var(--gold-deep);font-weight:700;font-size:14px}
+.xp-pill svg{width:16px;height:16px}
+.xp-pill span{font-weight:500;font-size:12px;color:#6B4A1F}
+.done-scores{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:600px;margin:24px auto 0}
+.done-score{padding:13px 10px;border-radius:12px;background:var(--bg);border:1px solid #ECECE6}
+.done-score b{display:block;font-size:20px;font-family:'Space Grotesk',Inter,sans-serif}
+.done-score span{font-size:11.5px;color:var(--soft);font-weight:600}
+.done-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:26px}
+.done .linkbtn{margin-top:18px}
+footer{margin-top:34px;text-align:center;font-size:11.5px;color:#9A9CA3}
+.preview-banner{position:relative;margin-bottom:16px;padding:9px 14px;border-radius:10px;background:#1F3A5F;color:#fff;font-size:12px;font-weight:600;text-align:center;letter-spacing:.02em}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:520px){.brand i{display:none}}
+@media(max-width:720px){
+  main{padding:20px 14px 60px}
+  .hero{grid-template-columns:1fr;gap:18px}
+  .hero h1{margin-top:8px}
+  .hero-img img{aspect-ratio:16/10}
+  .guide{margin-top:14px}
+  .steps{top:55px;margin:20px -4px 0;padding:7px 4px}
+  .step{font-size:11px;gap:5px;padding:0 3px}
+  .step .num{width:20px;height:20px;font-size:10.5px}
+  .panel{padding:18px;border-radius:15px}
+  .panel-head h2{font-size:23px}
+  .word-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .word{min-height:92px;padding:12px}
+  .word b{font-size:16.5px}
+  .player-row{gap:12px}
+  .bigplay{width:54px;height:54px}
+  .player-row .np{min-width:0}
+  .listen{padding:17px}
+  .phrases{grid-template-columns:1fr}
+  .done{padding:30px 18px}
+  .done-scores{grid-template-columns:1fr 1fr}
+  .finish{padding:16px}
+  .finish .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.panel,.fb,.ccq,.done{animation:none}.bigplay{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="back" id="back" href="../map/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg><span id="backLabel">Map</span></a>
+  <div class="brand">español simple <i>/ discovery</i></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="ru">RU</button></div>
+</div></header>
+<main id="app"><div class="spin" aria-label="Loading">Loading…</div></main>
+<script src="data.js"></script>
+<script>
+'use strict';
+/* A discovery lesson, in four steps: words → listen → check → read.
+   No database: the content lives in content.json (built to data.js), and finishing marks the
+   map stop as visited in the same localStorage record the map already uses. */
+const D=window.DISCOVERY;
+const app=document.getElementById('app');
+const params=new URLSearchParams(location.search);
+const PREVIEW=params.get('preview')==='1'||location.protocol==='file:';
+const MAP_LMS=params.get('lms');
+const T=(en,ru)=>EN?en:ru;
+const B=o=>!o?'':(typeof o==='string'?o:(o[EN?'en':'ru']||o.en||o.ru||''));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fmt=t=>{if(!isFinite(t)||t<0)return '0:00';const m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+String(s).padStart(2,'0')};
+const norm=s=>String(s||'').trim().toLowerCase().replace(/[¡!¿?.,;:"«»]/g,'').replace(/\s+/g,' ');
+const bare=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const SVG={
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7Z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  spk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
+  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 8.4l6.1-.9L12 2Z"/></svg>'
+};
+if(!D||!D.places||!D.places.length){app.innerHTML='<div class="panel"><h2>This lesson is not available.</h2></div>';throw new Error('discovery data missing')}
+const places=D.places;
+const place=places.find(p=>p.id===params.get('id'))||places[0];
+const STORE='es-discovery-v1:'+place.id;
+const N=place.vocab.length, TOTAL=place.ccqs.length, GAPS=place.gap.length;
+document.title=place.title+' · Discovery · Español Simple';
+
+function defaults(){return {step:1,heard:[],vocab:[],vocabReveal:false,quizStarted:false,gist:null,gistDone:false,gistVisible:false,ccq:[],ccqReveal:false,gapValues:Array(GAPS).fill(''),gapChecked:false,gapScore:null,gapResults:[],showTr:false,finished:false,slow:false,audioError:false}}
+let S=defaults();
+try{const raw=JSON.parse(localStorage.getItem(STORE)||'null');if(raw&&typeof raw==='object')S=Object.assign(S,raw)}catch(e){}
+S.heard=Array.isArray(S.heard)?S.heard.filter(i=>Number.isInteger(i)&&i>=0&&i<N):[];
+S.vocab=Array.isArray(S.vocab)?S.vocab.filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<N):[];
+S.ccq=Array.isArray(S.ccq)?S.ccq.filter(x=>x&&Number.isInteger(x.i)&&x.i>=0&&x.i<TOTAL):[];
+S.gapValues=Array.isArray(S.gapValues)?S.gapValues.slice(0,GAPS):Array(GAPS).fill('');
+while(S.gapValues.length<GAPS)S.gapValues.push('');
+if(!S.quizStarted&&S.vocab.length)S.quizStarted=true;
+const vocabDone=()=>S.vocab.length>=N, ccqDone=()=>S.ccq.length>=TOTAL;
+const can=n=>n===1||(n===2&&vocabDone())||(n===3&&S.gistDone)||(n===4&&ccqDone());
+if(!can(S.step)){for(let n=4;n>=1;n--){if(can(n)){S.step=n;break}}}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+let saveT=0;function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,250)}
+
+/* ---------- audio ---------- */
+const narration=new Audio();
+narration.preload='metadata';
+narration.src=place.audio;
+narration.playbackRate=S.slow ? .8 : 1;
+const clip=new Audio();
+let clipBtn=null;
+function playClip(url,btn){
+  if(!url)return;
+  clip.pause();clip.currentTime=0;
+  document.querySelectorAll('.playing').forEach(x=>x.classList.remove('playing'));
+  clipBtn=btn||null;if(clipBtn)clipBtn.classList.add('playing');
+  clip.onended=clip.onerror=()=>{if(clipBtn)clipBtn.classList.remove('playing');clipBtn=null};
+  clip.src=url;
+  clip.play().catch(()=>{if(clipBtn)clipBtn.classList.remove('playing');clipBtn=null});
+}
+function playNarration(){
+  if(narration.paused){
+    if(narration.ended||(isFinite(narration.duration)&&narration.currentTime>=narration.duration-.08))narration.currentTime=0;
+    narration.play().catch(()=>{S.audioError=true;S.gistVisible=true;save();render()});
+  }else narration.pause();
+}
+narration.addEventListener('loadedmetadata',updateAudioUI);
+narration.addEventListener('timeupdate',updateAudioUI);
+narration.addEventListener('play',updateAudioUI);
+narration.addEventListener('pause',updateAudioUI);
+narration.addEventListener('ended',()=>{
+  S.gistVisible=true;save();updateAudioUI();
+  if(S.step===2&&!S.gistDone)render();
+});
+narration.addEventListener('error',()=>{
+  S.audioError=true;S.gistVisible=true;save();
+  if(S.step===2&&!S.finished)render();
+});
+function updateAudioUI(){
+  const dur=isFinite(narration.duration)&&narration.duration>0?narration.duration:0;
+  document.querySelectorAll('[data-narrate-icon]').forEach(el=>{el.innerHTML=narration.paused?SVG.play:SVG.pause});
+  document.querySelectorAll('[data-narrate-label]').forEach(el=>{el.textContent=narration.paused?T('Listen again','Ещё раз'):T('Pause','Пауза')});
+  const range=document.getElementById('nrange');
+  if(range&&document.activeElement!==range){const pct=dur?Math.min(1000,Math.round(narration.currentTime/dur*1000)):0;range.value=pct;range.style.setProperty('--p',(pct/10)+'%')}
+  const bar=document.getElementById('nbar');if(bar){bar.style.width=(dur?Math.min(100,narration.currentTime/dur*100):0)+'%'}
+  const nt=document.getElementById('ntime');if(nt)nt.textContent=fmt(narration.currentTime);
+  const nd=document.getElementById('ndur');if(nd)nd.textContent=dur?fmt(dur):'–:–';
+  document.querySelectorAll('.listen').forEach(el=>el.classList.toggle('playing',!narration.paused));
+}
+setInterval(updateAudioUI,250);
+
+/* ---------- content helpers ---------- */
+function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function highlight(text){
+  const forms=[];place.vocab.forEach(v=>(v.forms||[]).forEach(f=>forms.push(f)));
+  forms.sort((a,b)=>b.length-a.length);
+  if(!forms.length)return esc(text);
+  let re;try{re=new RegExp('\\b('+forms.map(escRe).join('|')+')\\b','giu')}catch(e){return esc(text)}
+  let out='',last=0,m;re.lastIndex=0;
+  while((m=re.exec(text))){out+=esc(text.slice(last,m.index))+'<mark>'+esc(m[0])+'</mark>';last=m.index+m[0].length}
+  return out+esc(text.slice(last));
+}
+function vocabOptions(i){
+  const opts=[i,(i+2)%N,(i+4)%N];
+  const want=i%3;
+  while(opts.indexOf(i)!==want)opts.push(opts.shift());
+  return opts;
+}
+function markMapVisited(){
+  if(PREVIEW)return;
+  try{
+    const key='es-map-demo-v1';
+    const raw=JSON.parse(localStorage.getItem(key)||'{}')||{};
+    raw.visited=raw.visited&&typeof raw.visited==='object'?raw.visited:{};
+    if(!raw.visited[place.id]){
+      raw.visited[place.id]=true;
+      raw.xp=(Number(raw.xp)||0)+(place.xp||10);
+    }
+    localStorage.setItem(key,JSON.stringify(raw));
+  }catch(e){}
+}
+
+/* ---------- rendering ---------- */
+function heroHTML(){
+  return `<section class="hero">
+    <div>
+      <div class="kicker"><span class="dot"></span>${T('Discovery · Listening','Открытие · Аудирование')}</div>
+      <h1>${esc(place.title)}</h1>
+      <p class="sub">${esc(B(place.subtitle))}</p>
+      <div class="meta"><span>${place.minutes} ${T('min','мин')}</span><span>A1</span><span class="xp">+${place.xp} XP</span><span>${T('Madrid','Мадрид')}</span></div>
+      <p class="quest"><b>${T('Your mission','Твоя задача')}:</b> ${esc(B(place.quest))}</p>
+      <p class="intro">${esc(B(place.intro))}</p>
+    </div>
+    <figure class="hero-img"><img src="${esc(place.hero)}" alt="${esc(place.title)}"><figcaption>${esc(place.title)} · ${T('Madrid','Мадрид')}</figcaption></figure>
+  </section>
+  <div class="guide"><img src="${esc(D.guide.img)}" alt="${esc(D.guide.name)}"><div><span class="role">${esc(B(D.guide.role))}</span><b>${esc(D.guide.name)}</b><p>${esc(B(D.guide.bio))}</p></div></div>`;
+}
+function stepsHTML(){
+  const labels=[T('Words','Слова'),T('Listen','Слушай'),T('Check','Проверь'),T('Read','Читай')];
+  const done=[vocabDone(),S.gistDone,ccqDone(),S.gapChecked];
+  return `<nav class="steps" id="steps" aria-label="${T('Lesson steps','Шаги урока')}">${labels.map((l,i)=>{
+    const n=i+1,ok=done[i],on=S.step===n,dis=!can(n);
+    return `<button class="step ${on?'on':''} ${ok?'is-done':''}" data-action="goto" data-step="${n}" ${dis?'disabled':''} ${on?'aria-current="step"':''}><span class="num">${ok?'✓':n}</span><span class="lbl">${l}</span></button>`;
+  }).join('')}</nav>`;
+}
+function stepHead(n,title,lead){
+  return `<div class="panel-head"><span class="kicker">${T('Step','Шаг')} ${n} ${T('of 4','из 4')} · ${title}</span><h2>${lead.title}</h2><p class="lead">${lead.text}</p></div>`;
+}
+function vocabQuizHTML(){
+  if(S.quizStarted&&S.vocab.length>=N&&!S.vocabReveal){
+    const score=S.vocab.filter(x=>x.ok).length;
+    return `<div class="quiz"><div class="quiz-top"><span class="lbl">${T('Quick check','Быстрая проверка')}</span><span class="quiz-score">${score}/${N}</span></div>
+      <p class="result-line">${T(`You know ${score} of ${N} words.`,`Ты знаешь ${score} из ${N} слов.`)}</p>
+      <p class="mini-note">${score===N?T('All six words. Ready to listen.','Все шесть слов. Можно слушать.'):T('Good start. You can review the words above.','Хорошее начало. Слова можно повторить выше.')}</p>
+      <div class="row"><button class="btn line" data-action="vocab-retry">${T('Try again','Ещё раз')}</button></div></div>`;
+  }
+  if(!S.quizStarted){
+    return `<div class="quiz quiz-cta"><p>${T('Tap each card above to hear the word, then check that you know all six.','Нажми на каждую карточку выше, чтобы услышать слово, а потом проверь, что знаешь все шесть.')}</p><button class="btn primary" data-action="quiz-start">${T('Check these words','Проверить слова')}</button></div>`;
+  }
+  const i=S.vocabReveal?S.vocab.length-1:S.vocab.length;
+  if(i<0||i>=N)return '';
+  const v=place.vocab[i],answered=S.vocabReveal?S.vocab[S.vocab.length-1]:null,opts=vocabOptions(i);
+  const right=S.vocab.filter(x=>x.ok).length;
+  return `<div class="quiz"><div class="quiz-top"><span class="lbl">${T('Word','Слово')} ${i+1} / ${N}</span><span class="quiz-score">${right}/${S.vocab.length} ${T('right','верно')}</span></div>
+    <div class="quiz-q">${T('What does','Что значит')} <button class="inline-audio" data-action="clip" data-url="${esc(v.audio)}" aria-label="${T('Listen to','Послушать')} ${esc(v.es)}">${SVG.spk}</button> <b lang="es">${esc(v.es)}</b> ${T('mean?','?')}</div>
+    <div class="opts">${opts.map(oi=>{
+      let cls='opt';if(answered){if(oi===i)cls+=' right';else if(oi===answered.choice)cls+=' wrong'}
+      return `<button class="${cls}" data-action="answer-vocab" data-i="${oi}" ${answered?'disabled':''}>${esc(B(place.vocab[oi]))}</button>`;
+    }).join('')}</div>
+    ${answered?`<div class="fb ${answered.ok?'ok':'bad'}">${answered.ok?T('Right!','Верно!'):T('Not quite.','Не совсем.')} <b lang="es">${esc(v.es)}</b> = ${esc(B(v))}.</div>
+      <div class="row"><button class="btn primary" data-action="next-vocab">${S.vocab.length>=N?T('See the result','Посмотреть результат'):T('Next word','Следующее слово')} ${SVG.arrow}</button></div>`:''}
+  </div>`;
+}
+function gistHTML(){
+  const q=place.gist,answered=S.gistDone,opts=q.options[EN?'en':'ru'];
+  return `<div class="gist"><div class="lbl">${T('One question','Один вопрос')}</div><div class="q-t">${esc(B(q.q))}</div>
+    <div class="opts">${opts.map((o,i)=>{
+      let cls='opt';if(answered){if(i===q.answer)cls+=' right';else if(i===S.gist)cls+=' wrong'}
+      return `<button class="${cls}" data-action="answer-gist" data-i="${i}" ${answered?'disabled':''}>${esc(o)}</button>`;
+    }).join('')}</div>
+    ${answered?`<div class="fb ${S.gist===q.answer?'ok':'bad'}">${S.gist===q.answer?T('Exactly.','Точно.'):T('Not quite.','Не совсем.')} ${esc(B(q.explain))}</div>`:''}
+  </div>`;
+}
+function ccqSummaryHTML(){
+  const score=S.ccq.filter(x=>x.ok).length;
+  const msg=score===TOTAL?T('Every detail. ¡Muy bien!','Все детали. ¡Muy bien!'):score>=TOTAL-2?T('Good listening. Check the ones you missed in the transcript.','Хорошее аудирование. Посмотри пропущенное в тексте.'):T('Listen once more, then read the transcript.','Послушай ещё раз, а потом прочитай текст.');
+  return `<div class="summary"><div class="lbl">${T('Your result','Твой результат')}</div><div class="score-big">${score} / ${TOTAL}</div><h3>${msg}</h3><p>${T('Each answer shows the sentence from the tour. Read them again below.','К каждому ответу есть фраза из экскурсии. Прочитай их ниже ещё раз.')}</p></div>`;
+}
+function ccqQuestionHTML(i){
+  const q=place.ccqs[i],answered=S.ccqReveal?S.ccq[S.ccq.length-1]:null,opts=q.options[EN?'en':'ru'];
+  return `<div class="ccq"><div class="quiz-top"><span class="lbl">${T('Question','Вопрос')} ${i+1} / ${TOTAL}</span><span class="quiz-score">${S.ccq.filter(x=>x.ok).length} ${T('right','верно')}</span></div>
+    <div class="q-t">${esc(B(q.q))}</div>
+    <div class="opts">${opts.map((o,j)=>{
+      let cls='opt';if(answered){if(j===q.answer)cls+=' right';else if(j===answered.choice)cls+=' wrong'}
+      return `<button class="${cls}" data-action="answer-ccq" data-i="${j}" ${answered?'disabled':''}>${esc(o)}</button>`;
+    }).join('')}</div>
+    ${answered?`<div class="fb ${answered.ok?'ok':'bad'}">${answered.ok?T('Exactly.','Точно.'):T('Not quite. The right answer is highlighted.','Не совсем. Правильный ответ выделен.')}</div>
+      <div class="evidence"><div class="es" lang="es">${esc(q.evidence.es)}</div><div class="tr">${esc(B(q.evidence))}</div>
+        <div class="row"><button class="mini" data-action="clip" data-url="${esc(q.evidence.audio)}">${SVG.spk} ${T('Listen to the sentence','Послушать фразу')}</button></div></div>
+      <div class="row"><button class="btn primary" data-action="next-ccq">${S.ccq.length>=TOTAL?T('See the result','Посмотреть результат'):T('Next question','Следующий вопрос')} ${SVG.arrow}</button></div>`:''}
+  </div>`;
+}
+function gapCheckedHTML(){
+  if(!S.gapChecked)return '';
+  const right=S.gapResults.filter(Boolean).length;
+  return `<div class="row"><button class="btn line" data-action="gap-check">${T('Check again','Проверить снова')}</button><span class="gap-score">${T(`You got ${right} of ${GAPS} right.`,`Верно: ${right} из ${GAPS}.`)}</span></div>`;
+}
+function finishHTML(){
+  if(!S.gapChecked)return `<p class="mini-note">${T('Check the sentences to finish the lesson.','Сначала проверь предложения, чтобы завершить урок.')}</p>`;
+  const v=S.vocab.filter(x=>x.ok).length,g=S.gist===place.gist.answer?1:0,c=S.ccq.filter(x=>x.ok).length,gr=S.gapResults.filter(Boolean).length;
+  return `<div class="finish"><div><span class="lbl">${T('Your result','Твой результат')}</span><div class="scores"><span><b>${v}/${N}</b>${T('Words','Слова')}</span><span><b>${g}/1</b>${T('Main idea','Основная идея')}</span><span><b>${c}/${TOTAL}</b>${T('Details','Детали')}</span><span><b>${gr}/${GAPS}</b>${T('Sentences','Предложения')}</span></div></div>
+    <button class="btn primary" data-action="finish">${T('Finish the lesson','Завершить урок')} ${SVG.arrow}</button></div>`;
+}
+function panelHTML(){
+  if(S.step===1)return `<section class="panel" id="stepPanel">${stepHead(1,T('Before you listen','Перед прослушиванием'),{
+    title:T('Six words first','Сначала шесть слов'),
+    text:T('These words come up in the tour. Tap a card to hear it, then do the quick check.','Эти слова встретятся в экскурсии. Нажми на карточку, чтобы услышать слово, а потом пройди быструю проверку.')})}
+    <div class="word-grid">${place.vocab.map((v,i)=>`<button class="word ${S.heard.includes(i)?'heard':''}" data-action="word" data-i="${i}" aria-label="${T('Listen to','Послушать')} ${esc(v.es)}">
+      <span class="word-play">${SVG.spk}</span><b lang="es">${esc(v.es)}</b><span class="gloss">${esc(B(v))}</span></button>`).join('')}</div>
+    <p class="mini-note" id="heardCount">${T('Tap a card to hear the word.','Нажми на карточку, чтобы услышать слово.')} <b>${S.heard.length}/${N}</b> ${T('heard','прослушано')}</p>
+    <div id="vocabQuiz">${vocabQuizHTML()}</div>
+    ${vocabDone()?`<div class="row end"><button class="btn primary" data-action="goto" data-step="2">${T('Go to the listening','К аудированию')} ${SVG.arrow}</button></div>`:''}
+  </section>`;
+  if(S.step===2){
+    const showGist=S.gistVisible||S.gistDone||S.audioError;
+    return `<section class="panel" id="stepPanel">${stepHead(2,T('Listen','Слушай'),{
+      title:T('Listen to Lucía','Послушай Лусию'),
+      text:T('Listen once without reading. Then answer one question about the main idea.','Послушай один раз, не читая. Потом ответь на один вопрос об основной идее.')})}
+      <div class="listen"><div class="listen-top"><img src="${esc(D.guide.img)}" alt=""><div><b>${esc(D.guide.name)}</b><span>${esc(B(D.guide.role))}</span></div><span class="listen-len">${T('short tour','короткая экскурсия')}</span></div>
+        <div class="player-row"><button class="bigplay" data-action="narrate" aria-label="${T('Play or pause the tour','Включить или поставить на паузу')}"><span data-narrate-icon>${SVG.play}</span></button>
+          <div class="np"><input id="nrange" type="range" min="0" max="1000" value="0" step="1" aria-label="${T('Audio position','Позиция аудио')}"><div class="np-meta"><span id="ntime">0:00</span><span id="ndur">–:–</span></div></div></div>
+        <div class="listen-ctrl"><button class="pill ${S.slow?'':'on'}" data-action="speed" data-slow="0">1× ${T('Normal','Обычно')}</button><button class="pill ${S.slow?'on':''}" data-action="speed" data-slow="1">0.8× ${T('Slow','Медленно')}</button><span class="listen-hint">${T('Listen once, then answer.','Послушай один раз, потом отвечай.')}</span></div></div>
+      ${S.audioError?`<p class="audio-error">${T('The audio could not play here. Open the page through the site, or check that the mp3 files exist.','Аудио здесь не воспроизводится. Открой страницу через сайт или проверь, что файлы mp3 на месте.')}</p>`:''}
+      ${showGist?gistHTML():`<div class="locked-note">${SVG.spk} ${T('The question appears when the audio ends.','Вопрос появится, когда аудио закончится.')}</div>`}
+      ${S.gistDone?`<div class="row end"><button class="btn primary" data-action="goto" data-step="3">${T('Check the details','Проверить детали')} ${SVG.arrow}</button></div>`:''}
+    </section>`;
+  }
+  if(S.step===3){
+    const done=ccqDone(),i=S.ccqReveal?S.ccq.length-1:S.ccq.length;
+    return `<section class="panel" id="stepPanel">${stepHead(3,T('Check what you heard','Проверь, что услышал'),{
+      title:T('Six details','Шесть деталей'),
+      text:T('Listen again and answer the questions. After each answer you hear the exact sentence from the tour.','Послушай ещё раз и ответь на вопросы. После каждого ответа ты услышишь нужную фразу из экскурсии.')})}
+      <div class="replay-row"><button class="btn line" data-action="narrate">${SVG.spk} <span data-narrate-label>${T('Listen again','Ещё раз')}</span></button><span class="replay-note">${T('You can listen while you answer.','Можно слушать, пока отвечаешь.')}</span></div>
+      <div class="dots">${place.ccqs.map((_,j)=>`<i class="${j<S.ccq.length?'is-done':j===i?'on':''}"></i>`).join('')}</div>
+      ${done&&!S.ccqReveal?ccqSummaryHTML():ccqQuestionHTML(Math.min(i,TOTAL-1))}
+      ${done&&!S.ccqReveal?`<div class="row end"><button class="btn primary" data-action="goto" data-step="4">${T('Read the transcript','Читать текст')} ${SVG.arrow}</button></div>`:''}
+    </section>`;
+  }
+  return `<section class="panel" id="stepPanel">${stepHead(4,T('Read and take it with you','Читай и забирай с собой'),{
+    title:T('The words behind the tour','Слова из экскурсии'),
+    text:T('Read the transcript, notice the useful phrases, and complete three sentences.','Прочитай текст, обрати внимание на полезные фразы и дополни три предложения.')})}
+    <div class="transcript-head"><h3 class="sec-h" style="margin:0">${T('The transcript','Текст')}</h3><button class="linkbtn" data-action="toggle-tr">${S.showTr?T('Hide translation','Скрыть перевод'):T('Show translation','Показать перевод')}</button></div>
+    <div class="transcript">${place.paragraphs.map((p,j)=>`<div class="para"><div class="para-top"><span class="para-n">${j+1}</span><button class="mini" data-action="clip" data-url="${esc(p.audio)}">${SVG.spk} ${T('Play','Слушать')}</button></div><p class="es" lang="es">${highlight(p.es)}</p>${S.showTr?`<p class="tr">${esc(B(p))}</p>`:''}</div>`).join('')}</div>
+    <h3 class="sec-h">${T('Take it with you','Забери с собой')}</h3><p class="sec-sub">${T('Useful phrases from the tour.','Полезные фразы из экскурсии.')}</p>
+    <div class="phrases">${place.phrases.map(p=>`<div class="phrase"><div class="top"><span class="es" lang="es">${esc(p.es)}</span><button class="mini" data-action="clip" data-url="${esc(p.audio)}" aria-label="${T('Listen','Послушать')}">${SVG.spk}</button></div><div class="tr">${esc(B(p))}</div></div>`).join('')}</div>
+    <div class="gap-card"><div class="lbl">${T('Complete the sentences','Дополни предложения')}</div>
+      ${place.gap.map((g,j)=>{
+        let k=0;
+        const txt=esc(g.text).replace(/\[([^\]]+)\]/g,(m,ans)=>{k++;const val=S.gapValues[j]||'';return `<input type="text" value="${esc(val)}" data-gap="${j}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${T('Gap','Пропуск')} ${k}" style="--w:${Math.max(92,(ans.split('/')[0].length*14)+30)}px">`});
+        const cls=S.gapChecked?(S.gapResults[j]?'right':'wrong'):'';
+        return `<div class="gap-item" lang="es" data-gap-row="${j}">${txt.replace(/<input /,'<input class="'+cls+'" ')}${S.gapChecked&&!S.gapResults[j]?`<span class="fix">→ ${esc(gapAnswer(j))}</span>`:''} <span class="hint">${esc(B(g.hint))}</span></div>`;
+      }).join('')}
+      <div class="row"><button class="btn line" data-action="gap-check">${T('Check','Проверить')}</button>${S.gapChecked?`<span class="gap-score">${T(`You got ${S.gapResults.filter(Boolean).length} of ${GAPS} right.`,`Верно: ${S.gapResults.filter(Boolean).length} из ${GAPS}.`)}</span>`:''}</div>
+    </div>
+    ${finishHTML()}
+  </section>`;
+}
+function gapAnswer(i){const m=place.gap[i].text.match(/\[([^\]]+)\]/);return m?m[1].split('/')[0]:''}
+function doneHTML(){
+  const v=S.vocab.filter(x=>x.ok).length,g=S.gist===place.gist.answer?1:0,c=S.ccq.filter(x=>x.ok).length,gr=S.gapResults.filter(Boolean).length;
+  const back=`../map/?discovery=${encodeURIComponent(place.id)}&lang=${EN?'en':'ru'}${MAP_LMS?`&lms=${encodeURIComponent(MAP_LMS)}`:''}`;
+  return `<section class="done"><div class="done-check">${SVG.check}</div><p class="kicker">${T('Discovery complete','Открытие пройдено')}</p><h1>${esc(place.title)}</h1>
+    <p class="done-sub">${T('You listened to a Madrid guide and found out what makes this place special.','Ты послушал гида по Мадриду и узнал, что делает это место особенным.')}</p>
+    <div class="xp-pill">${SVG.star} +${place.xp} XP <span>${T('added to your map','на карту')}</span></div>
+    <div class="done-scores"><div class="done-score"><b>${v}/${N}</b><span>${T('Words','Слова')}</span></div><div class="done-score"><b>${g}/1</b><span>${T('Main idea','Основная идея')}</span></div><div class="done-score"><b>${c}/${TOTAL}</b><span>${T('Details','Детали')}</span></div><div class="done-score"><b>${gr}/${GAPS}</b><span>${T('Sentences','Предложения')}</span></div></div>
+    <div class="done-actions"><a class="btn primary" href="${back}">${T('Back to the map','Вернуться на карту')}</a><button class="btn line" data-action="review">${T('Listen to the tour again','Послушать экскурсию снова')}</button></div>
+    <button class="linkbtn" data-action="restart">${T('Start from the beginning','Начать заново')}</button></section>`;
+}
+function render(){
+  document.title=place.title+' · Discovery · Español Simple';
+  if(S.finished)app.innerHTML=(PREVIEW?`<div class="preview-banner">${T('Preview','Просмотр')} · ${T('Discovery listening','Урок-аудирование')} · A1</div>`:'')+doneHTML()+`<footer>Español Simple · ${T('Madrid, Spain','Мадрид, Испания')}</footer>`;
+  else app.innerHTML=(PREVIEW?`<div class="preview-banner">${T('Preview','Просмотр')} · ${T('Discovery listening','Урок-аудирование')} · A1</div>`:'')+heroHTML()+stepsHTML()+panelHTML()+`<footer>Español Simple · ${T('Madrid, Spain','Мадрид, Испания')}</footer>`;
+  updateAudioUI();
+  requestAnimationFrame(()=>{const fb=document.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})});
+}
+function updateChrome(){
+  document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('on',(b.dataset.lang==='en')===EN);b.setAttribute('aria-pressed',String((b.dataset.lang==='en')===EN))});
+  const back=document.getElementById('back'),label=document.getElementById('backLabel');
+  if(back&&label){label.textContent=PREVIEW?T('Preview','Просмотр'):T('Map','Карта');back.href=PREVIEW?'#':`../map/?discovery=${encodeURIComponent(place.id)}&lang=${EN?'en':'ru'}${MAP_LMS?`&lms=${encodeURIComponent(MAP_LMS)}`:''}`}
+}
+function scrollToSteps(){const el=document.getElementById('steps');if(el)window.scrollTo({top:el.offsetTop-8,behavior:reduce?'auto':'smooth'})}
+function go(n){if(!can(n))return;clip.pause();S.step=n;save();render();scrollToSteps()}
+function setLang(lang){
+  const want=lang==='ru'?'ru':'en';
+  if((want==='ru')===!EN)return;
+  EN=want==='en';
+  try{localStorage.setItem('lang',want)}catch(e){}
+  document.documentElement.lang=want;
+  clip.pause();
+  render();updateChrome();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const l=e.target.closest('[data-lang]');if(l)setLang(l.dataset.lang)});
+document.getElementById('back').addEventListener('click',e=>{if(PREVIEW)e.preventDefault()});
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-action]');if(!b)return;
+  const a=b.dataset.action;
+  if(a==='goto'){go(Number(b.dataset.step));return}
+  if(a==='word'){
+    const i=Number(b.dataset.i);if(!S.heard.includes(i)){S.heard.push(i);save()}
+    b.classList.add('heard');const hc=document.getElementById('heardCount');if(hc)hc.innerHTML=`${T('Tap a card to hear the word.','Нажми на карточку, чтобы услышать слово.')} <b>${S.heard.length}/${N}</b> ${T('heard','прослушано')}`;
+    playClip(place.vocab[i].audio,b);return;
+  }
+  if(a==='clip'){playClip(b.dataset.url,b);return}
+  if(a==='quiz-start'){S.vocab=[];S.vocabReveal=false;S.quizStarted=true;save();render();return}
+  if(a==='answer-vocab'){
+    if(S.vocabReveal)return;const i=S.vocab.length,choice=Number(b.dataset.i);S.vocab.push({i,choice,ok:choice===i});S.vocabReveal=true;save();render();return;
+  }
+  if(a==='next-vocab'){S.vocabReveal=false;save();render();return}
+  if(a==='vocab-retry'){S.vocab=[];S.vocabReveal=false;S.quizStarted=true;save();render();return}
+  if(a==='narrate'){playNarration();return}
+  if(a==='speed'){S.slow=b.dataset.slow==='1';narration.playbackRate=S.slow ? .8 : 1;save();document.querySelectorAll('[data-action="speed"]').forEach(x=>x.classList.toggle('on',(x.dataset.slow==='1')===S.slow));return}
+  if(a==='answer-gist'){if(S.gistDone)return;S.gist=Number(b.dataset.i);S.gistDone=true;S.gistVisible=true;save();render();return}
+  if(a==='answer-ccq'){if(S.ccqReveal)return;const i=S.ccq.length,choice=Number(b.dataset.i);S.ccq.push({i,choice,ok:choice===place.ccqs[i].answer});S.ccqReveal=true;save();render();return}
+  if(a==='next-ccq'){S.ccqReveal=false;save();render();return}
+  if(a==='toggle-tr'){S.showTr=!S.showTr;save();render();return}
+  if(a==='gap-check'){
+    const ins=[...app.querySelectorAll('[data-gap]')];
+    ins.forEach((inp,j)=>S.gapValues[j]=inp.value);
+    S.gapResults=place.gap.map((g,j)=>{
+      const opts=(g.text.match(/\[([^\]]+)\]/)||[,''])[1].split('/').map(x=>x.trim());
+      const v=S.gapValues[j]||'';
+      return opts.some(o=>norm(o)===norm(v))||opts.some(o=>bare(o)===bare(v)&&bare(v));
+    });
+    S.gapChecked=true;S.gapScore=S.gapResults.filter(Boolean).length/GAPS;save();render();return;
+  }
+  if(a==='finish'){
+    S.finished=true;save();markMapVisited();render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;
+  }
+  if(a==='review'){S.finished=false;S.step=2;S.gistVisible=true;save();render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return}
+  if(a==='restart'){
+    if(!confirm(T('Start from the beginning? Your answers will be cleared.','Начать заново? Твои ответы будут удалены.')))return;
+    try{localStorage.removeItem(STORE)}catch(e){}
+    S=defaults();narration.currentTime=0;narration.pause();save();render();window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});return;
+  }
+});
+app.addEventListener('input',e=>{
+  if(e.target.id==='nrange'){
+    const d=narration.duration;if(isFinite(d)&&d>0)narration.currentTime=d*(Number(e.target.value)/1000);
+    e.target.style.setProperty('--p',(Number(e.target.value)/10)+'%');return;
+  }
+  const g=e.target.closest('[data-gap]');
+  if(g){S.gapValues[Number(g.dataset.gap)]=g.value;saveSoon()}
+});
+
+render();updateChrome();
+</script>
+</body></html>
