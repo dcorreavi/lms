@@ -91,6 +91,9 @@ th{font-size:12px;color:var(--soft);background:var(--bg)}
 .buy .n{padding:2px 8px;border-radius:20px;background:#E1F4EF;color:#0F766E;font-weight:700}.buy .n.zero{background:var(--bg);color:var(--soft)}
 .buy button{min-height:24px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:11.5px;font-weight:700}
 .addenr{display:flex;gap:6px;flex-wrap:wrap}.addenr select{width:auto;padding:6px 8px;font-size:13px}.addenr .btn{min-height:32px;font-size:13px}
+.cityrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
+.cityrow label{margin:0;white-space:nowrap}.cityrow select{width:auto;max-width:150px;padding:5px 7px;font-size:13px}
+.cityrow .saved{font-size:12px}
 .spin{width:28px;height:28px;margin:80px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
 .ask{width:min(420px,92vw);padding:22px;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}.ask::backdrop{background:#17181c66}.ask p{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line}.ask .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .layout.wide{grid-template-columns:0 minmax(0,1fr)}.layout.wide .tree{display:none}
@@ -251,6 +254,9 @@ const nextPos=list=>list.reduce((m,x)=>Math.max(m,x.position||0),0)+1;
    first, then each other city's units, so two "Unit 0"s never sit side by side without a label. */
 const UNIT_CITIES=['Madrid','Bilbao','Medellín','Buenos Aires','Mexico DF'];
 const unitCity=u=>u.city||'Madrid';
+/* The Students tab sets the student's city too (021_admin_assign_city.sql), because each city
+   has its own curriculum. No city means the Madrid course, so Madrid is shown first. */
+const cityOptions=city=>UNIT_CITIES.map(c=>`<option value="${esc(c)}" ${(city||'Madrid')===c?'selected':''}>${esc(c)}</option>`).join('');
 const unitsOf=levelId=>units.filter(u=>u.level_id===levelId)
   .sort((a,b)=>UNIT_CITIES.indexOf(unitCity(a))-UNIT_CITIES.indexOf(unitCity(b))||a.position-b.position);
 async function addUnit(levelId){
@@ -506,11 +512,12 @@ async function students(){
   const day=d=>d?new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'—';
   const trackName=t=>t==='self_study'?'Self-study':'Teacher-led';
   const cap=s=>String(s).replace(/(^|[\s-])(\p{L})/gu,(x,a,b)=>a+b.toUpperCase());
-  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Card payments on Stripe unlock self-study and add packs by themselves. If someone paid on WhatsApp, press <b>Activate</b> or add their pack below. Sessions booked in the student area take their credit by themselves: press <b>−1</b> only for a session arranged outside it (for example on WhatsApp).</p></div></div>
+  main.innerHTML=`<div class="head"><div><h1>Students</h1><p>Everyone who has signed up. Students pick a level and track when they sign up (a <b>trial</b>). Card payments on Stripe unlock self-study and add packs by themselves. If someone paid on WhatsApp, press <b>Activate</b> or add their pack below. Sessions booked in the student area take their credit by themselves: press <b>−1</b> only for a session arranged outside it (for example on WhatsApp). The <b>City / course</b> menu sets which city’s curriculum a student follows: Madrid is the default, and another city’s units appear once one of its lessons at the student’s level is published.</p></div></div>
     <table><thead><tr><th>Student</th><th>Signed up</th><th>Last visit</th><th>Access</th><th>Purchases</th></tr></thead><tbody>
     ${p.data.map(s=>`<tr><td><b>${esc(cap(s.full_name||s.email.split('@')[0]))}</b>${s.is_admin?' <span class="badge">You (teacher)</span>':''}<br><span style="color:var(--soft)">${esc(s.email)}</span></td>
       <td>${day(s.created_at)}</td><td>${day(s.last_seen_at)}</td>
-      <td>${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}${s.city?' · '+esc(s.city):''}${s.l1?' · L1 '+s.l1.toUpperCase():''}</div>`:''}
+      <td><div class="cityrow"><label for="city_${s.id}">City / course</label><select id="city_${s.id}" data-city="${s.id}">${cityOptions(s.city)}</select><span class="saved" data-cmsg="${s.id}"></span></div>
+        ${s.self_level?`<div class="help" style="margin:0 0 6px">Said they’re <b>${esc(s.self_level)}</b>${s.chosen_track?' · chose '+trackName(s.chosen_track).toLowerCase():''}${s.l1?' · L1 '+s.l1.toUpperCase():''}</div>`:''}
         ${enr.filter(x=>x.user_id===s.id).map(x=>`<span class="enr" style="${x.status==='trial'?'background:#FDEBDD;color:#C2410C':''}">${esc(LV(levels.find(l=>l.id===x.level_id)))} · ${trackName(x.track)} · ${x.status==='trial'?'Trial':'Active'}${x.status==='trial'?`<button data-activate="${s.id}|${x.level_id}|${x.track}" aria-label="Activate" title="Activate (paid)" style="width:auto;padding:0 8px;border-radius:12px;font-size:11.5px;font-weight:700;color:#16A34A">Activate</button>`:''}<button data-unenrol="${s.id}|${x.level_id}" aria-label="Remove access">×</button></span>`).join('')}
         <div class="addenr"><select data-lvl="${s.id}" aria-label="Level">${levels.map(l=>`<option value="${l.id}">${esc(LV(l))}</option>`).join('')}</select>
           <select data-trk="${s.id}" aria-label="Track"><option value="teacher_led">Teacher-led</option><option value="self_study">Self-study</option></select>
@@ -524,6 +531,19 @@ async function students(){
     t.querySelector('[value=self_study]').disabled=!l.self_study;t.querySelector('[value=teacher_led]').disabled=!l.teacher_led;
     if(t.selectedOptions[0].disabled)t.value=l.teacher_led?'teacher_led':'self_study'};
   main.querySelectorAll('[data-lvl]').forEach(s=>{sync(s.dataset.lvl);s.onchange=()=>sync(s.dataset.lvl)});
+  /* City saves as soon as it's picked: it changes which city's course the student sees, nothing else.
+     (The database rule that lets the teacher write it is 021_admin_assign_city.sql.) */
+  main.querySelectorAll('[data-city]').forEach(sel=>sel.onchange=async()=>{
+    const id=sel.dataset.city,city=sel.value;
+    const {error}=await sb.from('profiles').update({city}).eq('id',id);
+    const m=main.querySelector(`[data-cmsg="${id}"]`);
+    if(error){m.className='saved err';
+      m.textContent=/row-level security|permission denied/i.test(error.message)
+        ?'Not allowed by the database yet: run supabase/021_admin_assign_city.sql in Supabase.'
+        :error.message;
+      return}
+    const row=p.data.find(x=>x.id===id);if(row)row.city=city;
+    m.className='saved';m.textContent='Saved ✓';setTimeout(()=>{if(m.textContent==='Saved ✓')m.textContent=''},2500)});
   main.querySelectorAll('[data-enrol]').forEach(b=>b.onclick=async()=>{const id=b.dataset.enrol;
     const {error}=await sb.from('enrollments').upsert({user_id:id,level_id:+main.querySelector(`[data-lvl="${id}"]`).value,track:main.querySelector(`[data-trk="${id}"]`).value,status:'active'});
     if(error)return document.getElementById('s_err').textContent=error.message;students()});
