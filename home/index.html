@@ -297,10 +297,10 @@ const I={home:'M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6',play:'M4 5h16v14H4zM10 
   clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2',arrow:'M5 12h14M13 6l6 6-6 6',check:'M5 12l5 5 9-10',
   pin:'M12 21s-6.5-5.7-6.5-11.5a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5'};
 const CODES=['A1','A2','B1','B2'];
-/* Cities where Daniel teaches (or will soon). "soon" only changes the label: everyone can pick their city and start online. */
+/* Cities where Daniel teaches. "soon" turns the option off: only cities with soon:false can be picked. */
 const CITIES=[
-  {id:'Madrid',      en:'Madrid',       ru:'Мадрид',       soon:false},
-  {id:'Bilbao',      en:'Bilbao',       ru:'Бильбао',      soon:true},
+  {id:'Madrid',      en:'Madrid',       ru:'Мадрид',       soon:true},
+  {id:'Bilbao',      en:'Bilbao',       ru:'Бильбао',      soon:false},
   {id:'Medellín',    en:'Medellín',     ru:'Медельин',     soon:true},
   {id:'Buenos Aires',en:'Buenos Aires', ru:'Буэнос-Айрес', soon:true},
   {id:'Mexico DF',   en:'Mexico DF',    ru:'Мехико',       soon:true}];
@@ -484,32 +484,22 @@ function chooseLevel(){
 
 /* ---------- 2. Which city interests you? ---------- */
 function chooseCity(){
-  let pick=profile.city||null;
-  const paintNote=()=>{
-    const c=CITIES.find(x=>x.id===pick),el=$('#city-note');
-    if(!c||!c.soon){el.hidden=true;el.textContent='';return}
-    el.hidden=false;
-    el.textContent=T(
-      `${c.en} is coming soon — you can start online now. The course map is Madrid-only for the moment, so for now your lessons are shown as a list.`,
-      `${c.ru} скоро — пока можно заниматься онлайн. Карта курса пока только для Мадрида, поэтому уроки будут показываться списком.`);
-  };
+  let pick=CITIES.some(c=>c.id===profile.city&&!c.soon)?profile.city:null;
   frame(`<section class="step">
     <div class="step-n">${T('Step 2 of 3','Шаг 2 из 3')}</div>
     <h1>${T('Which city interests you?','Какой город тебе интересен?')}</h1>
     <p>${T('Where you live, where you’re going, or just a city you’d like to explore','Где живёшь, куда собираешься или просто город, который хочется посмотреть')}</p>
     <div class="opts" role="radiogroup" aria-label="${T('Your city','Твой город')}">
-      ${CITIES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c.id}" data-city="${esc(c.id)}">
+      ${CITIES.map(c=>`<button type="button" class="opt" role="radio" aria-checked="${pick===c.id}" data-city="${esc(c.id)}"${c.soon?' disabled aria-disabled="true"':''}>
         <span class="code">${icon(I.pin)}</span>
-        <span><b>${esc(EN?c.en:c.ru)}</b><span class="s">${c.soon?T('You can start online now','Пока можно начать онлайн'):T('Available now','Доступно сейчас')}</span></span>
+        <span><b>${esc(EN?c.en:c.ru)}</b><span class="s">${c.soon?T('Not available yet','Пока недоступно'):T('Available now','Доступно сейчас')}</span></span>
         ${c.soon?`<span class="soon">${T('Coming soon','Скоро')}</span>`:''}
       </button>`).join('')}
     </div>
-    <p class="note city-soon" id="city-note" hidden></p>
     <div class="actions"><button class="btn primary" id="next" ${pick?'':'disabled'}>${T('Continue','Дальше')}</button><button class="link" id="back">${T('← Change my level','← Изменить уровень')}</button></div>
     <p class="err" id="err"></p></section>`,{nav:false});
-  document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{pick=b.dataset.city;
-    document.querySelectorAll('[data-city]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false;paintNote()});
-  paintNote();
+  document.querySelectorAll('[data-city]').forEach(b=>b.onclick=()=>{if(b.disabled)return;pick=b.dataset.city;
+    document.querySelectorAll('[data-city]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
   $('#back').onclick=()=>chooseLevel();
   $('#next').onclick=async()=>{$('#next').disabled=true;
     const {error}=await sb.from('profiles').update({city:pick}).eq('id',user.id);
