@@ -163,8 +163,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
  $json${
   "highlight": true,
   "instructions": {
-    "en": "Here are three lines from the dialogue. Find the 6 key phrases: greeting, order, please and thank you. Tap them. The counter stays at the top of the exercise.",
-    "ru": "Вот три реплики из диалога. Найди 6 ключевых фраз: приветствие, заказ, «пожалуйста» и «спасибо». Нажимай на них. Счётчик остаётся наверху."
+    "en": "Here are three lines from the dialogue. Find the 6 key phrases: greeting, order, please and thank you. Tap them. The counter stays visible with the excerpts.",
+    "ru": "Вот три реплики из диалога. Найди 6 ключевых фраз: приветствие, заказ, «пожалуйста» и «спасибо». Нажимай на них. Счётчик остаётся на виду рядом с репликами."
   },
   "lines": [
     {
