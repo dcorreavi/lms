@@ -32,7 +32,7 @@
       "stage": "present",
       "type": "pictures",
       "title": "Los pasteles de Arrese",
-      "minutes": 4,
+      "minutes": 3,
       "_reference": 1,
       "_voice": "Elena",
       "content": {
@@ -88,7 +88,7 @@
       "stage": "present",
       "type": "dialogue",
       "title": "En el mostrador de Arrese",
-      "minutes": 7,
+      "minutes": 6,
       "content": {
         "instructions": {
           "en": "Now listen to Elena's order at Arrese. Iker is behind the counter. Listen once, answer the gist question, then read.",
@@ -162,17 +162,53 @@
             "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-8.mp3"
           }
         ],
-        "notice": {
-          "en": "Find the 7 highlighted phrases: hello, what she orders, please and thank you. Tap them.",
-          "ru": "Найди 7 выделенных фраз: приветствие, что она заказывает, «пожалуйста» и «спасибо». Нажимай на них."
-        },
         "notes": "After the compact vocabulary prep. Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
         "img": "/media/lessons/bilbao-a1-u0-l1/scene.webp"
       }
     },
     {
-      "id": "00000000-0000-4000-8000-0000b0010113",
+      "id": "00000000-0000-4000-8000-0000b0010121",
       "position": 3,
+      "stage": "present",
+      "type": "dialogue",
+      "title": "Las frases de Elena",
+      "minutes": 3,
+      "content": {
+        "highlight": true,
+        "instructions": {
+          "en": "Here are three lines from the dialogue. Find the 6 key phrases: greeting, order, please and thank you. Tap them. The counter stays at the top of the exercise.",
+          "ru": "Вот три реплики из диалога. Найди 6 ключевых фраз: приветствие, заказ, «пожалуйста» и «спасибо». Нажимай на них. Счётчик остаётся наверху."
+        },
+        "lines": [
+          {
+            "who": "Iker",
+            "es": "¡[Hola], buenos días!",
+            "en": "Hello, good morning!",
+            "ru": "Здравствуйте, доброе утро!"
+          },
+          {
+            "who": "Elena",
+            "es": "[Un bollo de mantequilla], [por favor]. Y [una carolina], [por favor].",
+            "en": "A butter bun, please. And a carolina, please.",
+            "ru": "Булочку с маслом, пожалуйста. И каролину, пожалуйста."
+          },
+          {
+            "who": "Elena",
+            "es": "No, nada más. [Gracias].",
+            "en": "No, nothing else. Thank you.",
+            "ru": "Нет, больше ничего. Спасибо."
+          }
+        ],
+        "notice": {
+          "en": "Find the 6 highlighted phrases.",
+          "ru": "Найди 6 выделенных фраз."
+        },
+        "notes": "Separate noticing exercise: only 3 excerpts, so the counter is visible without scrolling. Do not put this highlight task back into the full dialogue. Ask students to say what each phrase does (greet, order, be polite, thank)."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000b0010113",
+      "position": 4,
       "stage": "present",
       "type": "explain",
       "title": "La regla: un / una",
@@ -202,11 +238,11 @@
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010114",
-      "position": 4,
+      "position": 5,
       "stage": "present",
       "type": "explain",
       "title": "Sound check: h, ll, ñ y r",
-      "minutes": 4,
+      "minutes": 3,
       "content": {
         "body": {
           "en": "Tap each word and listen. Each pair differs by one sound. The h is silent: hola sounds like ola. In Spain ll sounds like the y in yes, so bollo is not bolo. ñ is like the ny in canyon: una is not uña. One r between vowels is a quick tap (pero, carolina, por favor); rr is a roll (perro).\n\nRussian speakers: keep the unstressed o round, BO-llo, not «бала». English speakers: the h is silent, and tap the r like the tt in American 'butter'.",
@@ -270,16 +306,17 @@
             "audio": "/media/lessons/bilbao-a1-u0-l1/sound-perro.mp3"
           }
         ],
-        "notes": "Play each pair; ask which word they heard. Drill bollo de mantequilla slowly (BO-yo de man-te-KI-ya). Then carolina and por favor with a tapped r. Move straight into practice."
+        "notes": "Play each pair; ask which word they heard. Drill bollo de mantequilla slowly (BO-yo de man-te-KI-ya). Then carolina and por favor with a tapped r. Move straight into practice.",
+        "pairs": true
       }
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010115",
-      "position": 5,
+      "position": 6,
       "stage": "practice",
       "type": "choice",
       "title": "¿Qué dices?",
-      "minutes": 4,
+      "minutes": 3,
       "content": {
         "instructions": {
           "en": "Choose the best option for each situation.",
@@ -342,7 +379,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010116",
-      "position": 6,
+      "position": 7,
       "stage": "practice",
       "type": "gap",
       "title": "Completa el pedido",
@@ -379,15 +416,15 @@
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010117",
-      "position": 7,
+      "position": 8,
       "stage": "practice",
       "type": "match",
-      "title": "¿Qué significa?",
+      "title": "¿Qué significa? (1)",
       "minutes": 3,
       "content": {
         "instructions": {
-          "en": "Match each Spanish phrase with its meaning.",
-          "ru": "Соедини испанскую фразу с её значением."
+          "en": "Match the first three phrases with their meaning.",
+          "ru": "Соедини первые три фразы с их значением."
         },
         "pairs": [
           {
@@ -401,7 +438,24 @@
           {
             "left": "Gracias",
             "right": "thank you · спасибо"
-          },
+          }
+        ],
+        "notes": "Fast round. Then cover the right column and ask for each phrase from memory."
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000b0010122",
+      "position": 9,
+      "stage": "practice",
+      "type": "match",
+      "title": "¿Qué significa? (2)",
+      "minutes": 3,
+      "content": {
+        "instructions": {
+          "en": "Match the next three phrases with their meaning.",
+          "ru": "Соедини следующие три фразы с их значением."
+        },
+        "pairs": [
           {
             "left": "¿Algo más?",
             "right": "anything else? · что-нибудь ещё?"
@@ -415,16 +469,16 @@
             "right": "bye (Basque) · пока (по-баскски)"
           }
         ],
-        "notes": "Fast round. Then cover the right column and ask for each phrase from memory."
+        "notes": "Second 3-pair set. Keep it short; mobile users should not have to scan six pairs."
       }
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010118",
-      "position": 8,
+      "position": 10,
       "stage": "rehearse",
       "type": "say",
       "title": "Say it: en Arrese",
-      "minutes": 8,
+      "minutes": 7,
       "content": {
         "instructions": {
           "en": "You are Elena at Arrese. Listen to Iker, then tap the microphone and say your lines out loud. Keep the h silent and say bollo like BO-yo.",
@@ -494,11 +548,11 @@
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010119",
-      "position": 9,
+      "position": 11,
       "stage": "produce",
       "type": "speak",
       "title": "Your turn: en Arrese",
-      "minutes": 6,
+      "minutes": 5,
       "content": {
         "prompt": "Estás en Arrese, en la Gran Vía de Bilbao. Saluda, pide un bollo de mantequilla y una cosa más (una carolina, una palmera o un pastel de arroz), di gracias y despídete.",
         "tips": {
@@ -517,7 +571,7 @@
     },
     {
       "id": "00000000-0000-4000-8000-0000b0010120",
-      "position": 10,
+      "position": 12,
       "stage": "produce",
       "type": "roleplay",
       "title": "En Arrese",

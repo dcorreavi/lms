@@ -1,6 +1,6 @@
 # Bilbao · A1 · Unit 0 · Lesson 1 — Un bollo, por favor
 
-**Course:** Bilbao (see `curriculum/bilbao-a1-a2.md`, code `a1-u0-l1`) · **Level:** A1 (first lesson) · **Time:** 50 min live; 37 min self-study (no Produce)
+**Course:** Bilbao (see `curriculum/bilbao-a1-a2.md`, code `a1-u0-l1`) · **Level:** A1 (first lesson) · **Time:** 50 min live; 38 min self-study (no Produce)
 **Goal:** At Arrese on Gran Vía, greet the shop assistant, order a bollo de mantequilla and a carolina with un/una and por favor, then say thank you and goodbye.
 **Mission:** Elena goes to Arrese to buy breakfast: a bollo de mantequilla, and a carolina for her colleague.
 **Entry point:** a compact vocabulary prep (four small noun cards), then the dialogue. The vocabulary is essential for the order, so it comes first — but it is a short noun-matching step, not a story montage.
@@ -28,25 +28,26 @@ Checked 8 December 2026: [Turismo Euskadi](https://www.euskadi.eus/en/restaurant
 
 | Min | Stage | What happens |
 |---|---|---|
-| 0–4 | Present: vocabulary | Four small pastry cards: tap, listen to the name, repeat. Then check yourself: hear the name, tap the pastry. This prepares the nouns for the order. |
-| 4–11 | Present: dialogue | Entry point for the exchange. Play once, gist question. Read in roles (student = Elena, you = Iker). Notice the 7 chunks. |
-| 11–15 | Present: rule | un / una table; two oral checks; the Basque note. |
-| 15–19 | Present: sound check | hola/ola, bollo/bolo, una/uña, pero/perro. |
-| 19–29 | Practice | Choice (5), gap (5), match (6). |
-| 29–37 | Say it | Elena's four lines: listen, repeat, then from memory. |
-| 37–43 | Produce: speak | At Arrese: greet, order two things, thank, goodbye. |
-| 43–50 | Produce: roleplay | Iker asks ¿Normal o mini? and ¿Algo más?; run it twice with different pastries. |
+| 0–3 | Present: vocabulary | Four small pastry cards: tap, listen to the name, repeat. Then check yourself: hear the name, tap the pastry. |
+| 3–9 | Present: dialogue | Play once, gist question. Read in roles (student = Elena, you = Iker). No inline notice task here. |
+| 9–12 | Present: highlight | Separate 3-line excerpt exercise: find the 6 key phrases. The counter sits below the three excerpts, still visible without scrolling. |
+| 12–16 | Present: rule | un / una table; two oral checks; the Basque note. |
+| 16–19 | Present: sound check | Side-by-side pairs: hola/ola, bollo/bolo, una/uña, pero/perro. |
+| 19–29 | Practice | Choice (5), gap (5), two 3-pair matches. |
+| 29–36 | Say it | Elena's four lines: listen, repeat, then from memory. |
+| 36–41 | Produce: speak | At Arrese: greet, order two things, thank, goodbye. |
+| 41–50 | Produce: roleplay | Iker asks ¿Normal o mini? and ¿Algo más?; run it twice with different pastries. |
 
 ## Answer keys
 
-**Gist:** A butter bun and a carolina.
+**Gist:** A butter bun and a carolina. **Highlight:** Hola · Un bollo de mantequilla · por favor · una carolina · por favor · Gracias.
 **Choice:** 1 Un bollo de mantequilla, por favor · 2 Una carolina, por favor · 3 ¡Hola, buenos días! · 4 No, nada más. Gracias · 5 un pastel de arroz.
 **Gap:** Hola · Un · una · favor · Gracias.
-**Match:** Hola = hello; Por favor = please; Gracias = thank you; ¿Algo más? = anything else?; Nada más = nothing else; ¡Agur! = bye (Basque).
+**Match 1:** Hola = hello; Por favor = please; Gracias = thank you. **Match 2:** ¿Algo más? = anything else?; Nada más = nothing else; ¡Agur! = bye (Basque).
 
 ## Files
 
-- `lesson.json`: the source for all ten activities.
+- `lesson.json`: the source for all twelve activities.
 - `preview.html`: the full lesson in the real player, served from the repo root (`/lesson-src/bilbao-a1-u0-l1/preview.html`). Add `?as=self_study` for the self-study flow and `?lang=ru` for Russian.
 - `preview-standalone.html`: the same with the media built in, so it opens with a double click. It's not committed (too big); rebuild it with `python3 build_preview.py`.
 - `gen_sound.py`: makes the sound-check audio. Pictures and dialogue audio come from the present-activities skill's `make_media.py`.

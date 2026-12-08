@@ -1,5 +1,5 @@
 -- Bilbao · A1 · Unit 0 · Lesson 1 — Un bollo, por favor / A bun, please
--- Creates the Bilbao A1 Unit 0 ("Hola, Bilbao"), the lesson row (not published yet) and the 10 activities.
+-- Creates the Bilbao A1 Unit 0 ("Hola, Bilbao"), the lesson row (not published yet) and the 12 activities.
 -- Run after 008_present_activity_types.sql, 010_speaking_practice.sql and 019_units_city.sql
 -- (the city split: Bilbao units only show to students who picked Bilbao). Don't run it before 019.
 -- Safe to run again: it updates this unit, lesson and activities to this version.
@@ -36,7 +36,7 @@ on conflict (id) do update set
 -- ---------- Activities ----------
 insert into public.activities (id, lesson_id, position, stage, type, title, minutes, content) values
 ('00000000-0000-4000-8000-0000b0010111', '00000000-0000-4000-8000-00000b001011', 1, 'present', 'pictures',
- 'Los pasteles de Arrese', 4,
+ 'Los pasteles de Arrese', 3,
  $json${
   "instructions": {
     "en": "Elena is going to order breakfast at Arrese. First, learn the four pastries: tap each picture, listen to its name and repeat. Then check yourself: listen to the name and tap the pastry. After that, listen to her order.",
@@ -83,7 +83,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
   "notes": "Vocabulary prep before the dialogue. Use the four small noun cards: picture + name + audio. Students match the picture to the name, repeat, then go straight into the dialogue. Do not turn this into a story montage. Russian speakers: булочка is feminine in Russian, but bollo is masculine. Real Arrese products: bollo de mantequilla, carolina, pastel de arroz, palmera, trufas. No croissants.",
   "compact": true
 }$json$::jsonb),('00000000-0000-4000-8000-0000b0010112', '00000000-0000-4000-8000-00000b001011', 2, 'present', 'dialogue',
- 'En el mostrador de Arrese', 7,
+ 'En el mostrador de Arrese', 6,
  $json${
   "instructions": {
     "en": "Now listen to Elena's order at Arrese. Iker is behind the counter. Listen once, answer the gist question, then read.",
@@ -156,13 +156,42 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "audio": "/media/lessons/bilbao-a1-u0-l1/dlg-8.mp3"
     }
   ],
-  "notice": {
-    "en": "Find the 7 highlighted phrases: hello, what she orders, please and thank you. Tap them.",
-    "ru": "Найди 7 выделенных фраз: приветствие, что она заказывает, «пожалуйста» и «спасибо». Нажимай на них."
-  },
   "notes": "After the compact vocabulary prep. Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
   "img": "/media/lessons/bilbao-a1-u0-l1/scene.webp"
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010113', '00000000-0000-4000-8000-00000b001011', 3, 'present', 'explain',
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010121', '00000000-0000-4000-8000-00000b001011', 3, 'present', 'dialogue',
+ 'Las frases de Elena', 3,
+ $json${
+  "highlight": true,
+  "instructions": {
+    "en": "Here are three lines from the dialogue. Find the 6 key phrases: greeting, order, please and thank you. Tap them. The counter stays at the top of the exercise.",
+    "ru": "Вот три реплики из диалога. Найди 6 ключевых фраз: приветствие, заказ, «пожалуйста» и «спасибо». Нажимай на них. Счётчик остаётся наверху."
+  },
+  "lines": [
+    {
+      "who": "Iker",
+      "es": "¡[Hola], buenos días!",
+      "en": "Hello, good morning!",
+      "ru": "Здравствуйте, доброе утро!"
+    },
+    {
+      "who": "Elena",
+      "es": "[Un bollo de mantequilla], [por favor]. Y [una carolina], [por favor].",
+      "en": "A butter bun, please. And a carolina, please.",
+      "ru": "Булочку с маслом, пожалуйста. И каролину, пожалуйста."
+    },
+    {
+      "who": "Elena",
+      "es": "No, nada más. [Gracias].",
+      "en": "No, nothing else. Thank you.",
+      "ru": "Нет, больше ничего. Спасибо."
+    }
+  ],
+  "notice": {
+    "en": "Find the 6 highlighted phrases.",
+    "ru": "Найди 6 выделенных фраз."
+  },
+  "notes": "Separate noticing exercise: only 3 excerpts, so the counter is visible without scrolling. Do not put this highlight task back into the full dialogue. Ask students to say what each phrase does (greet, order, be polite, thank)."
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010113', '00000000-0000-4000-8000-00000b001011', 4, 'present', 'explain',
  'La regla: un / una', 4,
  $json${
   "body": {
@@ -185,8 +214,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "ru": "Бильбао: здесь в испанскую речь часто вплетают баскский. Kaixo — привет, agur — пока, eskerrik asko — спасибо. Если Икер говорит ¡Agur!, можно ответить ¡Agur! или ¡Adiós!"
   },
   "notes": "Show the table; two quick oral checks (¿un o una palmera? ¿un o una pastel?). No quiz here: the exercises come next. Russian speakers: watch for gender carried over from Russian (una bollo because булочка is feminine)."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010114', '00000000-0000-4000-8000-00000b001011', 4, 'present', 'explain',
- 'Sound check: h, ll, ñ y r', 4,
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010114', '00000000-0000-4000-8000-00000b001011', 5, 'present', 'explain',
+ 'Sound check: h, ll, ñ y r', 3,
  $json${
   "body": {
     "en": "Tap each word and listen. Each pair differs by one sound. The h is silent: hola sounds like ola. In Spain ll sounds like the y in yes, so bollo is not bolo. ñ is like the ny in canyon: una is not uña. One r between vowels is a quick tap (pero, carolina, por favor); rr is a roll (perro).\n\nRussian speakers: keep the unstressed o round, BO-llo, not «бала». English speakers: the h is silent, and tap the r like the tt in American 'butter'.",
@@ -250,9 +279,10 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "audio": "/media/lessons/bilbao-a1-u0-l1/sound-perro.mp3"
     }
   ],
-  "notes": "Play each pair; ask which word they heard. Drill bollo de mantequilla slowly (BO-yo de man-te-KI-ya). Then carolina and por favor with a tapped r. Move straight into practice."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010115', '00000000-0000-4000-8000-00000b001011', 5, 'practice', 'choice',
- '¿Qué dices?', 4,
+  "notes": "Play each pair; ask which word they heard. Drill bollo de mantequilla slowly (BO-yo de man-te-KI-ya). Then carolina and por favor with a tapped r. Move straight into practice.",
+  "pairs": true
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010115', '00000000-0000-4000-8000-00000b001011', 6, 'practice', 'choice',
+ '¿Qué dices?', 3,
  $json${
   "instructions": {
     "en": "Choose the best option for each situation.",
@@ -311,7 +341,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "If they miss 1, 2 or 5, go back to the UN | UNA columns. Question 4 recycles ¿Algo más? from the dialogue."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010116', '00000000-0000-4000-8000-00000b001011', 6, 'practice', 'gap',
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010116', '00000000-0000-4000-8000-00000b001011', 7, 'practice', 'gap',
  'Completa el pedido', 3,
  $json${
   "instructions": {
@@ -341,12 +371,12 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Do the first one together. If they write una bollo, ask: what's the last letter of bollo?"
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010117', '00000000-0000-4000-8000-00000b001011', 7, 'practice', 'match',
- '¿Qué significa?', 3,
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010117', '00000000-0000-4000-8000-00000b001011', 8, 'practice', 'match',
+ '¿Qué significa? (1)', 3,
  $json${
   "instructions": {
-    "en": "Match each Spanish phrase with its meaning.",
-    "ru": "Соедини испанскую фразу с её значением."
+    "en": "Match the first three phrases with their meaning.",
+    "ru": "Соедини первые три фразы с их значением."
   },
   "pairs": [
     {
@@ -360,7 +390,17 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     {
       "left": "Gracias",
       "right": "thank you · спасибо"
-    },
+    }
+  ],
+  "notes": "Fast round. Then cover the right column and ask for each phrase from memory."
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010122', '00000000-0000-4000-8000-00000b001011', 9, 'practice', 'match',
+ '¿Qué significa? (2)', 3,
+ $json${
+  "instructions": {
+    "en": "Match the next three phrases with their meaning.",
+    "ru": "Соедини следующие три фразы с их значением."
+  },
+  "pairs": [
     {
       "left": "¿Algo más?",
       "right": "anything else? · что-нибудь ещё?"
@@ -374,9 +414,9 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
       "right": "bye (Basque) · пока (по-баскски)"
     }
   ],
-  "notes": "Fast round. Then cover the right column and ask for each phrase from memory."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010118', '00000000-0000-4000-8000-00000b001011', 8, 'rehearse', 'say',
- 'Say it: en Arrese', 8,
+  "notes": "Second 3-pair set. Keep it short; mobile users should not have to scan six pairs."
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010118', '00000000-0000-4000-8000-00000b001011', 10, 'rehearse', 'say',
+ 'Say it: en Arrese', 7,
  $json${
   "instructions": {
     "en": "You are Elena at Arrese. Listen to Iker, then tap the microphone and say your lines out loud. Keep the h silent and say bollo like BO-yo.",
@@ -442,8 +482,8 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     }
   ],
   "notes": "Teacher-led: the student's four lines are the drill. Listen and repeat, then cover and say from memory. Watch un/una: un bollo, una carolina. Tapped r in carolina and por favor."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010119', '00000000-0000-4000-8000-00000b001011', 9, 'produce', 'speak',
- 'Your turn: en Arrese', 6,
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010119', '00000000-0000-4000-8000-00000b001011', 11, 'produce', 'speak',
+ 'Your turn: en Arrese', 5,
  $json${
   "prompt": "Estás en Arrese, en la Gran Vía de Bilbao. Saluda, pide un bollo de mantequilla y una cosa más (una carolina, una palmera o un pastel de arroz), di gracias y despídete.",
   "tips": {
@@ -458,7 +498,7 @@ insert into public.activities (id, lesson_id, position, stage, type, title, minu
     "¡Adiós! / ¡Agur!"
   ],
   "notes": "Live: play Iker. Add one follow-up the student has already heard: ¿Normal o mini? Keep it warm, not an exam."
-}$json$::jsonb),('00000000-0000-4000-8000-0000b0010120', '00000000-0000-4000-8000-00000b001011', 10, 'produce', 'roleplay',
+}$json$::jsonb),('00000000-0000-4000-8000-0000b0010120', '00000000-0000-4000-8000-00000b001011', 12, 'produce', 'roleplay',
  'En Arrese', 7,
  $json${
   "situation": {
