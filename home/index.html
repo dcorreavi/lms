@@ -761,7 +761,13 @@ async function courseMap(enr){
   const [u,s]=await Promise.all([
     sb.from('units').select('*').eq('level_id',enr.level_id).order('position'),
     sb.from('lessons').select('id,unit_id,position,title_en,title_ru,goal_en,goal_ru,is_free,published').eq('published',true).order('position')]);
-  const units=u.data||[],unitIds=new Set(units.map(x=>x.id));
+  /* The city split (019_units_city.sql): units with no city are the Madrid course. A student who picked another city
+     sees that city's units once it has a published lesson at this level; until then, the Madrid course as before. */
+  const allUnits=u.data||[],pubUnit=new Set((s.data||[]).map(x=>x.unit_id));
+  const isMadrid=x=>!x.city||x.city==='Madrid';
+  const cityUnits=profile.city&&profile.city!=='Madrid'?allUnits.filter(x=>x.city===profile.city):[];
+  const units=cityUnits.some(x=>pubUnit.has(x.id))?cityUnits:allUnits.filter(isMadrid);
+  const unitIds=new Set(units.map(x=>x.id));
   const lessons=(s.data||[]).filter(x=>unitIds.has(x.unit_id));
   const open=l=>!trial||(selfStudy&&l.is_free);
   /* Progress: how many activities of each lesson the student has finished, and roughly how long each lesson takes. */
