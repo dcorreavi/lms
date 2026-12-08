@@ -274,8 +274,8 @@ a.les:hover{border-color:#B9C4EE}
 <script>
 'use strict';
 /* The student's home. What it shows depends on where the student is:
-   1. New student → "Where are you with Spanish?" (A1–B2, written as "I can…" sentences), then their city.
-   2. Every level → choose: teacher-led or self-study.
+   1. New student → "Where are you with Spanish?" (A1–B2, written as "I can…" sentences), then their city, then their first language.
+   2. Every student starts on the self-study track (the format step is gone).
    3. Self-study trial → the course map with the first lesson free; the rest unlocks after paying.
    4. Paid → the full course map of their level.
    Prices live on their own view (?view=pricing), reached from the top bar, the course map and the end of a lesson.
@@ -362,8 +362,6 @@ document.title=T('Español Simple · Student area','Español Simple · Каби�
     loadBookings()]);
   profile=p.data||{};enrolls=e.data||[];levels=l.data||[];purchases=b.data||[];
   sb.from('profiles').update({last_seen_at:new Date().toISOString(),lang:EN?'en':'ru'}).eq('id',user.id).then(()=>{});
-  /* A track picked on the landing page ("Two ways to learn") is remembered by the sign-up page. */
-  try{const t=localStorage.getItem('lms-track');if(t&&!profile.chosen_track)profile.intent=t}catch(_){}
   const paid=new URLSearchParams(location.search).get('paid');
   if(paid)await afterPayment(paid);
   route();
@@ -402,7 +400,7 @@ function route(){
   if(trial&&trial.track==='self_study')return courseMap(trial);
   if(trial&&trial.track==='teacher_led')return teacherLed(trial);
   if(profile.self_level&&!profile.city)return chooseCity();
-  if(profile.self_level&&!profile.chosen_track)return chooseTrack();
+  if(profile.self_level)return chooseL1();
   return chooseLevel();
 }
 
@@ -432,7 +430,7 @@ function frame(inner,{nav=true}={}){
             <button type="button" id="profbtn" aria-haspopup="menu" aria-expanded="false" aria-controls="profmenu" aria-label="${T('Your profile','Твой профиль')}"><span class="av">${pic?`<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">`:esc(initials)}</span>${icon(I.down)}</button>
             <div class="menu" id="profmenu" role="menu" hidden>
               <div class="who"><b>${esc(full||mail)}</b>${full?`<span>${esc(mail)}</span>`:''}</div>
-              ${onTrial?`<button type="button" role="menuitem" id="m-restart">${icon(I.swap)}${T('Change level or way of learning','Изменить уровень или способ обучения')}</button>`:''}
+              ${onTrial?`<button type="button" role="menuitem" id="m-restart">${icon(I.swap)}${T('Change level, city or language','Изменить уровень, город или язык')}</button>`:''}
               ${profile.is_admin?`<a role="menuitem" href="../admin/">${icon(I.pen)}${T('Course editor','Редактор курса')}</a>`:''}
               <button type="button" role="menuitem" id="out">${icon(I.out)}${T('Log out','Выйти')}</button>
             </div>
@@ -517,43 +515,35 @@ function chooseCity(){
     const {error}=await sb.from('profiles').update({city:pick}).eq('id',user.id);
     if(error){$('#err').textContent=error.message;$('#next').disabled=false;return}
     profile.city=pick;goal('lms_city_selected',{city:pick});
-    chooseTrack()};
+    chooseL1()};
 }
 
-/* ---------- 3. How do you want to learn? (every level, no prices here on purpose) ---------- */
-function chooseTrack(){
-  let pick=profile.chosen_track||profile.intent||null;
-  const stage=(live)=>`<div class="stages"><span class="st ${live?'':'alone'}">${T('Explain','Объяснение')}</span><span class="st ${live?'':'alone'}">${T('Practise','Практика')}</span><span class="st">${T('Speak','Разговор')}</span></div>`;
-  frame(`<section class="step" style="max-width:860px">
+/* ---------- 3. Choose your first language (it sets the platform language) ---------- */
+function chooseL1(){
+  let pick=profile.l1||(EN?'en':'ru');
+  const LANGS=[['en','English','EN'],['ru','Русский','RU']];
+  frame(`<section class="step">
     <div class="step-n">${T('Step 3 of 3','Шаг 3 из 3')}</div>
-    <h1>${T('How would you like to learn?','Как тебе удобнее учиться?')}</h1>
-    <p>${T(`Level ${esc(profile.self_level)} · ${esc(cityName(profile.city))}. Both ways follow the same lessons; the difference is what you do with Daniel.`,`Уровень ${esc(profile.self_level)} · ${esc(cityName(profile.city))}. Уроки одни и те же — разница в том, что ты делаешь вместе с Даниэлем.`)}</p>
-    <div class="tracks" role="radiogroup">
-      <button type="button" class="track" role="radio" aria-checked="${pick==='teacher_led'}" data-track="teacher_led">
-        <h2>${T('Live lessons with Daniel','Живые уроки с Даниэлем')}</h2>
-        <p>${T('Every lesson happens on a 50-minute video call: Daniel explains, you practise together, then you speak.','Каждый урок — 50 минут по видеосвязи: Даниэль объясняет, вы вместе практикуетесь, потом ты говоришь.')}</p>
-        ${stage(true)}
-        <ul><li>${T('2–3 lessons a week at fixed times','2–3 урока в неделю в удобное время')}</li><li>${T('Best if you want structure and someone to keep you on track','Если нужна структура и поддержка преподавателя')}</li><li>${((P.group||[]).length?T('One-to-one or in a mini-group','Индивидуально или в мини-группе'):T('One-to-one with Daniel','Индивидуально с Даниэлем'))}</li></ul>
-      </button>
-      <button type="button" class="track" role="radio" aria-checked="${pick==='self_study'}" data-track="self_study">
-        <span class="tag">${T('First lesson free','Первый урок бесплатно')}</span>
-        <h2>${T('On your own + speaking with Daniel','Сам(а) + разговор с Даниэлем')}</h2>
-        <p>${T('Do the explanations and exercises at your own pace, then book short 25-minute speaking sessions with Daniel whenever you’re ready.','Изучай объяснения и делай упражнения в своём темпе, а потом записывайся на короткие 25-минутные разговорные сессии с Даниэлем, когда будешь готов(а).')}</p>
-        ${stage(false)}
-        <ul><li>${T('Study whenever it suits you','Занимайся, когда удобно')}</li><li>${T('Speaking sessions as often as you like','Разговорные сессии — сколько захочешь')}</li><li>${T('Best for busy or changing schedules','Если график плотный или меняется')}</li></ul>
-      </button>
+    <h1>${T('Choose your first language','Выбери свой родной язык')}</h1>
+    <p>${T('We’ll use it for the platform and show only the tips for speakers of your language.','На нём будет интерфейс, и мы покажем только подсказки для носителей твоего языка.')}</p>
+    <div class="opts" role="radiogroup" aria-label="${T('Your first language','Твой родной язык')}">
+      ${LANGS.map(([id,name,code])=>`<button type="button" class="opt" role="radio" aria-checked="${pick===id}" data-l1="${id}">
+        <span class="code">${code}</span>
+        <span><b>${name}</b><span class="s">${id==='en'?T('Platform and tips in English','Интерфейс и подсказки на английском'):T('Platform and tips in Russian','Интерфейс и подсказки на русском')}</span></span>
+      </button>`).join('')}
     </div>
     <div class="actions"><button class="btn primary" id="next" ${pick?'':'disabled'}>${T('Continue','Дальше')}</button><button class="link" id="back">${T('← Change my city','← Изменить город')}</button></div>
     <p class="err" id="err"></p></section>`,{nav:false});
-  document.querySelectorAll('[data-track]').forEach(b=>b.onclick=()=>{pick=b.dataset.track;
-    document.querySelectorAll('[data-track]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
+  document.querySelectorAll('[data-l1]').forEach(b=>b.onclick=()=>{pick=b.dataset.l1;
+    document.querySelectorAll('[data-l1]').forEach(x=>x.setAttribute('aria-checked',x===b));$('#next').disabled=false});
   $('#back').onclick=()=>chooseCity();
   $('#next').onclick=async()=>{$('#next').disabled=true;
-    const {error}=await sb.from('profiles').update({chosen_track:pick}).eq('id',user.id);
+    const {error}=await sb.from('profiles').update({l1:pick,chosen_track:'self_study'}).eq('id',user.id);
     if(error){$('#err').textContent=error.message;$('#next').disabled=false;return}
-    profile.chosen_track=pick;try{localStorage.removeItem('lms-track')}catch(_){}
-    goal('lms_track_selected',{track:pick,level:profile.self_level});
-    if(await startTrial(profile.self_level,pick))route();else $('#next').disabled=false};
+    profile.l1=pick;profile.chosen_track='self_study';
+    try{localStorage.setItem('lang',pick);localStorage.removeItem('lms-track')}catch(_){}
+    goal('lms_l1_selected',{l1:pick,level:profile.self_level});
+    if(await startTrial(profile.self_level,'self_study'))location.reload();else $('#next').disabled=false};
 }
 /* A trial is the student's own choice of level + track. Only one at a time; Daniel turns it "active" after payment. */
 async function startTrial(code,track){
@@ -570,10 +560,10 @@ function ask(msg,yes,no){return new Promise(res=>{const d=document.createElement
   const done=v=>{d.close();d.remove();res(v)};d.querySelector('[data-yes]').onclick=()=>done(true);d.querySelector('[data-no]').onclick=()=>done(false);
   d.addEventListener('cancel',e=>{e.preventDefault();done(false)});document.body.appendChild(d);d.showModal();d.querySelector('[data-yes]').focus()})}
 async function restart(){
-  if(!await ask(T('Start again and pick your level, city and way of learning?','Начать заново и выбрать уровень, город и способ обучения?'),T('Yes, start again','Да, начать заново'),T('Cancel','Отмена')))return;
+  if(!await ask(T('Start again and pick your level, city and first language?','Начать заново и выбрать уровень, город и родной язык?'),T('Yes, start again','Да, начать заново'),T('Cancel','Отмена')))return;
   await sb.from('enrollments').delete().eq('user_id',user.id).eq('status','trial');
-  await sb.from('profiles').update({self_level:null,chosen_track:null,city:null}).eq('id',user.id);
-  enrolls=enrolls.filter(x=>x.status!=='trial');profile.self_level=null;profile.chosen_track=null;profile.city=null;chooseLevel();
+  await sb.from('profiles').update({self_level:null,chosen_track:null,city:null,l1:null}).eq('id',user.id);
+  enrolls=enrolls.filter(x=>x.status!=='trial');profile.self_level=null;profile.chosen_track=null;profile.city=null;profile.l1=null;chooseLevel();
 }
 
 /* ---------- Level header: which level the student is on, how they learn, and how far they are ---------- */

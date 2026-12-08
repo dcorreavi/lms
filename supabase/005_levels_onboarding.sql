@@ -80,4 +80,6 @@ alter table public.profiles add column if not exists chosen_track public.study_t
 alter table public.profiles add column if not exists onboarded_at timestamptz;
 alter table public.profiles add column if not exists city text
   check (city is null or city in ('Madrid', 'Bilbao', 'Medellín', 'Buenos Aires', 'Mexico DF'));
-grant update (self_level, chosen_track, onboarded_at, city) on public.profiles to authenticated;
+alter table public.profiles add column if not exists l1 text
+  check (l1 is null or l1 in ('en', 'ru'));
+grant update (self_level, chosen_track, onboarded_at, city, l1) on public.profiles to authenticated;

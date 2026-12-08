@@ -179,6 +179,18 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const L=(o,k)=>o[k+(EN?'_en':'_ru')]||o[k+'_en']||'';
 const B=o=>!o?'':(typeof o==='string'?o:(o[EN?'en':'ru']||o.en||o.ru||''));      // bilingual {en,ru}
 const para=t=>esc(t).split(/\n{2,}/).map(p=>`<p>${p.replace(/\n/g,'<br>')}</p>`).join('');
+/* Explanations add a note for English speakers and one for Russian speakers.
+   Show only the note for the student's first language (l1), in the body's language. */
+const keepL1=text=>{
+  if(!text)return text;
+  const drop=EN
+    ?(l1==='en'?/^\s*Russian\s+speakers\b/i:/^\s*English\s+speakers\b/i)
+    :(l1==='en'?/^\s*Русскоговорящ/i:/^\s*Англоговорящ/i);
+  return text.split(/\n{2,}/).map(p=>{
+    const parts=p.match(/[^.!?;]+[.!?;]?/g)||[p];
+    return parts.map(s=>s.trim()).filter(s=>s&&!drop.test(s)).join(' ');
+  }).filter(Boolean).join('\n\n');
+};
 const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
 const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -194,7 +206,7 @@ const Q=new URLSearchParams(location.search);
 /* embed=1: the preview inside Daniel's editor. Everything is shown at once, nothing is saved,
    and unsaved edits arrive from the editor as messages so the preview updates while he types. */
 const EMBED=Q.get('embed')==='1';
-let me=null,isAdmin=false,track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0,spLeft=0;
+let me=null,isAdmin=false,l1='',track='self_study',lesson=null,acts=[],done=new Map(),trial=false,flow=[],shown=0,spLeft=0;
 if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add('embed')}
 
 (async()=>{
@@ -202,8 +214,8 @@ if(EMBED){document.querySelector('.top').hidden=true;document.body.classList.add
   const {data}=await sb.auth.getSession();
   if(!data.session)return location.replace('../');
   me=data.session.user;
-  const [p,l]=await Promise.all([sb.from('profiles').select('is_admin').eq('id',me.id).single(),sb.from('lessons').select('*, units(level_id, position, title_en, title_ru)').eq('id',id).maybeSingle()]);
-  isAdmin=!!(p.data&&p.data.is_admin);lesson=l.data;
+  const [p,l]=await Promise.all([sb.from('profiles').select('is_admin,l1').eq('id',me.id).single(),sb.from('lessons').select('*, units(level_id, position, title_en, title_ru)').eq('id',id).maybeSingle()]);
+  isAdmin=!!(p.data&&p.data.is_admin);l1=(p.data&&p.data.l1)||(EN?'en':'ru');lesson=l.data;
   if(!lesson)return lockedView(T('This lesson isn’t available.','Этот урок недоступен.'),T('It may not be published yet, or it belongs to another level.','Возможно, он ещё не опубликован или относится к другому уровню.'));
   document.title=L(lesson,'title')+' · Español Simple';
   const {data:enr}=await sb.from('enrollments').select('*').eq('user_id',me.id).eq('level_id',lesson.units.level_id).maybeSingle();
@@ -301,9 +313,9 @@ function body(a){
   if(a.type==='explain'){const rows=(c.table||[]).map(r=>String(r).split('|').map(x=>x.trim()));
     const ex=(c.examples||[]).map((x,i)=>{const es=typeof x==='string'?x:x.es,tr=typeof x==='string'?'':(EN?x.en:(x.ru||x.en)),audio=typeof x==='string'?'':x.audio,note=typeof x==='string'?'':x.note;
       return `<div class="ex-item">${audio?`<button class="mini" data-ex="${i}" aria-label="${T('Listen','Послушать')}">${spk}</button>`:''}<b lang="es">${hl(es)}</b>${tr?`<span>${esc(tr)}</span>`:''}${note?`<em class="ex-note">${esc(note)}</em>`:''}</div>`}).join('');
-    return `<div class="body">${para(B(c.body))}</div>${ex?`<div class="ex">${ex}</div>`:''}
+    return `<div class="body">${para(keepL1(B(c.body)))}</div>${ex?`<div class="ex">${ex}</div>`:''}
       ${rows.length?`<table class="tbl" lang="es"><thead><tr>${rows[0].map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.slice(1).map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`:''}
-      ${B(c.table_note)?`<p class="tnote">${esc(B(c.table_note))}</p>`:''}
+      ${B(c.table_note)?`<p class="tnote">${esc(keepL1(B(c.table_note)))}</p>`:''}
       <div class="row"><button class="btn line" data-gotit>${T('Got it','Понятно')} ✓</button></div>${notesHTML(c)}`}
   if(a.type==='video'){const e=embed(c.url);return `${instr}${e?`<div class="video"><iframe src="${esc(e)}" title="${esc(a.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`:(c.url?`<p><a href="${esc(c.url)}" target="_blank" rel="noopener">${T('Open the video','Открыть видео')}</a></p>`:'')}
       <div class="row"><button class="btn line" data-gotit>${T('Watched it','Посмотрел(а)')} ✓</button></div>`}
