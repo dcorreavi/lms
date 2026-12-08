@@ -198,6 +198,15 @@ const keepL1=text=>{
     return parts.map(s=>s.trim()).filter(s=>s&&!drop.test(s)).join(' ');
   }).filter(Boolean).join('\n\n');
 };
+/* Match pairs often carry the translation as "English · Russian" in one string.
+   Keep only the part for the student's first language. */
+const forL1=text=>{
+  const parts=String(text==null?'':text).split(/\s*·\s*/);
+  if(parts.length<2)return text;
+  const cyr=parts.filter(p=>/[А-Яа-яЁё]/.test(p)),lat=parts.filter(p=>/[A-Za-z]/.test(p)&&!/[А-Яа-яЁё]/.test(p));
+  if(!cyr.length||!lat.length)return text;
+  return l1==='ru'?cyr[0]:lat[0];
+};
 const goal=(name,params)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,params||{});if(window._tmr)window._tmr.push({id:C.vkPixel||'3812030',type:'reachGoal',goal:name})}catch(e){}};
 const wa=text=>`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(text)}`;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -331,7 +340,7 @@ function body(a){
   if(a.type==='gap')return `${instr}${(c.items||[]).map((it,i)=>{let k=0;return `<div class="g" lang="es" data-g="${i}">${esc(it.text).replace(/\[([^\]]+)\]/g,(m,ans)=>`<input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-ans="${esc(ans)}" aria-label="${T('Gap','Пропуск')} ${++k}" style="--w:${Math.max(70,ans.split('/')[0].length*13+28)}px">`)}${it.hint?`<span class="hint">(${esc(it.hint)})</span>`:''}</div>`}).join('')}
       <div class="row"><button class="btn primary" data-check>${T('Check','Проверить')}</button><span class="score" data-score></span></div>`;
   if(a.type==='match'){const pairs=c.pairs||[];return `${instr}<div class="m"><div class="m-col">${pairs.map((p,i)=>`<button class="mi" data-l="${i}" lang="es">${esc(p.left)}</button>`).join('')}</div>
-      <div class="m-col">${shuffle(pairs.map((p,i)=>({p,i}))).map(({p,i})=>`<button class="mi" data-r="${i}">${esc(p.right)}</button>`).join('')}</div></div>
+      <div class="m-col">${shuffle(pairs.map((p,i)=>({p,i}))).map(({p,i})=>`<button class="mi" data-r="${i}">${esc(forL1(p.right))}</button>`).join('')}</div></div>
       <div class="row"><span class="score" data-score></span></div>`}
   return produceBody(a);
 }
