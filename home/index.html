@@ -158,6 +158,30 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 .course-list{margin-top:14px}
 .map-soon{display:flex;align-items:flex-start;gap:12px;margin-top:14px;padding:15px 17px;border:1px solid #E3E5EA;border-radius:14px;background:#fff;color:#555A66;font-size:14px}
 .map-soon svg{flex:none;color:#3B2BF5;margin-top:1px}.map-soon b{color:#0E0E12}
+/* painted unit maps (map/unit-maps.js): one per city + level + unit, its six lessons as stops */
+.umap{margin-top:12px;font-family:'Onest',Inter,sans-serif}
+.um-bar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.um-bar>div{flex:1;min-width:0}.um-bar b{display:block;font-size:15px;color:#0E0E12}.um-bar span{font-size:12.5px;color:#555A66}
+.um-bar button{flex:none;width:38px;height:38px;border:1px solid #E3E5EA;border-radius:10px;background:#fff;display:grid;place-items:center;color:#0E0E12}
+.um-bar button[disabled]{opacity:.35;cursor:default}
+.um-stage{position:relative;aspect-ratio:4/3;border:1px solid #E3E5EA;border-radius:18px;overflow:hidden;background:#EBDCC8;box-shadow:0 8px 24px rgba(14,14,18,.08)}
+.um-stage img,.um-stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}.um-stage img{object-fit:cover}
+.um-stop{cursor:pointer}
+.um-done{animation:umflow 2.6s linear infinite}@keyframes umflow{to{stroke-dashoffset:-60}}
+.um-pulse{transform-box:fill-box;transform-origin:center;animation:umpulse 2.4s ease-out infinite}@keyframes umpulse{0%{transform:scale(.7);opacity:.9}100%{transform:scale(1.7);opacity:0}}
+.um-avatar{transform-box:fill-box;transform-origin:center;animation:umbob 5s ease-in-out infinite}@keyframes umbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.um-done,.um-pulse,.um-avatar{animation:none}}
+.um-dots{display:flex;gap:6px;margin-top:12px}
+.um-dots button{width:32px;height:32px;border-radius:50%;border:1.5px solid #E3E5EA;background:#fff;font-weight:700;font-size:13px;color:#555A66;display:grid;place-items:center;padding:0}
+.um-dots button.s-done{background:#2FA36B;border-color:#2FA36B;color:#fff}.um-dots button.s-now{background:#FF4438;border-color:#FF4438;color:#fff}.um-dots button.s-open{background:#3B2BF5;border-color:#3B2BF5;color:#fff}
+.um-dots button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #3B2BF5}
+.um-dots svg{width:15px;height:15px}
+.um-card{display:flex;align-items:center;gap:14px;margin-top:10px;padding:14px 16px;border:1px solid #E3E5EA;border-radius:14px;background:#fff}
+.um-t{flex:1;min-width:0}.um-t small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#555A66}
+.um-t b{display:block;font-size:17px;margin:2px 0;color:#0E0E12}.um-t span{display:block;font-size:13.5px;color:#555A66}
+.um-tag{flex:none;font-size:13px;font-weight:600;color:#555A66;padding:9px 13px;border-radius:10px;background:#F3F4F6}
+.um-card .btn{flex:none}
+@media(max-width:600px){.um-card{flex-wrap:wrap}.um-card .btn,.um-card .um-tag{width:100%;text-align:center}}
 @media(max-width:700px){.map-preview{height:250px}.map-head{gap:8px}.map-switch button{min-height:30px;padding:0 9px;font-size:12px}.map-open{min-height:38px;padding:0 12px;font-size:12px}.map-chip{font-size:9.5px;padding:4px 7px}}
 /* pricing */
 .pricing{max-width:1000px}
@@ -270,6 +294,7 @@ a.les:hover{border-color:#B9C4EE}
 <div id="app" class="loading"><div class="spin" aria-label="Loading"></div></div>
 <script src="../config.js"></script>
 <script src="../map/data/lesson-locations.js?v=20261204-3"></script>
+<script src="../map/unit-maps.js?v=20261208"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 'use strict';
@@ -834,15 +859,25 @@ async function courseMap(enr){
   const city=profile.city||'',cityLabel=city?cityName(city):T('Madrid','Мадрид');
   const showMadridMap=!city||city==='Madrid';
   const citySoon=!!(CITIES.find(c=>c.id===city)||{}).soon;
-  if(!mapLessons.length||!showMadridMap)courseView='list';
+  /* Painted unit maps (map/unit-maps.js) for the student's city: shown once their course is that city's units. */
+  const UM=window.UNIT_MAPS||{},umKey=x=>`${city}|${code}|${x.position}`;
+  const painted=!showMadridMap?shown.filter(x=>x.city===city&&UM[umKey(x)]).sort((a,b)=>a.position-b.position):[];
+  if(painted.length){
+    const stateOf=x=>UM[umKey(x)].stops.map((_,i)=>{const l=lessons.find(l=>l.unit_id===x.id&&l.position===i+1);
+      return !l?'soon':!open(l)?'locked':pct(l.id)===100?'done':next&&l.id===next.id?'now':'open'});
+    let u=Math.max(0,painted.findIndex(x=>next&&x.id===next.unit_id));
+    PAINTED={units:painted,u,sel:null,def:x=>UM[umKey(x)],stateOf,
+      lesson:(x,i)=>lessons.find(l=>l.unit_id===x.id&&l.position===i+1),pct,trial};
+  }else PAINTED=null;
+  if(!painted.length&&(!mapLessons.length||!showMadridMap))courseView='list';
   const mapView=mapLessons.length&&showMadridMap?`<div class="map-preview" id="course-map-panel" data-course-panel="map"${courseView==='list'?' hidden':''}>
       <iframe src="${mapUrl}" title="${T('Madrid course map','Карта курса Мадрида')}" loading="lazy" tabindex="-1"></iframe>
       <span class="map-chip">${esc(code)} · ${T('Madrid','Мадрид')}</span>
       <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
       <a class="map-open" href="${fullMapUrl}" data-goal="lms_course_map_open">${T('Explore map','Открыть карту')}${icon(I.arrow)}</a>
       <a class="map-hit" href="${fullMapUrl}" data-goal="lms_course_map_open" aria-label="${T('Explore the course map','Открыть карту курса')}"></a>
-    </div>`:'';
-  const cityNote=!showMadridMap?`<p class="map-soon">${icon(I.pin)}<span>${citySoon
+    </div>`:painted.length?`<div class="umap" id="course-map-panel" data-course-panel="map"${courseView==='list'?' hidden':''}></div>`:'';
+  const cityNote=!showMadridMap&&!painted.length?`<p class="map-soon">${icon(I.pin)}<span>${citySoon
     ?T(`${cityLabel} is coming soon — you can study online now. Until the ${cityLabel} course map is ready, your lessons are shown as a list.`,`${cityLabel} скоро — пока можно заниматься онлайн. Пока карта курса ${cityLabel} не готова, уроки показываются списком.`)
     :T(`The ${cityLabel} course map is coming soon, so for now your lessons are shown as a list.`,`Карта курса ${cityLabel} скоро появится, а пока уроки показываются списком.`)}</span></p>`:'';
   const listView=`<div class="course-list" id="course-list-panel" data-course-panel="list"${courseView==='map'?' hidden':''}>${shown.map(x=>`<div class="unit"><h3>${T('Unit','Раздел')} ${x.position} · ${esc(L(x,'title'))}</h3>${lessons.filter(l=>l.unit_id===x.id).map(lessonRow).join('')}</div>`).join('')}</div>`;
@@ -850,8 +885,8 @@ async function courseMap(enr){
     ${levelHead(enr,trackLabel,finished,lessons.length)}
     ${main}${strip}
     ${shown.length?`<section class="map" data-course-map>
-      <div class="map-head"><div><h2>${T('Explore your course','Исследуй курс')}</h2><p>${showMadridMap?T('Madrid · Sol & Austrias','Мадрид · Соль и Аустрия'):T(`${cityLabel} · map coming soon`,`${cityLabel} · карта скоро`)}</p></div>
-        ${mapLessons.length&&showMadridMap?`<div class="map-switch" role="group" aria-label="${T('Course view','Вид курса')}">
+      <div class="map-head"><div><h2>${T('Explore your course','Исследуй курс')}</h2><p>${showMadridMap?T('Madrid · Sol & Austrias','Мадрид · Соль и Аустрия'):painted.length?T(`${cityLabel} · one map per unit`,`${cityLabel} · карта для каждого раздела`):T(`${cityLabel} · map coming soon`,`${cityLabel} · карта скоро`)}</p></div>
+        ${(mapLessons.length&&showMadridMap)||painted.length?`<div class="map-switch" role="group" aria-label="${T('Course view','Вид курса')}">
           <button type="button" data-course-view="map" aria-controls="course-map-panel" aria-pressed="${courseView==='map'}">${T('Map view','Карта')}</button>
           <button type="button" data-course-view="list" aria-controls="course-list-panel" aria-pressed="${courseView==='list'}">${T('List view','Список')}</button>
         </div>`:''}</div>
@@ -864,13 +899,47 @@ async function courseMap(enr){
   bindCourseMap();
 }
 
+/* ---------- Painted unit map (cities other than Madrid) ----------
+   One unit at a time: its picture, the route through its six lessons, and the selected lesson's card.
+   Stops: done (tick), next (pulsing, with the avatar), open, locked (not in the student's access), soon (not published yet). */
+let PAINTED=null,paintedResize=false;
+function drawPainted(){
+  const P=PAINTED,box=document.querySelector('.umap');if(!P||!box||box.hidden)return;
+  const x=P.units[P.u],def=P.def(x),states=P.stateOf(x);
+  if(P.sel==null){const a=states.indexOf('now');P.sel=a>-1?a:Math.max(0,states.findIndex(s=>s==='open'))}
+  const i=P.sel,st=states[i],s=def.stops[i],l=P.lesson(x,i),p=l?P.pct(l.id):0,done=states.filter(s=>s==='done').length;
+  const w=box.clientWidth||700,k=Math.min(2.4,Math.max(1,900/Math.min(980,w))),phone=k>1.6;
+  const unitTitle=`${T('Unit','Раздел')} ${x.position} · ${esc(L(x,'title')||(EN?def.title.en:def.title.ru))}`;
+  const lab=n=>T(`Lesson ${n}`,`Урок ${n}`);
+  const hp='M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H4zM17 14h3v6h-3z';
+  const action=l&&(st==='done'||st==='now'||st==='open')
+    ?`<a class="btn primary" href="../lesson/?id=${l.id}" data-um-go>${st==='done'?T('Review','Повторить'):p?T('Continue','Продолжить'):T('Start the lesson','Начать урок')}${icon(I.arrow)}</a>`
+    :st==='locked'?(P.trial?`<a class="btn" style="border-color:#E3E5EA" href="./?view=pricing&from=course-map">${icon(I.lock)}${T('Unlock with the full course','Открыть с полным курсом')}</a>`:`<span class="um-tag">${T('Locked','Закрыт')}</span>`)
+    :`<span class="um-tag">${T('Coming soon','Скоро')}</span>`;
+  box.innerHTML=`<div class="um-bar">
+      <button type="button" data-um-step="-1" aria-label="${T('Previous unit','Предыдущий раздел')}"${P.u>0?'':' disabled'}>${icon('M15 6l-6 6 6 6')}</button>
+      <div><b>${unitTitle}</b><span>${T(`${done} of 6 lessons done`,`Пройдено уроков: ${done} из 6`)}</span></div>
+      <button type="button" data-um-step="1" aria-label="${T('Next unit','Следующий раздел')}"${P.u<P.units.length-1?'':' disabled'}>${icon('M9 6l6 6-6 6')}</button></div>
+    <div class="um-stage" role="img" aria-label="${esc(EN?def.alt.en:def.alt.ru)}"><img src="../map/units/${def.img}" alt="" width="1536" height="1152" decoding="async">${unitMapSvg(def,states,i,k,phone)}</div>
+    <div class="um-dots" role="group" aria-label="${T('Lessons in this unit','Уроки раздела')}">${def.stops.map((t,j)=>`<button type="button" class="s-${states[j]}" data-um-stop="${j}" aria-pressed="${j===i}" aria-label="${lab(j+1)}: ${esc(t.name)}">${states[j]==='done'?icon(I.check):t.discovery?icon(hp):j+1}</button>`).join('')}</div>
+    <div class="um-card"><div class="um-t"><small>${lab(i+1)}${s.discovery?T(' · listening',' · аудирование'):''} · ${esc(s.name)}</small>
+      <b>${esc(l?L(l,'title'):(EN?s.mission.en:s.mission.ru))}</b>${l&&L(l,'goal')?`<span>${esc(L(l,'goal'))}</span>`:''}</div>${action}</div>`;
+  const pick=j=>{P.sel=j;drawPainted()};
+  box.querySelectorAll('.um-stop').forEach(g=>g.addEventListener('click',()=>pick(+g.dataset.stop)));
+  box.querySelectorAll('[data-um-stop]').forEach(b=>b.onclick=()=>pick(+b.dataset.umStop));
+  box.querySelectorAll('[data-um-step]').forEach(b=>b.onclick=()=>{P.u+=+b.dataset.umStep;P.sel=null;drawPainted()});
+  const go=box.querySelector('[data-um-go]');if(go)go.addEventListener('click',()=>goal(P.trial?'lms_free_lesson_open':'lms_lesson_open',{item:'',level:profile.self_level||''}));
+  if(!paintedResize){paintedResize=true;let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(drawPainted,150)})}
+}
+
 /* Map view / List view on the course map. The map is a preview; the full map opens separately. */
 function bindCourseMap(){
   const root=document.querySelector('[data-course-map]');if(!root)return;
   const buttons=[...root.querySelectorAll('[data-course-view]')],panels=[...root.querySelectorAll('[data-course-panel]')];
   if(!buttons.length||!panels.length)return;
   const set=v=>{panels.forEach(p=>p.hidden=p.dataset.coursePanel!==v);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.courseView===v)));
-    try{localStorage.setItem('lms-course-view',v)}catch(_){}};
+    try{localStorage.setItem('lms-course-view',v)}catch(_){}
+    if(v==='map')drawPainted()};
   buttons.forEach(b=>b.onclick=()=>{set(b.dataset.courseView);goal('lms_course_view',{view:b.dataset.courseView})});
   let saved='map';try{saved=localStorage.getItem('lms-course-view')||'map'}catch(_){}
   if(!panels.some(p=>p.dataset.coursePanel===saved))saved='map';
