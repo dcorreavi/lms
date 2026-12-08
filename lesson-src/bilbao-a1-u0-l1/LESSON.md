@@ -3,7 +3,7 @@
 **Course:** Bilbao (see `curriculum/bilbao-a1-a2.md`, code `a1-u0-l1`) · **Level:** A1 (first lesson) · **Time:** 50 min live; 37 min self-study (no Produce)
 **Goal:** At Arrese on Gran Vía, greet the shop assistant, order a bollo de mantequilla and a carolina with un/una and por favor, then say thank you and goodbye.
 **Mission:** Elena goes to Arrese to buy breakfast: a bollo de mantequilla, and a carolina for her colleague.
-**Entry point:** pictures, because the new language is things you point at (un bollo, una carolina, un pastel de arroz, una palmera). The dialogue follows in the same shop.
+**Entry point:** the dialogue, because ordering is a functional exchange. The four pastries follow as a vocabulary review, not as the first presentation.
 
 **Setting:** Pastelería Arrese, Gran Vía 24, Bilbao, a pastry shop open since 1852. Its butter buns are baked every morning in two sizes, normal and mini; it also sells carolinas, palmeras, pastel de arroz and its well-known truffles. Iker, the shop assistant, is a fictional character, not a real member of staff.
 Checked 8 December 2026: [Turismo Euskadi](https://www.euskadi.eus/en/restaurants/pasteleria-arrese-patisserie/aa30-12375/en/), [Guía Repsol](https://www.guiarepsol.com/es/comer/nuestros-favoritos/pastelerias-de-bilbao/), [Deia / El Comidista](https://www.deia.eus/gastronomia/2025/09/23/el-comidista-recorre-bilbao-busca-mejor-bollo-de-mantequilla-10117610.html).
@@ -28,8 +28,8 @@ Checked 8 December 2026: [Turismo Euskadi](https://www.euskadi.eus/en/restaurant
 
 | Min | Stage | What happens |
 |---|---|---|
-| 0–5 | Present: pictures | Four pastries at Arrese. Tap, repeat, sort them into UN / UNA. |
-| 5–11 | Present: dialogue | Play once, gist question. Read in roles (student = Elena, you = Iker). Notice the 7 chunks. |
+| 0–7 | Present: dialogue | Entry point. Play once, gist question. Read in roles (student = Elena, you = Iker). Notice the 7 chunks. |
+| 7–11 | Present: pictures | Four pastries at Arrese, now as vocabulary review. Tap, repeat, sort them into UN / UNA. |
 | 11–15 | Present: rule | un / una table; two oral checks; the Basque note. |
 | 15–19 | Present: sound check | hola/ola, bollo/bolo, una/uña, pero/perro. |
 | 19–29 | Practice | Choice (5), gap (5), match (6). |

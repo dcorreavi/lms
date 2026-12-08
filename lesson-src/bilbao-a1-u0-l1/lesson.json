@@ -27,75 +27,16 @@
   },
   "activities": [
     {
-      "id": "00000000-0000-4000-8000-0000b0010111",
-      "position": 1,
-      "stage": "present",
-      "type": "pictures",
-      "title": "En la vitrina de Arrese",
-      "minutes": 5,
-      "_reference": 1,
-      "_voice": "Elena",
-      "content": {
-        "instructions": {
-          "en": "Elena is at Arrese, a pastry shop on Gran Vía in Bilbao. Read what she wants, then tap each picture to hear her order. Listen for un or una.",
-          "ru": "Елена в Arrese — кондитерской на Гран-Виа в Бильбао. Прочитай, чего она хочет, и нажми на картинку, чтобы услышать заказ. Обрати внимание: un или una."
-        },
-        "cards": [
-          {
-            "es": "[Un bollo de mantequilla], [por favor].",
-            "en": "A butter bun, please.",
-            "ru": "Булочку с масляным кремом, пожалуйста.",
-            "context_en": "Arrese has been open since 1852. In the glass case: round buns filled with butter cream, the Bilbao classic. Elena wants one for breakfast. What does she say?",
-            "context_ru": "Arrese работает с 1852 года. В витрине — круглые булочки с масляным кремом, классика Бильбао. Елена хочет одну на завтрак. Что она говорит?",
-            "_prompt": "inside an elegant traditional pastry shop on Gran Vía in Bilbao, open since the nineteenth century: polished dark wooden counter, long glass display case, mirrors and warm wood panelling, soft morning daylight from the street. Elena stands at the glass case looking towards the camera with a slight smile and points at a tray of round golden brioche buns, each split on top and filled with pale butter cream, lightly dusted with icing sugar",
-            "img": "/media/lessons/bilbao-a1-u0-l1/pic-1.webp",
-            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-1.mp3"
-          },
-          {
-            "es": "[Una carolina], [por favor].",
-            "en": "A carolina, please.",
-            "ru": "Каролину, пожалуйста.",
-            "context_en": "Next to the buns: small tarts with a tall meringue top, half chocolate, half egg yolk. It's a carolina, and her colleague Pablo loves them. What does Elena say?",
-            "context_ru": "Рядом с булочками — маленькие корзиночки с высокой меренгой, наполовину в шоколаде, наполовину в желтке. Это каролина, коллега Пабло их обожает. Что говорит Елена?",
-            "_prompt": "Close shot at the same pastry shop's glass case. Elena points at a row of carolinas: small round shortcrust tartlets topped with a tall cone of white meringue, glazed half in dark chocolate and half in glossy egg-yolk yellow",
-            "img": "/media/lessons/bilbao-a1-u0-l1/pic-2.webp",
-            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-2.mp3"
-          },
-          {
-            "es": "[Un pastel de arroz], [por favor].",
-            "en": "A pastel de arroz, please.",
-            "ru": "Пастель де аррос, пожалуйста.",
-            "context_en": "Iker, the shop assistant, shows her a golden tart. Its name means 'rice cake', but it's a custard tart, a Bilbao favourite. Elena wants one for her flatmate.",
-            "context_ru": "Продавец Икер показывает золотистый пирог. Название значит «рисовый пирог», но это пирог с заварным кремом — любимец Бильбао. Елена хочет один для соседки.",
-            "_prompt": "Same pastry shop. In the foreground, the glass case holds one tray of individual pasteles de arroz: small round tarts, golden shortcrust case, smooth baked custard filling with a dark caramelised top; no cream buns and no other pastries in this picture. Iker, behind the wooden counter, holds up one pastel de arroz with silver tongs so it is clearly visible, and Elena looks at it from the customer side",
-            "img": "/media/lessons/bilbao-a1-u0-l1/pic-3.webp",
-            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-3.mp3"
-          },
-          {
-            "es": "[Una palmera], [por favor].",
-            "en": "A palmier, please.",
-            "ru": "Пальмеру, пожалуйста.",
-            "context_en": "A palmera is a big heart of crispy puff pastry. Elena is still hungry and wants one for the walk to work. What does she ask for?",
-            "context_ru": "Пальмера — большое сердечко из хрустящего слоёного теста. Елена всё ещё голодна и хочет одну по дороге на работу. Что она просит?",
-            "_prompt": "Elena on the wide pavement of Gran Vía in Bilbao, elegant early twentieth-century stone buildings behind her, grey-blue morning sky, holding a small white paper parcel tied with string and taking a bite of a large heart-shaped palmera puff pastry with a shiny sugar glaze",
-            "img": "/media/lessons/bilbao-a1-u0-l1/pic-4.webp",
-            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-4.mp3"
-          }
-        ],
-        "notes": "Pictures first because the new language is things you point at. Tap each card, students repeat. Ask: un or una? Board two columns, UN | UNA, and sort the four pastries. Russian speakers: булочка is feminine in Russian, but bollo is masculine — gender doesn't carry over. Real Arrese products: bollo de mantequilla (normal and mini), carolina, pastel de arroz, palmera, trufas. No croissants."
-      }
-    },
-    {
       "id": "00000000-0000-4000-8000-0000b0010112",
-      "position": 2,
+      "position": 1,
       "stage": "present",
       "type": "dialogue",
       "title": "En el mostrador de Arrese",
-      "minutes": 6,
+      "minutes": 7,
       "content": {
         "instructions": {
-          "en": "Elena buys breakfast at Arrese. Iker is behind the counter. Listen once, then read.",
-          "ru": "Елена покупает завтрак в Arrese. За прилавком — Икер. Сначала послушай, потом прочитай."
+          "en": "Elena buys breakfast at Arrese. Iker is behind the counter. This is the first activity: listen once, answer the gist question, then read.",
+          "ru": "Елена покупает завтрак в Arrese. За прилавком — Икер. Это первое задание: сначала послушай, ответь на вопрос, потом прочитай."
         },
         "_img_prompt": "Wide shot inside an elegant traditional pastry shop on Gran Vía in Bilbao, open since the nineteenth century: polished dark wooden counter, long glass display case, mirrors and warm wood panelling, soft morning daylight from the street. Iker stands behind the counter and hands Elena a small white paper parcel tied with string over the glass case of butter buns and carolinas; Elena smiles and takes it",
         "gist_q": {
@@ -103,8 +44,8 @@
           "ru": "Что покупает Елена?"
         },
         "gist_opts": {
-          "en": "A butter bun and a carolina | A coffee and a croissant | Two palmeras",
-          "ru": "Булочку с кремом и каролину | Кофе и круассан | Две пальмеры"
+          "en": "A butter bun and a carolina | A pastel de arroz and a palmera | Two carolinas",
+          "ru": "Булочку с кремом и каролину | Пастель де аррос и пальмеру | Две каролины"
         },
         "gist_answer": 0,
         "lines": [
@@ -169,8 +110,67 @@
           "en": "Find the 7 highlighted phrases: hello, what she orders, please and thank you. Tap them.",
           "ru": "Найди 7 выделенных фраз: приветствие, что она заказывает, «пожалуйста» и «спасибо». Нажимай на них."
         },
-        "notes": "Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
+        "notes": "Entry point: dialogue first; pictures come after. Live: play once, gist question only. Then read in roles (student = Elena, you = Iker), then swap. Point out ¿Normal o mini?: Arrese really makes the bun in two sizes. Agur is Basque for goodbye; locals mix it into Spanish all the time. Elena answers in Spanish, and that's fine.",
         "img": "/media/lessons/bilbao-a1-u0-l1/scene.webp"
+      }
+    },
+    {
+      "id": "00000000-0000-4000-8000-0000b0010111",
+      "position": 2,
+      "stage": "present",
+      "type": "pictures",
+      "title": "Los pasteles de Arrese",
+      "minutes": 4,
+      "_reference": 1,
+      "_voice": "Elena",
+      "content": {
+        "instructions": {
+          "en": "Now that you've heard Elena's order, look at the pastries. Tap each one to hear it, then do the quick check. Listen for un or una.",
+          "ru": "Теперь, когда ты услышал заказ Елены, посмотри на выпечку. Нажми на каждую картинку, послушай, потом выполни проверку. Обрати внимание: un или una."
+        },
+        "cards": [
+          {
+            "es": "[Un bollo de mantequilla], [por favor].",
+            "en": "A butter bun, please.",
+            "ru": "Булочку с масляным кремом, пожалуйста.",
+            "context_en": "Arrese has been open since 1852. In the glass case: round buns filled with butter cream, the Bilbao classic. Elena wants one for breakfast. What does she say?",
+            "context_ru": "Arrese работает с 1852 года. В витрине — круглые булочки с масляным кремом, классика Бильбао. Елена хочет одну на завтрак. Что она говорит?",
+            "_prompt": "inside an elegant traditional pastry shop on Gran Vía in Bilbao, open since the nineteenth century: polished dark wooden counter, long glass display case, mirrors and warm wood panelling, soft morning daylight from the street. Elena stands at the glass case looking towards the camera with a slight smile and points at a tray of round golden brioche buns, each split on top and filled with pale butter cream, lightly dusted with icing sugar",
+            "img": "/media/lessons/bilbao-a1-u0-l1/pic-1.webp",
+            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-1.mp3"
+          },
+          {
+            "es": "[Una carolina], [por favor].",
+            "en": "A carolina, please.",
+            "ru": "Каролину, пожалуйста.",
+            "context_en": "Next to the buns: small tarts with a tall meringue top, half chocolate, half egg yolk. It's a carolina, and her colleague Pablo loves them. What does Elena say?",
+            "context_ru": "Рядом с булочками — маленькие корзиночки с высокой меренгой, наполовину в шоколаде, наполовину в желтке. Это каролина, коллега Пабло их обожает. Что говорит Елена?",
+            "_prompt": "Close shot at the same pastry shop's glass case. Elena points at a row of carolinas: small round shortcrust tartlets topped with a tall cone of white meringue, glazed half in dark chocolate and half in glossy egg-yolk yellow",
+            "img": "/media/lessons/bilbao-a1-u0-l1/pic-2.webp",
+            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-2.mp3"
+          },
+          {
+            "es": "[Un pastel de arroz], [por favor].",
+            "en": "A pastel de arroz, please.",
+            "ru": "Пастель де аррос, пожалуйста.",
+            "context_en": "Iker, the shop assistant, shows her a golden tart. Its name means 'rice cake', but it's a custard tart, a Bilbao favourite. Elena wants one for her flatmate.",
+            "context_ru": "Продавец Икер показывает золотистый пирог. Название значит «рисовый пирог», но это пирог с заварным кремом — любимец Бильбао. Елена хочет один для соседки.",
+            "_prompt": "Same pastry shop. In the foreground, the glass case holds one tray of individual pasteles de arroz: small round tarts, golden shortcrust case, smooth baked custard filling with a dark caramelised top; no cream buns and no other pastries in this picture. Iker, behind the wooden counter, holds up one pastel de arroz with silver tongs so it is clearly visible, and Elena looks at it from the customer side",
+            "img": "/media/lessons/bilbao-a1-u0-l1/pic-3.webp",
+            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-3.mp3"
+          },
+          {
+            "es": "[Una palmera], [por favor].",
+            "en": "A palmier, please.",
+            "ru": "Пальмеру, пожалуйста.",
+            "context_en": "A palmera is a big heart of crispy puff pastry. Elena is still hungry and wants one for the walk to work. What does she ask for?",
+            "context_ru": "Пальмера — большое сердечко из хрустящего слоёного теста. Елена всё ещё голодна и хочет одну по дороге на работу. Что она просит?",
+            "_prompt": "Elena on the wide pavement of Gran Vía in Bilbao, elegant early twentieth-century stone buildings behind her, grey-blue morning sky, holding a small white paper parcel tied with string and taking a bite of a large heart-shaped palmera puff pastry with a shiny sugar glaze",
+            "img": "/media/lessons/bilbao-a1-u0-l1/pic-4.webp",
+            "audio": "/media/lessons/bilbao-a1-u0-l1/pic-4.mp3"
+          }
+        ],
+        "notes": "Vocabulary review after the dialogue. The dialogue is the entry point; the cards anchor the four pastries and un/una. Tap each card, students repeat. Ask: un or una? Board UN | UNA and sort the four pastries. Russian speakers: булочка is feminine in Russian, but bollo is masculine — gender doesn't carry over. Real Arrese products: bollo de mantequilla (normal and mini), carolina, pastel de arroz, palmera, trufas. No croissants."
       }
     },
     {
