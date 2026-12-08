@@ -180,8 +180,8 @@ html[lang=en] .lang-switch [data-setlang=en],html[lang=ru] .lang-switch [data-se
 /* the place card: a free photo (Wikimedia Commons), Google rating, one line about the place, then the lesson */
 .um-place{display:grid;grid-template-columns:minmax(200px,38%) 1fr;margin-top:10px;border:1px solid #E3E5EA;border-radius:16px;background:#fff;overflow:hidden}
 .um-photo{position:relative;margin:0;min-height:220px;background:#EBDCC8}
-.um-photo img,.um-photo .um-crop{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.um-photo .um-crop{background-repeat:no-repeat}
+.um-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.um-place.no-photo{grid-template-columns:1fr}
 .um-photo figcaption{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);padding:2px 7px;border-radius:6px;background:rgba(14,14,18,.6);color:#fff;font-size:10.5px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .um-photo figcaption a{color:#fff;text-decoration:underline}
 .um-info{display:flex;flex-direction:column;gap:6px;padding:16px 18px;min-width:0}
@@ -946,21 +946,18 @@ function drawPainted(){
 }
 
 /* The card under a painted map: the place (photo, Google rating, one line about it) and the lesson there.
-   Photos are free-licence Wikimedia Commons files with a credit line; without one, the painted map around the stop. */
+   Photos are Daniel's own (map/places/) or free-licence Wikimedia Commons files with a credit line; without one, no picture. */
 function placeCard(def,s,i,l,lab,action){
   const pl=s.place,title=esc(l?L(l,'title'):(EN?s.mission.en:s.mission.ru)),goalTxt=l&&L(l,'goal')?`<p>${esc(L(l,'goal'))}</p>`:'';
   const tag=`${lab(i+1)}${s.discovery?T(' · listening',' · аудирование'):''}`;
   if(!pl)return `<div class="um-card"><div class="um-t"><small>${tag} · ${esc(s.name)}</small><b>${title}</b>${goalTxt?`<span>${esc(L(l,'goal'))}</span>`:''}</div>${action}</div>`;
   const ph=pl.photo,num=n=>n.toLocaleString(EN?'en-GB':'ru-RU');
-  let fig;
-  if(ph){fig=`<img src="${ph.src}" srcset="${ph.src} 500w, ${ph.src2x} 960w" sizes="(max-width:700px) 100vw, 320px" alt="${esc(s.name)}" loading="lazy" decoding="async">
-      <figcaption>${T('Photo','Фото')}: <a href="${ph.page}" target="_blank" rel="noopener">${esc(ph.author)} · ${esc(ph.license)} · Wikimedia Commons</a></figcaption>`}
-  else{const cw=480,ch=360,px=Math.min(100,Math.max(0,(s.x-cw/2)/(1536-cw)*100)),py=Math.min(100,Math.max(0,(s.y-ch/2)/(1152-ch)*100));
-    fig=`<div class="um-crop" role="img" aria-label="${esc(s.name)}" style="background-image:url('../map/units/${def.img}');background-size:${1536/cw*100}% auto;background-position:${px.toFixed(1)}% ${py.toFixed(1)}%"></div>
-      <figcaption>${T('Illustration','Иллюстрация')}</figcaption>`}
-  return `<div class="um-place"><figure class="um-photo">${fig}</figure>
+  const fig=!ph?'':(()=>{const src=/^https?:/.test(ph.src)?ph.src:'../map/'+ph.src;
+    return `<figure class="um-photo"><img src="${src}"${ph.src2x?` srcset="${src} 500w, ${ph.src2x} 960w" sizes="(max-width:700px) 100vw, 320px"`:''} alt="${esc(s.name)}" loading="lazy" decoding="async">
+      <figcaption>${T('Photo','Фото')}: ${ph.page?`<a href="${ph.page}" target="_blank" rel="noopener">${esc(ph.author)} · ${esc(ph.license)} · Wikimedia Commons</a>`:esc(ph.author)}</figcaption></figure>`})();
+  return `<div class="um-place${fig?'':' no-photo'}">${fig}
     <div class="um-info"><small>${tag} · ${esc(EN?pl.kind.en:pl.kind.ru)}</small><h3>${s.discovery?'🎧 ':''}${esc(s.name)}</h3>
-      <p class="um-rate"><span><span class="um-star" aria-hidden="true">★</span> <b>${pl.rating}</b> · ${T(`${num(pl.reviews)} Google reviews`,`${num(pl.reviews)} отзывов в Google`)}</span><a href="${pl.maps}" target="_blank" rel="noopener">${T('Open in Google Maps','Открыть в Google Maps')}</a></p>
+      <p class="um-rate">${pl.rating?`<span><span class="um-star" aria-hidden="true">★</span> <b>${pl.rating}</b> · ${T(`${num(pl.reviews)} Google reviews`,`${num(pl.reviews)} отзывов в Google`)}</span>`:''}<a href="${pl.maps}" target="_blank" rel="noopener">${T('Open in Google Maps','Открыть в Google Maps')}</a></p>
       <p class="um-about">${esc(EN?pl.about.en:pl.about.ru)}</p>
       <div class="um-mission"><div><span>${T('Your mission','Твоя миссия')}</span><b>${title}</b>${goalTxt}</div>${action}</div></div></div>`;
 }
