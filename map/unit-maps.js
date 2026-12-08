@@ -6,7 +6,11 @@
    2. Add an entry below, keyed "City|Level|unit position" (the unit's position in the editor, so Unit 0 is 0).
    3. One stop per lesson, in lesson order (stop 1 = lesson 1). x/y are pixels on the picture.
       Optional: lx/ly move the name pill (relative to the stop), via = bend points on the route into this stop,
-      ax/ay move the student's avatar when this is the next lesson, discovery = the 🎧 listening lesson. */
+      ax/ay move the student's avatar when this is the next lesson, discovery = the 🎧 listening lesson.
+   4. Optional place card (shown under the map when the stop is picked): kind, Google rating + review count and a
+      Google Maps link (checked by hand; Bilbao Unit 0 on 8 Dec 2026), a one-line description, and a photo.
+      Photos must be free to reuse: a Wikimedia Commons file (500px and 960px thumbnails), with its author, licence and
+      page for the credit line. No photo → the card shows the painted map around the stop. */
 window.UNIT_MAPS = {
   'Bilbao|A1|0': {
     img: 'bilbao-a1-u0.webp',
@@ -14,12 +18,29 @@ window.UNIT_MAPS = {
     alt: { en: 'Illustrated map of the Abando district of Bilbao, from the Guggenheim to Plaza Circular',
            ru: 'Иллюстрированная карта района Абандо в Бильбао, от Гуггенхайма до площади Сиркулар' },
     stops: [
-      { name: 'Pastelería Arrese', mission: { en: 'Buy a bollo de mantequilla', ru: 'Купить bollo de mantequilla' }, x: 745, y: 668, lx: 40, ly: -20 },
-      { name: 'ARVO Coffee', mission: { en: 'Order a coffee', ru: 'Заказать кофе' }, x: 470, y: 455, via: [[600, 560]] },
-      { name: 'Metro Moyúa', mission: { en: 'Buy a Barik travel card', ru: 'Купить проездную карту Barik' }, x: 205, y: 722, via: [[380, 560]], ax: 70, ay: -62 },
-      { name: 'Bilbao Turismo', mission: { en: 'Spell your name for a city card', ru: 'Продиктовать имя по буквам для городской карты' }, x: 1420, y: 640, via: [[420, 752], [1180, 752]] },
-      { name: 'Café Iruña', mission: { en: 'Greet the waiter properly', ru: 'Правильно поздороваться с официантом' }, x: 1090, y: 418, via: [[1230, 540]] },
-      { name: 'Guggenheim', mission: { en: 'Slow audio tour: Puppy and Maman', ru: 'Неспешная аудиоэкскурсия: Puppy и Maman' }, x: 300, y: 290, via: [[860, 340], [600, 300]], discovery: true }
+      { name: 'Pastelería Arrese', mission: { en: 'Buy a bollo de mantequilla', ru: 'Купить bollo de mantequilla' }, x: 745, y: 668, lx: 40, ly: -20,
+        place: { kind: { en: 'Pastry shop', ru: 'Кондитерская' }, rating: '4.3', reviews: 1359, maps: 'https://www.google.com/maps/search/?api=1&query=Pasteler%C3%ADa%20Arrese%201852%20Bilbao',
+        about: { en: 'Bilbao’s classic pastry shop on Gran Vía since 1852, famous for its bollos de mantequilla.', ru: 'Классическая кондитерская Бильбао на Гран-Виа с 1852 года, знаменитая булочками bollo de mantequilla.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg/500px-Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg/960px-Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_(Gran_V%C3%ADa_n%C2%BA_24).jpg' } } },
+      { name: 'ARVO Coffee', mission: { en: 'Order a coffee', ru: 'Заказать кофе' }, x: 470, y: 455, via: [[600, 560]],
+        place: { kind: { en: 'Coffee shop', ru: 'Кофейня' }, rating: '4.6', reviews: 2014, maps: 'https://www.google.com/maps/search/?api=1&query=ARVO%20Specialty%20Coffee%20Guggenheim%20Bilbao',
+        about: { en: 'A busy specialty-coffee café a block from the Guggenheim, loved for its coffee and cakes.', ru: 'Популярная кофейня в квартале от Гуггенхайма: её любят за кофе и выпечку.' } } },
+      { name: 'Metro Moyúa', mission: { en: 'Buy a Barik travel card', ru: 'Купить проездную карту Barik' }, x: 205, y: 722, via: [[380, 560]], ax: 70, ay: -62,
+        place: { kind: { en: 'Metro station', ru: 'Станция метро' }, rating: '4.5', reviews: 448, maps: 'https://www.google.com/maps/search/?api=1&query=Moyua%20metro%20Bilbao',
+        about: { en: 'The heart of the Ensanche, with Norman Foster’s glass metro entrances, nicknamed “fosteritos”.', ru: 'Сердце района Энсанче со стеклянными входами в метро работы Нормана Фостера, которые прозвали «фостеритос».' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Bilbao_-_Moyua_station.jpg/500px-Bilbao_-_Moyua_station.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Bilbao_-_Moyua_station.jpg/960px-Bilbao_-_Moyua_station.jpg', author: 'PA', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Moyua_station.jpg' } } },
+      { name: 'Bilbao Turismo', mission: { en: 'Spell your name for a city card', ru: 'Продиктовать имя по буквам для городской карты' }, x: 1420, y: 640, via: [[420, 752], [1180, 752]],
+        place: { kind: { en: 'Tourist office', ru: 'Туристический офис' }, rating: '4.5', reviews: 2082, maps: 'https://www.google.com/maps/search/?api=1&query=Turismo%20Bulegoa%20Bilbo%20Bizkaia',
+        about: { en: 'Bilbao’s main tourist office on Plaza Circular, for maps, local tips and the Bilbao Bizkaia Card.', ru: 'Главный туристический офис Бильбао на площади Сиркулар: карты, советы и городская карта Bilbao Bizkaia Card.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bilbao_-_Plaza_Circular_1.jpg/500px-Bilbao_-_Plaza_Circular_1.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Bilbao_-_Plaza_Circular_1.jpg/960px-Bilbao_-_Plaza_Circular_1.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Plaza_Circular_1.jpg' } } },
+      { name: 'Café Iruña', mission: { en: 'Greet the waiter properly', ru: 'Правильно поздороваться с официантом' }, x: 1090, y: 418, via: [[1230, 540]],
+        place: { kind: { en: 'Historic café', ru: 'Историческое кафе' }, rating: '4.2', reviews: 15730, maps: 'https://www.google.com/maps/search/?api=1&query=Caf%C3%A9%20Iru%C3%B1a%20Bilbao',
+        about: { en: 'A café from 1903 facing the Albia gardens, with Moorish-style tiles and famous pinchos morunos.', ru: 'Кафе 1903 года напротив садов Альбия, с мавританской плиткой и знаменитыми шашлычками pinchos morunos.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Bilbao_-_Caf%C3%A9_Iru%C3%B1a_01.jpg/500px-Bilbao_-_Caf%C3%A9_Iru%C3%B1a_01.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Bilbao_-_Caf%C3%A9_Iru%C3%B1a_01.jpg/960px-Bilbao_-_Caf%C3%A9_Iru%C3%B1a_01.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Caf%C3%A9_Iru%C3%B1a_01.jpg' } } },
+      { name: 'Guggenheim', mission: { en: 'Slow audio tour: Puppy and Maman', ru: 'Неспешная аудиоэкскурсия: Puppy и Maman' }, x: 300, y: 290, via: [[860, 340], [600, 300]], discovery: true,
+        place: { kind: { en: 'Art museum', ru: 'Музей искусства' }, rating: '4.5', reviews: 99473, maps: 'https://www.google.com/maps/search/?api=1&query=Guggenheim%20Museum%20Bilbao',
+        about: { en: 'Frank Gehry’s titanium museum. Puppy, a 12-metre dog made of flowers, guards the entrance; Maman, a giant spider, stands by the river.', ru: 'Титановый музей Фрэнка Гери. Вход охраняет Puppy — 12-метровый пёс из цветов, а у реки стоит гигантская паучиха Maman.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Puppy_de_Jeff_Koons_--_2021_--_Bilbao%2C_Espa%C3%B1a.jpg/500px-Puppy_de_Jeff_Koons_--_2021_--_Bilbao%2C_Espa%C3%B1a.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Puppy_de_Jeff_Koons_--_2021_--_Bilbao%2C_Espa%C3%B1a.jpg/960px-Puppy_de_Jeff_Koons_--_2021_--_Bilbao%2C_Espa%C3%B1a.jpg', author: 'José Ligero Loarte', license: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Puppy_de_Jeff_Koons_--_2021_--_Bilbao,_Espa%C3%B1a.jpg' } } }
     ]
   },
   'Bilbao|A1|1': {
