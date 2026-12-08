@@ -9,8 +9,9 @@
       ax/ay move the student's avatar when this is the next lesson, discovery = the 🎧 listening lesson.
    4. Optional place card (shown under the map when the stop is picked): kind, Google rating + review count and a
       Google Maps link (checked by hand; Bilbao Units 0 and 1 on 8 Dec 2026; leave rating out where Google has none), a one-line description, and a photo.
-      Photos must be free to reuse: a Wikimedia Commons file (500px and 960px thumbnails), with its author, licence and
-      page for the credit line. No photo → the card shows the painted map around the stop. */
+      Photos must be ours or free to reuse: Daniel's own photo in map/places/ (src: 'places/…', author: 'Español Simple'),
+      or a Wikimedia Commons file (500px and 960px thumbnails) with its author, licence and page for the credit line.
+      Never copy photos from Google Maps. No photo → the card shows no picture. */
 window.UNIT_MAPS = {
   'Bilbao|A1|0': {
     img: 'bilbao-a1-u0.webp',
@@ -24,7 +25,8 @@ window.UNIT_MAPS = {
         photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg/500px-Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg/960px-Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_%28Gran_V%C3%ADa_n%C2%BA_24%29.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Roscones_de_Reyes_en_la_Pasteler%C3%ADa_Arrese_(Gran_V%C3%ADa_n%C2%BA_24).jpg' } } },
       { name: 'ARVO Coffee', mission: { en: 'Order a coffee', ru: 'Заказать кофе' }, x: 470, y: 455, via: [[600, 560]],
         place: { kind: { en: 'Coffee shop', ru: 'Кофейня' }, rating: '4.6', reviews: 2014, maps: 'https://www.google.com/maps/search/?api=1&query=ARVO%20Specialty%20Coffee%20Guggenheim%20Bilbao',
-        about: { en: 'A busy specialty-coffee café a block from the Guggenheim, loved for its coffee and cakes.', ru: 'Популярная кофейня в квартале от Гуггенхайма: её любят за кофе и выпечку.' } } },
+        about: { en: 'A busy specialty-coffee café a block from the Guggenheim, loved for its coffee and cakes.', ru: 'Популярная кофейня в квартале от Гуггенхайма: её любят за кофе и выпечку.' },
+        photo: { src: 'places/bilbao-arvo.webp', author: 'Español Simple' } } },
       { name: 'Metro Moyúa', mission: { en: 'Buy a Barik travel card', ru: 'Купить проездную карту Barik' }, x: 205, y: 722, via: [[380, 560]], ax: 70, ay: -62,
         place: { kind: { en: 'Metro station', ru: 'Станция метро' }, rating: '4.5', reviews: 448, maps: 'https://www.google.com/maps/search/?api=1&query=Moyua%20metro%20Bilbao',
         about: { en: 'The heart of the Ensanche, with Norman Foster’s glass metro entrances, nicknamed “fosteritos”.', ru: 'Сердце района Энсанче со стеклянными входами в метро работы Нормана Фостера, которые прозвали «фостеритос».' },
@@ -51,10 +53,12 @@ window.UNIT_MAPS = {
     stops: [
       { name: 'Cokooncafé', mission: { en: 'Language exchange', ru: 'Языковой обмен' }, x: 505, y: 410,
         place: { kind: { en: 'Brunch café', ru: 'Бранч-кафе' }, rating: '4.7', reviews: 1724, maps: 'https://www.google.com/maps/search/?api=1&query=Cokooncafe%20Bilbao',
-        about: { en: 'A small brunch café near the Guggenheim, loved for its specialty coffee, toasts and pancakes.', ru: 'Небольшое бранч-кафе рядом с Гуггенхаймом: его любят за спешелти-кофе, тосты и панкейки.' } } },
+        about: { en: 'A small brunch café near the Guggenheim, loved for its specialty coffee, toasts and pancakes.', ru: 'Небольшое бранч-кафе рядом с Гуггенхаймом: его любят за спешелти-кофе, тосты и панкейки.' },
+        photo: { src: 'places/bilbao-cokooncafe.webp', author: 'Español Simple' } } },
       { name: 'Nokora Coffee', mission: { en: 'Meet a new colleague', ru: 'Познакомиться с новым коллегой' }, x: 355, y: 650, via: [[430, 540]],
         place: { kind: { en: 'Coffee shop', ru: 'Кофейня' }, rating: '4.9', reviews: 353, maps: 'https://www.google.com/maps/search/?api=1&query=Nokora%20Specialty%20Coffee%20Bilbao',
-        about: { en: 'A tiny specialty-coffee bar on Plaza del Museo, right next to the Fine Arts Museum.', ru: 'Крошечная кофейня спешелти на площади Музея, прямо рядом с Музеем изящных искусств.' } } },
+        about: { en: 'A tiny specialty-coffee bar on Plaza del Museo, right next to the Fine Arts Museum.', ru: 'Крошечная кофейня спешелти на площади Музея, прямо рядом с Музеем изящных искусств.' },
+        photo: { src: 'places/bilbao-nokora.webp', author: 'Español Simple' } } },
       { name: 'Pintxo-pote, Indautxu', mission: { en: 'Introduce your friends', ru: 'Познакомить друзей' }, x: 225, y: 1045, via: [[300, 860]],
         place: { kind: { en: 'Square and bars', ru: 'Площадь и бары' }, maps: 'https://www.google.com/maps/search/?api=1&query=Plaza%20Indautxu%20Bilbao',
         about: { en: 'The central square of Indautxu. In the evening, bars around it do pintxo-pote: a drink and a pintxo at a low fixed price.', ru: 'Центральная площадь Индаучу. По вечерам бары вокруг устраивают пинчо-поте: напиток и пинчо по небольшой фиксированной цене.' },
