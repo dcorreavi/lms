@@ -94,6 +94,9 @@ th{font-size:12px;color:var(--soft);background:var(--bg)}
 .cityrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
 .cityrow label{margin:0;white-space:nowrap}.cityrow select{width:auto;max-width:150px;padding:5px 7px;font-size:13px}
 .cityrow .saved{font-size:12px}
+.citybar{display:flex;align-items:center;gap:8px;padding:0 8px 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.citybar label{font-size:12px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.citybar select{flex:1;min-width:0;padding:7px 8px;font-size:13px}
 .spin{width:28px;height:28px;margin:80px auto;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:t .8s linear infinite}@keyframes t{to{transform:rotate(360deg)}}
 .ask{width:min(420px,92vw);padding:22px;border:0;border-radius:16px;box-shadow:0 30px 80px #17181c40}.ask::backdrop{background:#17181c66}.ask p{margin:0 0 18px;font-size:15px;line-height:1.5;white-space:pre-line}.ask .row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .layout.wide{grid-template-columns:0 minmax(0,1fr)}.layout.wide .tree{display:none}
@@ -228,6 +231,9 @@ function route(){
   if(view!=='course'){tree.style.display='none';document.querySelector('.layout').style.gridTemplateColumns='1fr';return view==='students'?students():bookings()}
   tree.style.display='';document.querySelector('.layout').style.gridTemplateColumns='';
   const m=h.match(/^lesson=(.+)$/),u=h.match(/^unit=(.+)$/);
+  const linked=m?lessons.find(x=>x.id===m[1]):u?units.find(x=>x.id===u[1]):null;
+  const linkedUnit=linked?units.find(x=>x.id===(m?linked.unit_id:linked.id)):null;
+  if(linkedUnit){activeCity=unitCity(linkedUnit);try{localStorage.setItem('editor_city',activeCity)}catch(_){}}
   if(!m){cur=null;const mn=document.getElementById('main');delete mn.dataset.split;mn.classList.remove('split-on');document.querySelector('.layout').classList.remove('wide')}
   renderTree();
   if(m)return openLesson(m[1]);
@@ -238,15 +244,16 @@ function route(){
 /* ---------- left column: the course map ---------- */
 function renderTree(){
   const t=document.getElementById('tree');
-  t.innerHTML=levels.map(l=>`<section class="lvl">
+  t.innerHTML=`<div class="citybar"><label for="courseCity">Course</label><select id="courseCity">${UNIT_CITIES.map(c=>`<option value="${esc(c)}" ${activeCity===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`+levels.map(l=>`<section class="lvl">
       <div class="lvl-h"><h3>${esc(LV(l))}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
       <div style="padding:0 8px 4px;font-size:12.5px;color:var(--soft)">${esc(l.title_en)}</div>
-      ${unitsOf(l.id).map(u=>`<div class="unit">
-        <button class="unit-h" data-unit="${u.id}">${unitCity(u)!=='Madrid'?`<span class="badge">${esc(unitCity(u))}</span> `:''}Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
+      ${unitsOf(l.id).length?unitsOf(l.id).map(u=>`<div class="unit">
+        <button class="unit-h" data-unit="${u.id}">Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
         ${lessons.filter(s=>s.unit_id===u.id).map(s=>`<button class="lesson-l${cur&&cur.id===s.id?' on':''}" data-lesson="${s.id}"><span class="dot${s.published?' pub':''}" title="${s.published?'Published':'Draft'}"></span>${s.position}. ${esc(s.title_en||'Untitled lesson')}${s.is_free?' <span class="badge">free</span>':''}</button>`).join('')}
-        <button class="add" data-addlesson="${u.id}">+ Lesson</button></div>`).join('')}
+        <button class="add" data-addlesson="${u.id}">+ Lesson</button></div>`).join(''):`<p class="help" style="padding:0 8px 4px">No ${esc(activeCity)} units at this level yet.</p>`}
       <button class="add lvl-add" data-addunit="${l.id}">+ Unit</button>
     </section>`).join('')+`<p class="help" style="padding:0 8px">Green dot = published (students can see it). Grey = draft.</p>`;
+  const citySel=t.querySelector('#courseCity');if(citySel)citySel.onchange=()=>{activeCity=citySel.value;try{localStorage.setItem('editor_city',activeCity)}catch(_){}cur=null;if(location.hash)location.hash='';else renderTree()};
   t.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>location.hash='lesson='+b.dataset.lesson);
   t.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>location.hash='unit='+b.dataset.unit);
   t.querySelectorAll('[data-addunit]').forEach(b=>b.onclick=()=>addUnit(+b.dataset.addunit));
@@ -257,13 +264,15 @@ const nextPos=list=>list.reduce((m,x)=>Math.max(m,x.position||0),0)+1;
    first, then each other city's units, so two "Unit 0"s never sit side by side without a label. */
 const UNIT_CITIES=['Madrid','Bilbao','Medellín','Buenos Aires','Mexico DF'];
 const unitCity=u=>u.city||'Madrid';
+let activeCity=(()=>{try{return localStorage.getItem('editor_city')||'Madrid'}catch(_){return 'Madrid'}})();
+if(!UNIT_CITIES.includes(activeCity))activeCity='Madrid';
 /* The Students tab sets the student's city too (021_admin_assign_city.sql), because each city
    has its own curriculum. No city means the Madrid course, so Madrid is shown first. */
 const cityOptions=city=>UNIT_CITIES.map(c=>`<option value="${esc(c)}" ${(city||'Madrid')===c?'selected':''}>${esc(c)}</option>`).join('');
-const unitsOf=levelId=>units.filter(u=>u.level_id===levelId)
-  .sort((a,b)=>UNIT_CITIES.indexOf(unitCity(a))-UNIT_CITIES.indexOf(unitCity(b))||a.position-b.position);
+const unitsOf=levelId=>units.filter(u=>u.level_id===levelId&&unitCity(u)===activeCity)
+  .sort((a,b)=>a.position-b.position);
 async function addUnit(levelId){
-  const {data,error}=await sb.from('units').insert({level_id:levelId,position:nextPos(units.filter(u=>u.level_id===levelId)),title_en:'New unit',title_ru:'Новый раздел'}).select().single();
+  const {data,error}=await sb.from('units').insert({level_id:levelId,position:nextPos(units.filter(u=>u.level_id===levelId&&unitCity(u)===activeCity)),title_en:'New unit',title_ru:'Новый раздел',city:activeCity==='Madrid'?null:activeCity}).select().single();
   if(error)return alert(error.message);
   units.push(data);location.hash='unit='+data.id;
 }
