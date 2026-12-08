@@ -244,7 +244,7 @@ function route(){
 /* ---------- left column: the course map ---------- */
 function renderTree(){
   const t=document.getElementById('tree');
-  t.innerHTML=`<div class="citybar"><label for="courseCity">Course</label><select id="courseCity">${UNIT_CITIES.map(c=>`<option value="${esc(c)}" ${activeCity===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>`+levels.map(l=>`<section class="lvl">
+  t.innerHTML=`<div class="citybar"><label for="courseCity">Course</label><select id="courseCity">${UNIT_CITIES.map(c=>`<option value="${esc(c)}" ${activeCity===c?'selected':''}>${esc(c)}</option>`).join('')}</select><button class="btn line" id="treeRefresh" title="Refresh course" aria-label="Refresh course" style="min-height:32px;padding:0 9px;font-size:15px">↻</button></div>`+levels.map(l=>`<section class="lvl">
       <div class="lvl-h"><h3>${esc(LV(l))}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
       <div style="padding:0 8px 4px;font-size:12.5px;color:var(--soft)">${esc(l.title_en)}</div>
       ${unitsOf(l.id).length?unitsOf(l.id).map(u=>`<div class="unit">
@@ -254,6 +254,7 @@ function renderTree(){
       <button class="add lvl-add" data-addunit="${l.id}">+ Unit</button>
     </section>`).join('')+`<p class="help" style="padding:0 8px">Green dot = published (students can see it). Grey = draft.</p>`;
   const citySel=t.querySelector('#courseCity');if(citySel)citySel.onchange=()=>{activeCity=citySel.value;try{localStorage.setItem('editor_city',activeCity)}catch(_){}cur=null;if(location.hash)location.hash='';else renderTree()};
+  const refresh=t.querySelector('#treeRefresh');if(refresh)refresh.onclick=async()=>{refresh.disabled=true;try{await loadTree();renderTree()}finally{refresh.disabled=false}};
   t.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>location.hash='lesson='+b.dataset.lesson);
   t.querySelectorAll('[data-unit]').forEach(b=>b.onclick=()=>location.hash='unit='+b.dataset.unit);
   t.querySelectorAll('[data-addunit]').forEach(b=>b.onclick=()=>addUnit(+b.dataset.addunit));
