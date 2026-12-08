@@ -88,6 +88,13 @@ mark,.chat.hl .w[data-t]{background:#FFE7A3;color:inherit;font-weight:700;border
 .pcard .cap b{display:block;font-weight:500;line-height:1.4}.pcard .cap span{display:block;margin-top:4px;font-size:13px;color:var(--soft);line-height:1.35}
 .pcard .tap{display:flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);font-weight:600}
 .pcard.open{border-color:#C7D2F4}.pcard.playing{box-shadow:0 0 0 3px #B9C4EE}
+.pc.compact{grid-template-columns:repeat(4,1fr)!important;gap:10px}
+.pc.compact .pcard .cap{padding:7px 9px 9px;min-height:0}
+.pc.compact .pcard .cap .ctx{display:none}
+.pc.compact .pcard .cap .name{display:block;font-weight:600;font-size:13px;line-height:1.25;color:var(--ink)}
+.pc.compact .pcard .tap{font-size:12px;margin-top:3px}
+.pgrid.compact{grid-template-columns:repeat(4,1fr)!important}
+@media(max-width:640px){.pc.compact,.pgrid.compact{grid-template-columns:repeat(2,1fr)!important}}
 .pcheck{margin-top:16px;padding:16px;border-radius:12px;background:var(--present-bg)}
 .pcheck h4{margin:0;font:700 16px 'Space Grotesk',Inter,sans-serif}.pcheck .say{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:17px;font-weight:600}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
@@ -303,8 +310,8 @@ function updateAfter(){
   else box.innerHTML='';
 }
 const lockIcon=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3"/></svg>`;
-const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}${a.stage==='produce'?`<div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>`:''}</div><div class="next" id="n-${a.id}"></div></article>`;
-const typeLabel=t=>({pictures:T('Picture cards','Картинки'),dialogue:T('Dialogue','Диалог'),discover:T('Discover the rule','Найди правило'),say:T('Say it out loud','Скажи вслух'),explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
+const card=a=>`<article class="act ${a.stage}" id="a-${a.id}"><div class="act-h"><h3>${esc(a.title||'')}<small>${typeLabel(a.type,a.content&&a.content.compact)}${a.minutes?' · '+a.minutes+' '+T('min','мин'):''}</small></h3><span class="done-badge" ${done.has(a.id)?'':'hidden'}>✓ ${T('Done','Готово')}</span></div><div class="act-b">${body(a)}${a.stage==='produce'?`<div class="row"><button class="btn line" data-gotit>${T('Done','Готово')} ✓</button></div>`:''}</div><div class="next" id="n-${a.id}"></div></article>`;
+const typeLabel=(t,compact)=>({pictures:compact?T('Vocabulary','Словарь'):T('Picture cards','Картинки'),dialogue:T('Dialogue','Диалог'),discover:T('Discover the rule','Найди правило'),say:T('Say it out loud','Скажи вслух'),explain:T('Explanation','Объяснение'),video:T('Video','Видео'),choice:T('Choose the answer','Выбери ответ'),gap:T('Fill the gaps','Заполни пропуски'),match:T('Match the pairs','Соедини пары'),speak:T('Speaking','Говорение'),roleplay:T('Role-play','Ролевая игра')}[t]||'');
 
 function body(a){
   const c=a.content||{},instr=B(c.instructions)?`<p class="instr">${esc(B(c.instructions))}</p>`:'';
@@ -389,9 +396,9 @@ function playUrl(url,el,then){stopAudio();if(!url){if(then)then();return}const t
   player.play().catch(()=>{if(tok!==playTok)return;if(el)el.classList.remove('playing');if(then)setTimeout(then,1200)})}   // blocked or missing audio: carry on
 
 function presentBody(a,c,instr){
-  if(a.type==='pictures')return `${instr}<div class="pc" style="grid-template-columns:repeat(${(c.cards||[]).length===4?2:3},1fr)">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
-      ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<div class="cap">${x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:''}<span class="tap">${x.audio?spk+' '+T('Tap to listen','Нажми и послушай'):T('Tap to read','Нажми и прочитай')}</span></div></button>`).join('')}</div>
-    <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;
+  if(a.type==='pictures'){const comp=!!c.compact;return `${instr}<div class="pc${comp?' compact':''}" style="${comp?'':'grid-template-columns:repeat('+((c.cards||[]).length===4?2:3)+',1fr)'}">${(c.cards||[]).map((x,i)=>`<button class="pcard" data-card="${i}">
+      ${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy">`:'<div class="noimg"></div>'}<div class="cap">${comp?`<b class="name" lang="es">${esc(x.es)}</b>`:(x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:'')}<span class="tap">${x.audio?spk+' '+T('Tap to listen','Нажми и послушай'):T('Tap to read','Нажми и прочитай')}</span></div></button>`).join('')}</div>
+    <div data-pcheck></div><div class="row" data-end hidden><span class="score" data-score></span></div>${notesHTML(c)}`;}
   if(a.type==='dialogue'){const lines=c.lines||[],names=[...new Set(lines.map(l=>l.who))],g=opts(c.gist_opts),audio=lines.some(l=>l.audio);
     return `${instr}${c.img?`<img class="scene" src="${esc(c.img)}" alt="" loading="lazy">`:''}
     ${audio?`<div class="row" style="margin:0 0 14px"><button class="btn line play" data-playall>${spk} <span>${T('Play the conversation','Включить диалог')}</span></button></div>`:''}
@@ -414,6 +421,7 @@ function presentBody(a,c,instr){
 function bindPictures(a,el,c){
   const cards=c.cards||[],opened=new Set(),box=el.querySelector('[data-pcheck]'),end=el.querySelector('[data-end]'),sc=el.querySelector('[data-score]');
   const open=(b,i)=>{const x=cards[i];b.classList.add('open');opened.add(i);
+    if(c.compact)return;
     const ctx=x.context_en?`<small class="ctx">${esc(EN?x.context_en:(x.context_ru||x.context_en))}</small>`:'';
     b.querySelector('.cap').innerHTML=`${ctx}<b lang="es">${hl(x.es)}</b>${(EN?x.en:(x.ru||x.en))?`<span>${esc(EN?x.en:(x.ru||x.en))}</span>`:''}`};
   el.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{const i=+b.dataset.card;open(b,i);playUrl(cards[i].audio,b);if(opened.size===cards.length)ready()});
@@ -421,14 +429,14 @@ function bindPictures(a,el,c){
   let started=false;
   function ready(){if(started||box.innerHTML)return;
     if(cards.length<3){end.hidden=false;sc.textContent='';complete(a,null);return}
-    box.innerHTML=`<div class="pcheck"><h4>${T('Now check yourself','Теперь проверь себя')}</h4><p class="instr" style="margin:4px 0 12px">${cards.some(x=>x.audio)?T('Listen and tap the right picture.','Послушай и нажми на нужную картинку.'):T('Read and tap the right picture.','Прочитай и нажми на нужную картинку.')}</p><button class="btn primary" data-go>${T('Start','Начать')}</button></div>`;
+    box.innerHTML=`<div class="pcheck"><h4>${T('Now check yourself','Теперь проверь себя')}</h4><p class="instr" style="margin:4px 0 12px">${c.compact?T('Listen to the name and tap the pastry.','Послушай название и нажми на выпечку.'):(cards.some(x=>x.audio)?T('Listen and tap the right picture.','Послушай и нажми на нужную картинку.'):T('Read and tap the right picture.','Прочитай и нажми на нужную картинку.'))}</p><button class="btn primary" data-go>${T('Start','Начать')}</button></div>`;
     box.querySelector('[data-go]').onclick=run}
   function run(){started=true;stopAudio();
     const rounds=shuffle(cards.map((_,i)=>i)).slice(0,Math.min(4,cards.length)),order=shuffle(cards.map((_,i)=>i));let r=0,first=0,missed=false;
     const draw=()=>{const x=cards[rounds[r]];missed=false;
       box.innerHTML=`<div class="pcheck"><h4>${T(`Picture ${r+1} of ${rounds.length}`,`Картинка ${r+1} из ${rounds.length}`)}</h4>
         <div class="say">${x.audio?`<button class="btn line play" data-again>${spk} ${T('Listen again','Ещё раз')}</button>`:`<span lang="es">${esc(plainEs(x.es))}</span>`}</div>
-        <div class="pgrid" style="grid-template-columns:repeat(${Math.min(cards.length,2)},1fr)">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}<span class="pcap">${esc(EN?cards[i].en:(cards[i].ru||cards[i].en))}</span></button>`).join('')}</div></div>`;
+        <div class="pgrid${c.compact?' compact':''}" style="${c.compact?'':'grid-template-columns:repeat('+Math.min(cards.length,2)+',1fr)'}">${order.map(i=>`<button data-pick="${i}" aria-label="${T('Picture','Картинка')} ${i+1}">${cards[i].img?`<img src="${esc(cards[i].img)}" alt="">`:`<span>${i+1}</span>`}<span class="pcap">${esc(EN?cards[i].en:(cards[i].ru||cards[i].en))}</span></button>`).join('')}</div></div>`;
       if(x.audio){playUrl(x.audio);box.querySelector('[data-again]').onclick=()=>playUrl(x.audio)}
       box.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(+b.dataset.pick===rounds[r]){b.classList.add('right');if(!missed)first++;
           box.querySelectorAll('[data-pick]').forEach(z=>z.disabled=true);setTimeout(()=>{r++;r<rounds.length?draw():finish()},650)}
