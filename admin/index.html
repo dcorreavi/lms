@@ -235,8 +235,8 @@ function renderTree(){
   t.innerHTML=levels.map(l=>`<section class="lvl">
       <div class="lvl-h"><h3>${esc(LV(l))}</h3><span class="badge">${l.self_study?'Teacher-led + self-study':'Teacher-led only'}</span></div>
       <div style="padding:0 8px 4px;font-size:12.5px;color:var(--soft)">${esc(l.title_en)}</div>
-      ${units.filter(u=>u.level_id===l.id).map(u=>`<div class="unit">
-        <button class="unit-h" data-unit="${u.id}">Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
+      ${unitsOf(l.id).map(u=>`<div class="unit">
+        <button class="unit-h" data-unit="${u.id}">${unitCity(u)!=='Madrid'?`<span class="badge">${esc(unitCity(u))}</span> `:''}Unit ${u.position} · ${esc(u.title_en||'Untitled unit')}</button>
         ${lessons.filter(s=>s.unit_id===u.id).map(s=>`<button class="lesson-l${cur&&cur.id===s.id?' on':''}" data-lesson="${s.id}"><span class="dot${s.published?' pub':''}" title="${s.published?'Published':'Draft'}"></span>${s.position}. ${esc(s.title_en||'Untitled lesson')}${s.is_free?' <span class="badge">free</span>':''}</button>`).join('')}
         <button class="add" data-addlesson="${u.id}">+ Lesson</button></div>`).join('')}
       <button class="add lvl-add" data-addunit="${l.id}">+ Unit</button>
@@ -247,6 +247,12 @@ function renderTree(){
   t.querySelectorAll('[data-addlesson]').forEach(b=>b.onclick=()=>addLesson(b.dataset.addlesson));
 }
 const nextPos=list=>list.reduce((m,x)=>Math.max(m,x.position||0),0)+1;
+/* The city split (019_units_city.sql): a unit with no city is part of the Madrid course. In the tree, Madrid units come
+   first, then each other city's units, so two "Unit 0"s never sit side by side without a label. */
+const UNIT_CITIES=['Madrid','Bilbao','Medellín','Buenos Aires','Mexico DF'];
+const unitCity=u=>u.city||'Madrid';
+const unitsOf=levelId=>units.filter(u=>u.level_id===levelId)
+  .sort((a,b)=>UNIT_CITIES.indexOf(unitCity(a))-UNIT_CITIES.indexOf(unitCity(b))||a.position-b.position);
 async function addUnit(levelId){
   const {data,error}=await sb.from('units').insert({level_id:levelId,position:nextPos(units.filter(u=>u.level_id===levelId)),title_en:'New unit',title_ru:'Новый раздел'}).select().single();
   if(error)return alert(error.message);
@@ -266,10 +272,12 @@ function openUnit(id){
     <div class="card"><div class="grid2">
       <div class="field"><label for="u_en">Title (English)</label><input type="text" id="u_en" value="${esc(u.title_en)}"></div>
       <div class="field"><label for="u_ru">Title (Russian)</label><input type="text" id="u_ru" value="${esc(u.title_ru)}"></div>
-      <div class="field"><label for="u_pos">Unit number</label><input type="number" id="u_pos" min="1" value="${u.position}"></div></div>
+      <div class="field"><label for="u_pos">Unit number</label><input type="number" id="u_pos" min="1" value="${u.position}"></div>
+      <div class="field"><label for="u_city">City course</label><select id="u_city">${UNIT_CITIES.map(c=>`<option value="${c==='Madrid'?'':esc(c)}" ${unitCity(u)===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+        <p class="help">Students who picked this city see its units once one of its lessons is published. Everyone else sees Madrid.</p></div></div>
       <div class="row-actions"><button class="btn primary" id="u_save">Save</button><button class="btn danger" id="u_del">Delete unit</button><span class="saved" id="u_msg"></span></div></div>`;
   document.getElementById('u_save').onclick=async()=>{
-    const v={title_en:val('u_en'),title_ru:val('u_ru'),position:+val('u_pos')||1};
+    const v={title_en:val('u_en'),title_ru:val('u_ru'),position:+val('u_pos')||1,city:val('u_city')||null};
     const {error}=await sb.from('units').update(v).eq('id',id);
     msg('u_msg',error);if(!error){Object.assign(u,v);units.sort((a,b)=>a.position-b.position);renderTree()}};
   document.getElementById('u_del').onclick=async()=>{
