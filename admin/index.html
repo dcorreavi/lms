@@ -362,7 +362,7 @@ function renderLesson(){
         <div class="field" style="align-self:end"><label class="check"><input type="checkbox" id="l_pub" ${L.published?'checked':''}> Published (students can see it)</label>
           <label class="check" style="margin-top:8px"><input type="checkbox" id="l_free" ${L.is_free?'checked':''}> Free trial lesson (open to self-study students before they pay)</label></div>
       </div>
-      <div class="row-actions"><button class="btn primary" id="l_save">Save lesson</button><button class="btn danger" id="l_del">Delete lesson</button><span class="saved" id="l_msg"></span></div>
+      <div class="row-actions"><button class="btn primary" id="l_save">Save lesson</button><button class="btn line" id="l_pubbtn">${L.published?'Unpublish':'Publish lesson'}</button><button class="btn danger" id="l_del">Delete lesson</button><span class="saved" id="l_msg"></span></div>
     </div>
     <div class="summary">
       <div class="sum present"><b>Present · ${pm} min</b><span>${acts.filter(a=>a.stage==='present').length} activities</span></div>
@@ -387,6 +387,7 @@ function renderLesson(){
     const {error}=await sb.from('lessons').update(v).eq('id',L.id);
     if(!error){Object.assign(L,v);const t=lessons.find(s=>s.id===L.id);Object.assign(t,v);lessons.sort((a,b)=>a.position-b.position);renderLesson();renderTree();pvPost({type:'lms-lesson',lesson:v})}
     msg('l_msg',error)};
+  document.getElementById('l_pubbtn').onclick=()=>{const cb=document.getElementById('l_pub');cb.checked=!L.published;document.getElementById('l_save').click()};
   document.getElementById('l_del').onclick=async()=>{
     if(!await ask(`Delete “${L.title_en}” and its ${acts.length} activities? This can’t be undone.`,'Delete','Cancel'))return;
     const {error}=await sb.from('lessons').delete().eq('id',L.id);if(error)return alert(error.message);
