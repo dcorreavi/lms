@@ -960,7 +960,7 @@ function placeCard(def,s,i,l,lab,action){
       <figcaption>${T('Illustration','Иллюстрация')}</figcaption>`}
   return `<div class="um-place"><figure class="um-photo">${fig}</figure>
     <div class="um-info"><small>${tag} · ${esc(EN?pl.kind.en:pl.kind.ru)}</small><h3>${s.discovery?'🎧 ':''}${esc(s.name)}</h3>
-      <p class="um-rate"><span><span class="um-star" aria-hidden="true">★</span> <b>${pl.rating}</b> · ${T(`${num(pl.reviews)} Google reviews`,`${num(pl.reviews)} отзывов в Google`)}</span><a href="${pl.maps}" target="_blank" rel="noopener">${T('Open in Google Maps','Открыть в Google Maps')}</a></p>
+      <p class="um-rate">${pl.rating?`<span><span class="um-star" aria-hidden="true">★</span> <b>${pl.rating}</b> · ${T(`${num(pl.reviews)} Google reviews`,`${num(pl.reviews)} отзывов в Google`)}</span>`:''}<a href="${pl.maps}" target="_blank" rel="noopener">${T('Open in Google Maps','Открыть в Google Maps')}</a></p>
       <p class="um-about">${esc(EN?pl.about.en:pl.about.ru)}</p>
       <div class="um-mission"><div><span>${T('Your mission','Твоя миссия')}</span><b>${title}</b>${goalTxt}</div>${action}</div></div></div>`;
 }

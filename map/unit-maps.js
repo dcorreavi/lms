@@ -8,7 +8,7 @@
       Optional: lx/ly move the name pill (relative to the stop), via = bend points on the route into this stop,
       ax/ay move the student's avatar when this is the next lesson, discovery = the 🎧 listening lesson.
    4. Optional place card (shown under the map when the stop is picked): kind, Google rating + review count and a
-      Google Maps link (checked by hand; Bilbao Unit 0 on 8 Dec 2026), a one-line description, and a photo.
+      Google Maps link (checked by hand; Bilbao Units 0 and 1 on 8 Dec 2026; leave rating out where Google has none), a one-line description, and a photo.
       Photos must be free to reuse: a Wikimedia Commons file (500px and 960px thumbnails), with its author, licence and
       page for the credit line. No photo → the card shows the painted map around the stop. */
 window.UNIT_MAPS = {
@@ -49,12 +49,28 @@ window.UNIT_MAPS = {
     alt: { en: 'Illustrated map of central Bilbao, from Doña Casilda park and Indautxu across the river to the old town',
            ru: 'Иллюстрированная карта центра Бильбао: от парка Доньи Касильды и Индаучу через реку к старому городу' },
     stops: [
-      { name: 'Cokooncafé', mission: { en: 'Language exchange', ru: 'Языковой обмен' }, x: 505, y: 410 },
-      { name: 'Nokora Coffee', mission: { en: 'Meet a new colleague', ru: 'Познакомиться с новым коллегой' }, x: 355, y: 650, via: [[430, 540]] },
-      { name: 'Pintxo-pote, Indautxu', mission: { en: 'Introduce your friends', ru: 'Познакомить друзей' }, x: 225, y: 1045, via: [[300, 860]] },
-      { name: 'Azkuna Zentroa', mission: { en: 'Sign up for the pool', ru: 'Записаться в бассейн' }, x: 740, y: 1015, via: [[480, 1080]] },
-      { name: 'Biblioteca Bidebarrieta', mission: { en: 'Get a library card', ru: 'Получить читательский билет' }, x: 1370, y: 345, lx: -260, ly: -80, via: [[1000, 880], [1110, 612], [1230, 470]] },
-      { name: 'Teatro Arriaga', mission: { en: 'The guide’s story of the riverfront', ru: 'Рассказ гида о набережной' }, x: 1290, y: 640, via: [[1470, 470], [1440, 640]], discovery: true }
+      { name: 'Cokooncafé', mission: { en: 'Language exchange', ru: 'Языковой обмен' }, x: 505, y: 410,
+        place: { kind: { en: 'Brunch café', ru: 'Бранч-кафе' }, rating: '4.7', reviews: 1724, maps: 'https://www.google.com/maps/search/?api=1&query=Cokooncafe%20Bilbao',
+        about: { en: 'A small brunch café near the Guggenheim, loved for its specialty coffee, toasts and pancakes.', ru: 'Небольшое бранч-кафе рядом с Гуггенхаймом: его любят за спешелти-кофе, тосты и панкейки.' } } },
+      { name: 'Nokora Coffee', mission: { en: 'Meet a new colleague', ru: 'Познакомиться с новым коллегой' }, x: 355, y: 650, via: [[430, 540]],
+        place: { kind: { en: 'Coffee shop', ru: 'Кофейня' }, rating: '4.9', reviews: 353, maps: 'https://www.google.com/maps/search/?api=1&query=Nokora%20Specialty%20Coffee%20Bilbao',
+        about: { en: 'A tiny specialty-coffee bar on Plaza del Museo, right next to the Fine Arts Museum.', ru: 'Крошечная кофейня спешелти на площади Музея, прямо рядом с Музеем изящных искусств.' } } },
+      { name: 'Pintxo-pote, Indautxu', mission: { en: 'Introduce your friends', ru: 'Познакомить друзей' }, x: 225, y: 1045, via: [[300, 860]],
+        place: { kind: { en: 'Square and bars', ru: 'Площадь и бары' }, maps: 'https://www.google.com/maps/search/?api=1&query=Plaza%20Indautxu%20Bilbao',
+        about: { en: 'The central square of Indautxu. In the evening, bars around it do pintxo-pote: a drink and a pintxo at a low fixed price.', ru: 'Центральная площадь Индаучу. По вечерам бары вокруг устраивают пинчо-поте: напиток и пинчо по небольшой фиксированной цене.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Bilbao_-_Plaza_de_Indautxu_2.jpg/500px-Bilbao_-_Plaza_de_Indautxu_2.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Bilbao_-_Plaza_de_Indautxu_2.jpg/960px-Bilbao_-_Plaza_de_Indautxu_2.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Plaza_de_Indautxu_2.jpg' } } },
+      { name: 'Azkuna Zentroa', mission: { en: 'Sign up for the pool', ru: 'Записаться в бассейн' }, x: 740, y: 1015, via: [[480, 1080]],
+        place: { kind: { en: 'Culture centre', ru: 'Культурный центр' }, rating: '4.5', reviews: 19645, maps: 'https://www.google.com/maps/search/?api=1&query=Azkuna%20Zentroa%20Bilbao',
+        about: { en: 'An old wine warehouse turned into a culture centre by Philippe Starck, with 43 different columns and a rooftop pool with a glass bottom.', ru: 'Бывший винный склад, который Филипп Старк превратил в культурный центр: 43 разные колонны и бассейн на крыше со стеклянным дном.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Al_4.jpg/500px-Al_4.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Al_4.jpg/960px-Al_4.jpg', author: 'Tereajuria', license: 'CC BY-SA 3.0', page: 'https://commons.wikimedia.org/wiki/File:Al_4.jpg' } } },
+      { name: 'Biblioteca Bidebarrieta', mission: { en: 'Get a library card', ru: 'Получить читательский билет' }, x: 1370, y: 345, lx: -260, ly: -80, via: [[1000, 880], [1110, 612], [1230, 470]],
+        place: { kind: { en: 'Public library', ru: 'Публичная библиотека' }, rating: '4.6', reviews: 410, maps: 'https://www.google.com/maps/search/?api=1&query=Biblioteca%20Bidebarrieta%20Bilbao',
+        about: { en: 'Bilbao’s central public library, in an ornate 19th-century building in the old town.', ru: 'Центральная публичная библиотека Бильбао в нарядном здании XIX века в старом городе.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Bilbao_-_Calle_Bidebarrieta%2C_Biblioteca_Municipal_de_Bidebarrieta_1.jpg/500px-Bilbao_-_Calle_Bidebarrieta%2C_Biblioteca_Municipal_de_Bidebarrieta_1.jpg', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Bilbao_-_Calle_Bidebarrieta%2C_Biblioteca_Municipal_de_Bidebarrieta_1.jpg/960px-Bilbao_-_Calle_Bidebarrieta%2C_Biblioteca_Municipal_de_Bidebarrieta_1.jpg', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Calle_Bidebarrieta,_Biblioteca_Municipal_de_Bidebarrieta_1.jpg' } } },
+      { name: 'Teatro Arriaga', mission: { en: 'The guide’s story of the riverfront', ru: 'Рассказ гида о набережной' }, x: 1290, y: 640, via: [[1470, 470], [1440, 640]], discovery: true,
+        place: { kind: { en: 'Opera house', ru: 'Оперный театр' }, rating: '4.6', reviews: 10105, maps: 'https://www.google.com/maps/search/?api=1&query=Teatro%20Arriaga%20Bilbao',
+        about: { en: 'Bilbao’s opera house from 1890, named after the composer Juan Crisóstomo de Arriaga, on the river by the old town.', ru: 'Оперный театр Бильбао 1890 года, названный в честь композитора Хуана Крисостомо де Арриаги, на реке у старого города.' },
+        photo: { src: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Bilbao_-_Teatro_Arriaga_4.JPG/500px-Bilbao_-_Teatro_Arriaga_4.JPG', src2x: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Bilbao_-_Teatro_Arriaga_4.JPG/960px-Bilbao_-_Teatro_Arriaga_4.JPG', author: 'Zarateman', license: 'CC0', page: 'https://commons.wikimedia.org/wiki/File:Bilbao_-_Teatro_Arriaga_4.JPG' } } }
     ]
   }
 };
